@@ -91,7 +91,7 @@ export async function turnTrace(config: AgentConfig, sessionId: string, planId: 
       signal: AbortSignal.timeout(6_000),
     });
     if (!res.ok) {
-      console.warn("trace not available", res.status, res.headers.get("www-authenticate") ?? "", (await res.text()).slice(0, 300));
+      console.warn("trace not available", res.status);
       return null;
     }
     return readTrace(await res.json());
