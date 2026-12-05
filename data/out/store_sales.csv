@@ -1,0 +1,810 @@
+txn_id,txn_date,store_id,store_city,customer_name,phone,email,sku,product_name,product_line,size,quantity,unit_price
+POS-700394,2023-05-17,S104,Portland,I. Ortiz,503-555-8733,,FF-TT,Tidewater Trail,Trail Running,7.5,1,165
+POS-700014,2023-05-20,S107,Providence,J. Thorne,401-555-8458,,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700543,2023-05-21,S102,Tacoma,E. Rossi,253-555-4790,ethan.rossi@example.com,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700412,2023-05-24,S105,Eugene,A. Kim,541-555-8882,andre.kim@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700679,2023-05-26,S107,Providence,Z. Kim,401-555-9473,,FF-TT,Tidewater Trail,Trail Running,8.5,1,165
+POS-700623,2023-05-27,S112,Juneau,N. Iverson,907-555-7769,,FF-RR,Rainline Road,Road Running,7,1,150
+POS-700580,2023-05-29,S107,Providence,N. Santos,401-555-3085,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700133,2023-05-31,S103,Bellingham,R. Garcia,360-555-0755,,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700237,2023-06-01,S106,Boston,F. Arroyo,617-555-8099,,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700363,2023-06-03,S108,Portland,L. Castillo,207-555-3639,,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700052,2023-06-06,S106,Boston,S. Castillo,617-555-9286,silas.castillo@example.com,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700702,2023-06-10,S105,Eugene,N. Reid,541-555-4085,,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700148,2023-06-11,S102,Tacoma,A. Mwangi,253-555-8079,arjun.mwangi@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700218,2023-06-11,S103,Bellingham,E. Kim,360-555-8910,,FF-CH,Cedar Mid Hiker,Hiking,9.5,1,185
+POS-700230,2023-06-12,S112,Juneau,L. Vargas,907-555-6388,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700565,2023-06-17,S107,Providence,L. Garcia,401-555-6929,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700027,2023-06-22,S109,Burlington,F. Kim,802-555-2890,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700281,2023-06-24,S104,Portland,T. Delgado,503-555-5988,,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700338,2023-06-25,S104,Portland,E. Nguyen,503-555-4370,,FF-CH,Cedar Mid Hiker,Hiking,8,1,185
+POS-700532,2023-06-26,S106,Boston,T. Rossi,617-555-2791,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700283,2023-06-29,S102,Tacoma,S. Abbasi,253-555-6725,,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700635,2023-06-29,S101,Seattle,P. Tanaka,206-555-9182,priya.tanaka@example.com,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700691,2023-06-29,S108,Portland,I. Vargas,207-555-6015,isla.vargas@example.com,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700632,2023-07-06,S107,Providence,M. Fraser,401-555-8703,marcus.fraser@example.com,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700805,2023-07-07,S112,Juneau,N. Olsen,907-555-1258,noah.olsen@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700069,2023-07-12,S109,Burlington,A. Tanaka,802-555-1440,,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700308,2023-07-12,S102,Tacoma,L. Novak,253-555-1987,,FF-CH,Cedar Mid Hiker,Hiking,9.5,1,185
+POS-700468,2023-07-13,S101,Seattle,L. Novak,206-555-8883,lena.novak@example.com,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700180,2023-07-15,S108,Portland,O. Nguyen,207-555-0958,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700569,2023-07-15,S107,Providence,L. Garcia,401-555-6929,liam.garcia@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700348,2023-07-18,S105,Eugene,S. Delgado,541-555-3359,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700099,2023-07-20,S105,Eugene,S. Kim,541-555-3848,,FF-CH,Cedar Mid Hiker,Hiking,10,1,185
+POS-700333,2023-07-22,S108,Portland,M. Santos,207-555-9033,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700182,2023-07-25,S104,Portland,A. Novak,503-555-1538,,FF-TT,Tidewater Trail,Trail Running,7,1,165
+POS-700433,2023-07-25,S101,Seattle,O. Bianchi,206-555-8134,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700028,2023-07-26,S107,Providence,W. Hughes,401-555-0819,wren.hughes@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700254,2023-07-27,S111,Asheville,D. Novak,828-555-6177,,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700501,2023-07-27,S108,Portland,S. Ortiz,207-555-1962,simon.ortiz@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700626,2023-07-28,S112,Juneau,A. Kowalski,907-555-3406,,FF-TT,Tidewater Trail,Trail Running,8,1,165
+POS-700791,2023-07-29,S105,Eugene,D. Santos,541-555-4056,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700568,2023-07-31,S107,Providence,L. Garcia,401-555-6929,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700031,2023-08-01,S106,Boston,L. Osei,617-555-1549,leo.osei@example.com,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700082,2023-08-01,S103,Bellingham,E. Castillo,360-555-7181,,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700306,2023-08-01,S102,Tacoma,L. Novak,253-555-1987,leo.novak@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700456,2023-08-03,S101,Seattle,A. Lindgren,206-555-6196,,FF-TT,Tidewater Trail,Trail Running,9.5,1,165
+POS-700119,2023-08-04,S102,Tacoma,O. Patel,253-555-1841,,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700740,2023-08-05,S109,Burlington,E. Delgado,802-555-5547,,FF-TT,Tidewater Trail,Trail Running,9.5,1,165
+POS-700155,2023-08-06,S109,Burlington,E. Haddad,802-555-2295,,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700460,2023-08-12,S101,Seattle,A. Lindgren,206-555-6196,,FF-CH,Cedar Mid Hiker,Hiking,10,1,185
+POS-700319,2023-08-14,S112,Juneau,N. Lindgren,907-555-8288,naomi.lindgren@example.com,FF-TT,Tidewater Trail,Trail Running,10,1,165
+POS-700396,2023-08-14,S110,Pittsburgh,I. Kim,412-555-4394,,FF-RR,Rainline Road,Road Running,10,1,150
+POS-700122,2023-08-18,S106,Boston,N. Novak,617-555-5694,naomi.novak@example.com,FF-TT,Tidewater Trail,Trail Running,10.5,1,165
+POS-700206,2023-08-19,S109,Burlington,M. Halvorsen,802-555-1211,,FF-CH,Cedar Mid Hiker,Hiking,7,1,185
+POS-700731,2023-08-20,S107,Providence,C. Larsen,401-555-6873,,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700768,2023-08-20,S101,Seattle,T. Reid,206-555-2236,,FF-RR,Rainline Road,Road Running,9.5,1,150
+POS-700610,2023-08-27,S110,Pittsburgh,T. Bergstrom,412-555-4542,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700696,2023-08-28,S105,Eugene,C. Fraser,541-555-1011,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700343,2023-08-30,S102,Tacoma,N. Nguyen,253-555-5944,noah.nguyen@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700625,2023-08-30,S112,Juneau,N. Iverson,907-555-7769,nora.iverson@example.com,FF-RR,Rainline Road,Road Running,7,1,150
+POS-700515,2023-08-31,S110,Pittsburgh,K. Nguyen,412-555-5218,,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700445,2023-09-04,S102,Tacoma,V. Osei,253-555-6704,vera.osei@example.com,FF-TT,Tidewater Trail,Trail Running,12,1,165
+POS-700657,2023-09-06,S103,Bellingham,R. Kim,360-555-7763,,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700707,2023-09-08,S105,Eugene,F. Dubois,541-555-1107,freya.dubois@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700081,2023-09-13,S103,Bellingham,E. Castillo,360-555-7181,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700732,2023-09-14,S101,Seattle,T. Lindqvist,206-555-3370,,FF-TT,Tidewater Trail,Trail Running,11.5,1,165
+POS-700151,2023-09-15,S111,Asheville,E. Santos,828-555-7277,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700373,2023-09-15,S112,Juneau,M. Lindqvist,907-555-8897,,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700541,2023-09-16,S101,Seattle,T. Haddad,206-555-3268,,FF-TT,Tidewater Trail,Trail Running,8.5,1,165
+POS-700801,2023-09-22,S111,Asheville,N. Lindgren,828-555-9951,noah.lindgren@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700465,2023-09-26,S106,Boston,N. Garcia,617-555-6398,,FF-CH,Cedar Mid Hiker,Hiking,11,1,185
+POS-700667,2023-09-30,S102,Tacoma,P. Walsh,253-555-6698,priya.walsh@example.com,FF-RR,Rainline Road,Road Running,10,1,150
+POS-700030,2023-10-01,S106,Boston,L. Osei,617-555-1549,leo.osei@example.com,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700164,2023-10-01,S112,Juneau,M. Kim,907-555-7783,,FF-CH,Cedar Mid Hiker,Hiking,8.5,1,185
+POS-700420,2023-10-01,S112,Juneau,O. Petrov,907-555-5112,,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700612,2023-10-03,S101,Seattle,I. Mbeki,206-555-6215,,FF-CH,Cedar Mid Hiker,Hiking,8.5,1,185
+POS-700773,2023-10-03,S108,Portland,D. Bergstrom,207-555-6224,,FF-RR,Rainline Road,Road Running,7,1,150
+POS-700554,2023-10-04,S108,Portland,S. Thorne,207-555-0452,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700210,2023-10-08,S106,Boston,A. Osei,617-555-6240,,FF-RR,Rainline Road,Road Running,9.5,1,150
+POS-700193,2023-10-10,S108,Portland,E. Castillo,207-555-8230,,FF-RR,Rainline Road,Road Running,9.5,1,150
+POS-700564,2023-10-10,S107,Providence,L. Garcia,401-555-6929,,FF-CH,Cedar Mid Hiker,Hiking,11,1,185
+POS-700725,2023-10-10,S107,Providence,C. Larsen,401-555-6873,,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700470,2023-10-12,S104,Portland,V. Petrov,503-555-7971,,FF-RR,Rainline Road,Road Running,11.5,1,150
+POS-700436,2023-10-13,S101,Seattle,O. Bianchi,206-555-8134,,FF-TT,Tidewater Trail,Trail Running,11.5,1,165
+POS-700689,2023-10-13,S106,Boston,A. Okafor,617-555-2461,,FF-CH,Cedar Mid Hiker,Hiking,9.5,1,185
+POS-700037,2023-10-15,S110,Pittsburgh,A. Rossi,412-555-1692,,FF-CH,Cedar Mid Hiker,Hiking,10.5,1,185
+POS-700313,2023-10-15,S107,Providence,E. Mwangi,401-555-7545,,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700723,2023-10-17,S109,Burlington,M. Petrov,802-555-9739,marcus.petrov@example.com,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700539,2023-10-19,S104,Portland,R. Novak,503-555-1324,,FF-TT,Tidewater Trail,Trail Running,8.5,1,165
+POS-700489,2023-10-20,S108,Portland,I. Hughes,207-555-1075,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700620,2023-10-20,S110,Pittsburgh,K. Adeyemi,412-555-5083,kai.adeyemi@example.com,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700737,2023-10-20,S108,Portland,L. Mbeki,207-555-8906,leo.mbeki@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700748,2023-10-20,S101,Seattle,N. Dubois,206-555-3413,naomi.dubois@example.com,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700686,2023-10-22,S101,Seattle,E. Dubois,206-555-5483,ethan.dubois@example.com,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700521,2023-10-23,S104,Portland,V. Halvorsen,503-555-7617,vera.halvorsen@example.com,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700127,2023-10-24,S102,Tacoma,E. Thorne,253-555-8371,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700604,2023-10-27,S105,Eugene,A. Fraser,541-555-3135,ava.fraser@example.com,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700407,2023-10-28,S110,Pittsburgh,D. Lindqvist,412-555-0565,,FF-RR,Rainline Road,Road Running,9.5,1,150
+POS-700299,2023-10-30,S109,Burlington,M. Mbeki,802-555-4274,,FF-CH,Cedar Mid Hiker,Hiking,8,1,185
+POS-700585,2023-10-31,S102,Tacoma,J. Thorne,253-555-2964,,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700659,2023-11-03,S108,Portland,A. Nguyen,207-555-2406,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700062,2023-11-04,S103,Bellingham,J. Lindqvist,360-555-3645,,FF-TT,Tidewater Trail,Trail Running,11.5,1,165
+POS-700209,2023-11-06,S105,Eugene,E. Reid,541-555-6879,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700112,2023-11-07,S102,Tacoma,V. Iverson,253-555-3784,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700140,2023-11-08,S101,Seattle,N. Delgado,206-555-1530,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700665,2023-11-08,S102,Tacoma,P. Walsh,253-555-6698,priya.walsh@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700311,2023-11-14,S110,Pittsburgh,C. Adeyemi,412-555-8629,cole.adeyemi@example.com,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700201,2023-11-18,S108,Portland,L. Haddad,207-555-9690,,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700775,2023-11-18,S104,Portland,W. Castillo,503-555-1456,wren.castillo@example.com,FF-RR,Rainline Road,Road Running,10,1,150
+POS-700621,2023-11-20,S110,Pittsburgh,K. Adeyemi,412-555-5083,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700024,2023-11-22,S107,Providence,C. Garcia,401-555-0462,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700514,2023-11-22,S108,Portland,O. Mbeki,207-555-1722,,FF-TT,Tidewater Trail,Trail Running,11.5,1,165
+POS-700220,2023-11-23,S105,Eugene,M. Adeyemi,541-555-1359,,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700245,2023-11-23,S105,Eugene,R. Sato,541-555-7890,rohan.sato@example.com,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700785,2023-11-23,S108,Portland,D. Delgado,207-555-3678,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700175,2023-11-25,S108,Portland,O. Nguyen,207-555-0958,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700039,2023-11-26,S108,Portland,M. Castillo,207-555-2851,,FF-TT,Tidewater Trail,Trail Running,10.5,1,165
+POS-700321,2023-11-26,S112,Juneau,A. Thorne,907-555-5257,,FF-TT,Tidewater Trail,Trail Running,8.5,1,165
+POS-700463,2023-11-28,S106,Boston,N. Garcia,617-555-6398,nora.garcia@example.com,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700566,2023-11-30,S107,Providence,L. Garcia,401-555-6929,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700055,2023-12-02,S107,Providence,M. Patel,401-555-2363,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700549,2023-12-05,S107,Providence,K. Sato,401-555-5633,,FF-CH,Cedar Mid Hiker,Hiking,8.5,1,185
+POS-700471,2023-12-07,S104,Portland,V. Petrov,503-555-7971,vera.petrov@example.com,FF-TT,Tidewater Trail,Trail Running,11.5,1,165
+POS-700649,2023-12-08,S104,Portland,E. Fraser,503-555-3295,emma.fraser@example.com,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700003,2023-12-09,S112,Juneau,R. Lindgren,907-555-6226,rohan.lindgren@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700078,2023-12-09,S104,Portland,N. Dubois,503-555-5056,nora.dubois@example.com,FF-TT,Tidewater Trail,Trail Running,11.5,1,165
+POS-700093,2023-12-09,S111,Asheville,J. Okafor,828-555-6511,jalen.okafor@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700195,2023-12-10,S108,Portland,E. Castillo,207-555-8230,,FF-TT,Tidewater Trail,Trail Running,10,1,165
+POS-700787,2023-12-12,S108,Portland,D. Delgado,207-555-3678,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700692,2023-12-13,S105,Eugene,W. Garcia,541-555-8128,,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700398,2023-12-14,S108,Portland,L. Novak,207-555-5160,lucas.novak@example.com,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700371,2023-12-15,S104,Portland,O. Haddad,503-555-1832,omar.haddad@example.com,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700469,2023-12-20,S102,Tacoma,M. Castillo,253-555-9446,,FF-CH,Cedar Mid Hiker,Hiking,8.5,1,185
+POS-700607,2023-12-20,S110,Pittsburgh,J. Murphy,412-555-9729,jonah.murphy@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700741,2023-12-20,S109,Burlington,E. Delgado,802-555-5547,,FF-TT,Tidewater Trail,Trail Running,9.5,1,165
+POS-700448,2023-12-21,S102,Tacoma,V. Osei,253-555-6704,,FF-CH,Cedar Mid Hiker,Hiking,12,1,185
+POS-700713,2023-12-25,S105,Eugene,N. Garcia,541-555-4720,,FF-TT,Tidewater Trail,Trail Running,7,1,165
+POS-700105,2023-12-27,S108,Portland,S. Abbasi,207-555-5340,,FF-CH,Cedar Mid Hiker,Hiking,10,1,185
+POS-700500,2023-12-28,S108,Portland,S. Ortiz,207-555-1962,,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700016,2023-12-29,S107,Providence,J. Thorne,401-555-8458,,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700537,2023-12-30,S101,Seattle,N. Sullivan,206-555-9576,nora.sullivan@example.com,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700473,2024-01-03,S109,Burlington,J. Dubois,802-555-2270,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700243,2024-01-05,S104,Portland,J. Lindqvist,503-555-1108,jonah.lindqvist@example.com,FF-CH,Cedar Mid Hiker,Hiking,9.5,1,185
+POS-700312,2024-01-05,S107,Providence,E. Mwangi,401-555-7545,,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700388,2024-01-05,S107,Providence,K. Baker,401-555-3255,kai.baker@example.com,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700806,2024-01-05,S107,Providence,L. Ortiz,401-555-8780,,FF-RR,Rainline Road,Road Running,9.5,1,150
+POS-700247,2024-01-06,S106,Boston,E. Lindqvist,617-555-6100,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700034,2024-01-07,S111,Asheville,C. Ortiz,828-555-2649,,FF-TT,Tidewater Trail,Trail Running,11.5,1,165
+POS-700522,2024-01-07,S104,Portland,V. Halvorsen,503-555-7617,,FF-TT,Tidewater Trail,Trail Running,8,1,165
+POS-700430,2024-01-09,S112,Juneau,M. Rossi,907-555-2009,,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700065,2024-01-12,S106,Boston,F. Petrov,617-555-4903,,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700096,2024-01-13,S101,Seattle,W. Ortiz,206-555-6064,,FF-TT,Tidewater Trail,Trail Running,10,1,165
+POS-700592,2024-01-14,S110,Pittsburgh,C. Sullivan,412-555-7533,cole.sullivan@example.com,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700474,2024-01-16,S109,Burlington,J. Dubois,802-555-2270,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700744,2024-01-19,S106,Boston,M. Kowalski,617-555-7514,marcus.kowalski@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700103,2024-01-23,S108,Portland,S. Abbasi,207-555-5340,sofia.abbasi@example.com,FF-RR,Rainline Road,Road Running,9.5,1,150
+POS-700292,2024-01-23,S112,Juneau,D. Rossi,907-555-2654,,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700049,2024-01-24,S109,Burlington,D. Sullivan,802-555-1685,dev.sullivan@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700310,2024-01-24,S110,Pittsburgh,C. Adeyemi,412-555-8629,,FF-CH,Cedar Mid Hiker,Hiking,8,1,185
+POS-700645,2024-01-26,S111,Asheville,C. Larsen,828-555-0847,,FF-TT,Tidewater Trail,Trail Running,8.5,1,165
+POS-700257,2024-01-31,S103,Bellingham,L. Delgado,360-555-1300,leo.delgado@example.com,FF-RR,Rainline Road,Road Running,9.5,1,150
+POS-700716,2024-01-31,S109,Burlington,M. Petrov,802-555-9739,,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700454,2024-02-01,S112,Juneau,G. Lindqvist,907-555-7405,grace.lindqvist@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700485,2024-02-01,S109,Burlington,L. Walsh,802-555-8885,,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700224,2024-02-04,S105,Eugene,E. Abbasi,541-555-7612,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700551,2024-02-05,S107,Providence,K. Sato,401-555-5633,,FF-TT,Tidewater Trail,Trail Running,8.5,1,165
+POS-700567,2024-02-05,S107,Providence,L. Garcia,401-555-6929,liam.garcia@example.com,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700067,2024-02-06,S106,Boston,F. Petrov,617-555-4903,felix.petrov@example.com,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700263,2024-02-06,S105,Eugene,E. Vargas,541-555-3125,emma.vargas@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700615,2024-02-08,S106,Boston,M. Osei,617-555-6006,marcus.osei@example.com,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700256,2024-02-09,S103,Bellingham,L. Delgado,360-555-1300,,FF-CH,Cedar Mid Hiker,Hiking,9.5,1,185
+POS-700376,2024-02-09,S111,Asheville,C. Reid,828-555-7477,,FF-TT,Tidewater Trail,Trail Running,10,1,165
+POS-700288,2024-02-10,S112,Juneau,S. Larsen,907-555-7289,silas.larsen@example.com,FF-CH,Cedar Mid Hiker,Hiking,10,1,185
+POS-700346,2024-02-10,S106,Boston,L. Tanaka,617-555-0851,,FF-CH,Cedar Mid Hiker,Hiking,10.5,1,185
+POS-700370,2024-02-11,S104,Portland,O. Haddad,503-555-1832,,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700698,2024-02-11,S111,Asheville,T. Larsen,828-555-9560,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700153,2024-02-12,S109,Burlington,E. Haddad,802-555-2295,,FF-CH,Cedar Mid Hiker,Hiking,8.5,1,185
+POS-700045,2024-02-16,S107,Providence,N. Petrov,401-555-0823,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700717,2024-02-18,S109,Burlington,M. Petrov,802-555-9739,,FF-CH,Cedar Mid Hiker,Hiking,8.5,1,185
+POS-700172,2024-02-20,S111,Asheville,O. Baker,828-555-0578,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700778,2024-02-20,S108,Portland,D. Delgado,207-555-3678,,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700616,2024-02-22,S106,Boston,M. Osei,617-555-6006,,FF-TT,Tidewater Trail,Trail Running,11.5,1,165
+POS-700685,2024-02-23,S110,Pittsburgh,S. Abbasi,412-555-7934,,FF-CH,Cedar Mid Hiker,Hiking,9.5,1,185
+POS-700279,2024-02-24,S104,Portland,T. Delgado,503-555-5988,,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700199,2024-02-25,S112,Juneau,T. Patel,907-555-0954,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700735,2024-02-26,S101,Seattle,T. Lindqvist,206-555-3370,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700777,2024-02-27,S108,Portland,S. Olsen,207-555-9848,sofia.olsen@example.com,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700252,2024-02-29,S110,Pittsburgh,M. Sullivan,412-555-3124,maren.sullivan@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700428,2024-03-01,S112,Juneau,M. Rossi,907-555-2009,,FF-CH,Cedar Mid Hiker,Hiking,7,1,185
+POS-700056,2024-03-04,S104,Portland,A. Nguyen,503-555-7557,andre.nguyen@example.com,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700094,2024-03-04,S111,Asheville,J. Okafor,828-555-6511,,FF-TT,Tidewater Trail,Trail Running,8,1,165
+POS-700337,2024-03-05,S112,Juneau,M. Bergstrom,907-555-2203,marcus.bergstrom@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700073,2024-03-13,S104,Portland,N. Dubois,503-555-5056,nora.dubois@example.com,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700089,2024-03-13,S112,Juneau,E. Santos,907-555-2435,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700529,2024-03-18,S106,Boston,T. Rossi,617-555-2791,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700510,2024-03-21,S102,Tacoma,J. Sullivan,253-555-0149,,FF-CH,Cedar Mid Hiker,Hiking,7,1,185
+POS-700190,2024-03-22,S104,Portland,L. Abbasi,503-555-0116,,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700494,2024-03-22,S106,Boston,D. Adeyemi,617-555-6240,diego.adeyemi@example.com,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700326,2024-03-24,S110,Pittsburgh,T. Kim,412-555-5068,talia.kim@example.com,FF-CH,Cedar Mid Hiker,Hiking,12,1,185
+POS-700527,2024-03-24,S106,Boston,T. Rossi,617-555-2791,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700356,2024-03-28,S109,Burlington,C. Mbeki,802-555-2241,,FF-CH,Cedar Mid Hiker,Hiking,8.5,1,185
+POS-700437,2024-03-28,S101,Seattle,O. Bianchi,206-555-8134,,FF-TT,Tidewater Trail,Trail Running,11.5,1,165
+POS-700178,2024-03-30,S108,Portland,O. Nguyen,207-555-0958,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700277,2024-04-01,S109,Burlington,N. Mbeki,802-555-8682,noah.mbeki@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700334,2024-04-01,S108,Portland,M. Santos,207-555-9033,,FF-TT,Tidewater Trail,Trail Running,11.5,1,165
+POS-700656,2024-04-02,S103,Bellingham,R. Kim,360-555-7763,ruth.kim@example.com,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700712,2024-04-06,S108,Portland,C. Garcia,207-555-8498,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700391,2024-04-07,S109,Burlington,F. Halvorsen,802-555-6692,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700617,2024-04-08,S109,Burlington,C. Osei,802-555-1852,caleb.osei@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700051,2024-04-09,S106,Boston,S. Castillo,617-555-9286,,FF-CH,Cedar Mid Hiker,Hiking,11,1,185
+POS-700167,2024-04-09,S112,Juneau,V. Okafor,907-555-5855,,FF-TT,Tidewater Trail,Trail Running,9.5,1,165
+POS-700085,2024-04-11,S103,Bellingham,E. Castillo,360-555-7181,emil.castillo@example.com,FF-TT,Tidewater Trail,Trail Running,7.5,1,165
+POS-700467,2024-04-15,S110,Pittsburgh,M. Sullivan,412-555-7181,marcus.sullivan@example.com,FF-RR,Rainline Road,Road Running,7,1,150
+POS-700676,2024-04-18,S107,Providence,Z. Kim,401-555-9473,zoe.kim@example.com,FF-TT,Tidewater Trail,Trail Running,8.5,1,165
+POS-700652,2024-04-20,S104,Portland,E. Fraser,503-555-3295,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700800,2024-04-21,S111,Asheville,N. Lindgren,828-555-9951,,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700754,2024-04-22,S104,Portland,A. Lindqvist,503-555-5308,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700450,2024-04-23,S101,Seattle,P. Hughes,206-555-7651,,FF-TT,Tidewater Trail,Trail Running,10.5,1,165
+POS-700774,2024-04-24,S111,Asheville,N. Arroyo,828-555-2754,naomi.arroyo@example.com,FF-RR,Rainline Road,Road Running,7,1,150
+POS-700525,2024-04-25,S106,Boston,T. Rossi,617-555-2791,,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700639,2024-04-26,S105,Eugene,V. Bergstrom,541-555-6514,vera.bergstrom@example.com,FF-TT,Tidewater Trail,Trail Running,8.5,1,165
+POS-700697,2024-04-26,S105,Eugene,C. Fraser,541-555-1011,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700318,2024-04-30,S112,Juneau,E. Sullivan,907-555-2325,,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700287,2024-05-01,S112,Juneau,S. Larsen,907-555-7289,,FF-CH,Cedar Mid Hiker,Hiking,9.5,1,185
+POS-700050,2024-05-02,S109,Burlington,S. Novak,802-555-1261,,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700061,2024-05-03,S111,Asheville,A. Iverson,828-555-5742,arjun.iverson@example.com,FF-TT,Tidewater Trail,Trail Running,11.5,1,165
+POS-700390,2024-05-04,S109,Burlington,F. Halvorsen,802-555-6692,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700687,2024-05-13,S101,Seattle,E. Dubois,206-555-5483,,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700677,2024-05-14,S107,Providence,Z. Kim,401-555-9473,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700715,2024-05-14,S102,Tacoma,S. Ortiz,253-555-0819,,FF-RR,Rainline Road,Road Running,11.5,1,150
+POS-700784,2024-05-16,S108,Portland,D. Delgado,207-555-3678,,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700070,2024-05-22,S101,Seattle,I. Petrov,206-555-0352,,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700466,2024-05-23,S106,Boston,T. Mwangi,617-555-5958,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700147,2024-05-25,S109,Burlington,L. Arroyo,802-555-1824,lucas.arroyo@example.com,FF-TT,Tidewater Trail,Trail Running,8,1,165
+POS-700126,2024-05-26,S108,Portland,A. Reid,207-555-0597,,FF-TT,Tidewater Trail,Trail Running,9.5,1,165
+POS-700118,2024-05-27,S102,Tacoma,O. Patel,253-555-1841,,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700009,2024-05-28,S103,Bellingham,R. Bianchi,360-555-4440,,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700192,2024-05-28,S108,Portland,E. Castillo,207-555-8230,,FF-CH,Cedar Mid Hiker,Hiking,9.5,1,185
+POS-700560,2024-05-29,S107,Providence,L. Garcia,401-555-6929,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700260,2024-06-04,S105,Eugene,L. Petrov,541-555-6628,,FF-CH,Cedar Mid Hiker,Hiking,8.5,1,185
+POS-700297,2024-06-04,S101,Seattle,N. Thorne,206-555-5363,naomi.thorne@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700575,2024-06-08,S112,Juneau,T. Okafor,907-555-8654,tobias.okafor@example.com,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700381,2024-06-10,S107,Providence,K. Baker,401-555-3255,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700342,2024-06-12,S102,Tacoma,N. Nguyen,253-555-5944,noah.nguyen@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700779,2024-06-13,S108,Portland,D. Delgado,207-555-3678,,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700675,2024-06-16,S107,Providence,Z. Kim,401-555-9473,zoe.kim@example.com,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700603,2024-06-18,S105,Eugene,A. Fraser,541-555-3135,ava.fraser@example.com,FF-TT,Tidewater Trail,Trail Running,7.5,1,165
+POS-700724,2024-07-05,S107,Providence,C. Larsen,401-555-6873,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700101,2024-07-08,S105,Eugene,S. Kim,541-555-3848,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700462,2024-07-09,S101,Seattle,A. Lindgren,206-555-6196,ava.lindgren@example.com,FF-RR,Rainline Road,Road Running,9.5,1,150
+POS-700075,2024-07-10,S104,Portland,N. Dubois,503-555-5056,,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700426,2024-07-14,S112,Juneau,O. Petrov,907-555-5112,,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700559,2024-07-14,S107,Providence,L. Garcia,401-555-6929,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700602,2024-07-15,S105,Eugene,A. Fraser,541-555-3135,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700546,2024-07-16,S107,Providence,K. Sato,401-555-5633,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700497,2024-07-19,S106,Boston,D. Adeyemi,617-555-6240,diego.adeyemi@example.com,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700672,2024-07-19,S107,Providence,Z. Kim,401-555-9473,,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700476,2024-07-21,S102,Tacoma,L. Petrov,253-555-9897,lucas.petrov@example.com,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700653,2024-07-22,S103,Bellingham,T. Petrov,360-555-3957,theo.petrov@example.com,FF-CH,Cedar Mid Hiker,Hiking,7,1,185
+POS-700021,2024-07-23,S107,Providence,S. Patel,401-555-1932,simon.patel@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700217,2024-07-24,S103,Bellingham,E. Kim,360-555-8910,emma.kim@example.com,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700803,2024-07-24,S112,Juneau,N. Olsen,907-555-1258,,FF-TT,Tidewater Trail,Trail Running,10.5,1,165
+POS-700108,2024-07-28,S108,Portland,S. Abbasi,207-555-5340,sofia.abbasi@example.com,FF-TT,Tidewater Trail,Trail Running,10,1,165
+POS-700117,2024-07-28,S102,Tacoma,O. Patel,253-555-1841,,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700238,2024-07-29,S106,Boston,F. Arroyo,617-555-8099,,FF-TT,Tidewater Trail,Trail Running,8.5,1,165
+POS-700379,2024-07-30,S107,Providence,K. Baker,401-555-3255,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700477,2024-07-31,S102,Tacoma,L. Petrov,253-555-9897,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700694,2024-08-02,S105,Eugene,C. Fraser,541-555-1011,,FF-RR,Rainline Road,Road Running,11.5,1,150
+POS-700025,2024-08-03,S107,Providence,C. Garcia,401-555-0462,,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700131,2024-08-06,S111,Asheville,L. Adeyemi,828-555-9430,lucas.adeyemi@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700173,2024-08-06,S111,Asheville,O. Baker,828-555-0578,,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700718,2024-08-06,S109,Burlington,M. Petrov,802-555-9739,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700719,2024-08-06,S109,Burlington,M. Petrov,802-555-9739,,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700354,2024-08-07,S107,Providence,E. Santos,401-555-2569,,FF-TT,Tidewater Trail,Trail Running,9.5,1,165
+POS-700758,2024-08-07,S112,Juneau,E. Patel,907-555-6482,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700109,2024-08-15,S108,Portland,S. Abbasi,207-555-5340,sofia.abbasi@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700729,2024-08-16,S107,Providence,C. Larsen,401-555-6873,clara.larsen@example.com,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700509,2024-08-17,S102,Tacoma,J. Sullivan,253-555-0149,,FF-TT,Tidewater Trail,Trail Running,7,1,165
+POS-700275,2024-08-20,S110,Pittsburgh,Z. Lindgren,412-555-4067,,FF-TT,Tidewater Trail,Trail Running,7.5,1,165
+POS-700315,2024-08-22,S112,Juneau,E. Sullivan,907-555-2325,emma.sullivan@example.com,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700439,2024-08-22,S105,Eugene,R. Abbasi,541-555-6916,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700064,2024-08-26,S103,Bellingham,J. Lindqvist,360-555-3645,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700200,2024-08-28,S108,Portland,K. Sullivan,207-555-4275,,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700143,2024-08-30,S109,Burlington,N. Walsh,802-555-6192,nora.walsh@example.com,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700285,2024-08-30,S102,Tacoma,S. Abbasi,253-555-6725,simon.abbasi@example.com,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700226,2024-09-02,S105,Eugene,O. Reid,541-555-4476,olivia.reid@example.com,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700191,2024-09-03,S104,Portland,L. Abbasi,503-555-0116,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700781,2024-09-05,S108,Portland,D. Delgado,207-555-3678,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700804,2024-09-06,S112,Juneau,N. Olsen,907-555-1258,noah.olsen@example.com,FF-CH,Cedar Mid Hiker,Hiking,10.5,1,185
+POS-700545,2024-09-07,S102,Tacoma,E. Rossi,253-555-4790,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700303,2024-09-11,S109,Burlington,M. Mbeki,802-555-4274,,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700102,2024-09-13,S108,Portland,S. Abbasi,207-555-5340,,FF-RR,Rainline Road,Road Running,9.5,1,150
+POS-700709,2024-09-13,S111,Asheville,O. Vargas,828-555-9148,owen.vargas@example.com,FF-CH,Cedar Mid Hiker,Hiking,9.5,1,185
+POS-700680,2024-09-14,S107,Providence,Z. Kim,401-555-9473,,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700743,2024-09-16,S106,Boston,M. Kowalski,617-555-7514,,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700399,2024-09-17,S108,Portland,L. Novak,207-555-5160,lucas.novak@example.com,FF-RR,Rainline Road,Road Running,11.5,1,150
+POS-700524,2024-09-18,S103,Bellingham,D. Baker,360-555-2779,,FF-CH,Cedar Mid Hiker,Hiking,10,1,185
+POS-700087,2024-09-20,S103,Bellingham,E. Castillo,360-555-7181,,FF-TT,Tidewater Trail,Trail Running,7.5,1,165
+POS-700345,2024-09-20,S106,Boston,L. Tanaka,617-555-0851,,FF-TT,Tidewater Trail,Trail Running,10.5,1,165
+POS-700383,2024-09-20,S107,Providence,K. Baker,401-555-3255,kai.baker@example.com,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700012,2024-09-23,S108,Portland,I. Dubois,207-555-5227,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700098,2024-09-28,S103,Bellingham,E. Delgado,360-555-2929,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700227,2024-09-29,S105,Eugene,O. Reid,541-555-4476,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700530,2024-09-29,S106,Boston,T. Rossi,617-555-2791,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700213,2024-10-01,S104,Portland,S. Kim,503-555-9738,sofia.kim@example.com,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700320,2024-10-01,S111,Asheville,L. Larsen,828-555-6224,,FF-RR,Rainline Road,Road Running,11.5,1,150
+POS-700385,2024-10-01,S107,Providence,K. Baker,401-555-3255,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700384,2024-10-02,S107,Providence,K. Baker,401-555-3255,,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700538,2024-10-02,S112,Juneau,L. Hughes,907-555-3483,lucas.hughes@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700578,2024-10-02,S111,Asheville,K. Osei,828-555-8185,kai.osei@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700763,2024-10-03,S106,Boston,R. Fraser,617-555-3378,rohan.fraser@example.com,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700674,2024-10-04,S107,Providence,Z. Kim,401-555-9473,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700752,2024-10-04,S104,Portland,I. Reid,503-555-3144,,FF-CH,Cedar Mid Hiker,Hiking,11,1,185
+POS-700531,2024-10-05,S106,Boston,T. Rossi,617-555-2791,,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700658,2024-10-05,S103,Bellingham,R. Kim,360-555-7763,ruth.kim@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700400,2024-10-06,S108,Portland,L. Novak,207-555-5160,lucas.novak@example.com,FF-TT,Tidewater Trail,Trail Running,11.5,1,165
+POS-700352,2024-10-08,S112,Juneau,E. Patel,907-555-5643,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700302,2024-10-09,S109,Burlington,M. Mbeki,802-555-4274,mia.mbeki@example.com,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700043,2024-10-17,S107,Providence,S. Walsh,401-555-3301,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700670,2024-10-20,S102,Tacoma,P. Walsh,253-555-6698,,FF-CH,Cedar Mid Hiker,Hiking,10.5,1,185
+POS-700136,2024-10-22,S102,Tacoma,J. Bianchi,253-555-9667,,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700159,2024-10-23,S109,Burlington,W. Baker,802-555-1971,,FF-CH,Cedar Mid Hiker,Hiking,10.5,1,185
+POS-700042,2024-10-25,S104,Portland,E. Delgado,503-555-8131,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700079,2024-10-25,S103,Bellingham,E. Castillo,360-555-7181,,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700057,2024-10-29,S107,Providence,V. Adeyemi,401-555-2430,vera.adeyemi@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700095,2024-10-31,S102,Tacoma,N. Hughes,253-555-1551,naomi.hughes@example.com,FF-TT,Tidewater Trail,Trail Running,10.5,1,165
+POS-700156,2024-11-08,S105,Eugene,L. Lindqvist,541-555-8245,lena.lindqvist@example.com,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700736,2024-11-10,S108,Portland,L. Mbeki,207-555-8906,leo.mbeki@example.com,FF-CH,Cedar Mid Hiker,Hiking,7,1,185
+POS-700372,2024-11-11,S112,Juneau,V. Sullivan,907-555-5505,,FF-TT,Tidewater Trail,Trail Running,11.5,1,165
+POS-700573,2024-11-11,S109,Burlington,A. Sullivan,802-555-1658,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700422,2024-11-15,S112,Juneau,O. Petrov,907-555-5112,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700114,2024-11-16,S101,Seattle,R. Lindgren,206-555-3312,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700225,2024-11-19,S105,Eugene,O. Reid,541-555-4476,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700495,2024-11-19,S106,Boston,D. Adeyemi,617-555-6240,,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700446,2024-11-21,S102,Tacoma,V. Osei,253-555-6704,vera.osei@example.com,FF-CH,Cedar Mid Hiker,Hiking,12,1,185
+POS-700642,2024-11-21,S104,Portland,A. Haddad,503-555-0179,,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700046,2024-11-23,S107,Providence,N. Petrov,401-555-0823,,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700289,2024-11-25,S112,Juneau,S. Larsen,907-555-7289,,FF-TT,Tidewater Trail,Trail Running,10,1,165
+POS-700174,2024-11-26,S108,Portland,O. Nguyen,207-555-0958,,FF-CH,Cedar Mid Hiker,Hiking,11,1,185
+POS-700683,2024-11-26,S110,Pittsburgh,S. Abbasi,412-555-7934,silas.abbasi@example.com,FF-TT,Tidewater Trail,Trail Running,9.5,1,165
+POS-700429,2024-11-27,S112,Juneau,M. Rossi,907-555-2009,maren.rossi@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700808,2024-11-30,S104,Portland,Z. Walsh,503-555-6398,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700111,2024-12-07,S102,Tacoma,V. Iverson,253-555-3784,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700071,2024-12-13,S103,Bellingham,T. Nguyen,360-555-4033,,FF-CH,Cedar Mid Hiker,Hiking,7,1,185
+POS-700015,2024-12-17,S107,Providence,J. Thorne,401-555-8458,,FF-CH,Cedar Mid Hiker,Hiking,9.5,1,185
+POS-700214,2024-12-20,S104,Portland,S. Kim,503-555-9738,sofia.kim@example.com,FF-TT,Tidewater Trail,Trail Running,8,1,165
+POS-700301,2024-12-22,S109,Burlington,M. Mbeki,802-555-4274,mia.mbeki@example.com,FF-TT,Tidewater Trail,Trail Running,8,1,165
+POS-700534,2024-12-22,S112,Juneau,J. Hughes,907-555-0160,jonah.hughes@example.com,FF-TT,Tidewater Trail,Trail Running,7.5,1,165
+POS-700005,2024-12-23,S109,Burlington,E. Patel,802-555-7240,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700282,2024-12-24,S102,Tacoma,S. Abbasi,253-555-6725,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700323,2024-12-24,S112,Juneau,A. Thorne,907-555-5257,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700624,2024-12-24,S112,Juneau,N. Iverson,907-555-7769,,FF-TT,Tidewater Trail,Trail Running,7,1,165
+POS-700203,2024-12-25,S108,Portland,L. Haddad,207-555-9690,lena.haddad@example.com,FF-CH,Cedar Mid Hiker,Hiking,8.5,1,185
+POS-700572,2024-12-25,S109,Burlington,A. Sullivan,802-555-1658,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700588,2024-12-30,S103,Bellingham,A. Haddad,360-555-8414,,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700726,2024-12-30,S107,Providence,C. Larsen,401-555-6873,clara.larsen@example.com,FF-TT,Tidewater Trail,Trail Running,11.5,1,165
+POS-700663,2025-01-03,S108,Portland,C. Olsen,207-555-1045,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700013,2025-01-04,S107,Providence,J. Thorne,401-555-8458,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700135,2025-01-05,S102,Tacoma,J. Bianchi,253-555-9667,,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700036,2025-01-06,S111,Asheville,C. Ortiz,828-555-2649,clara.ortiz@example.com,FF-CH,Cedar Mid Hiker,Hiking,12,1,185
+POS-700493,2025-01-09,S112,Juneau,S. Haddad,907-555-7008,,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700666,2025-01-09,S102,Tacoma,P. Walsh,253-555-6698,,FF-TT,Tidewater Trail,Trail Running,10.5,1,165
+POS-700701,2025-01-09,S105,Eugene,N. Reid,541-555-4085,naomi.reid@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700455,2025-01-10,S101,Seattle,A. Lindgren,206-555-6196,,FF-RR,Rainline Road,Road Running,9.5,1,150
+POS-700518,2025-01-13,S108,Portland,R. Halvorsen,207-555-6814,,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700328,2025-01-14,S108,Portland,E. Rossi,207-555-7473,,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700593,2025-01-14,S107,Providence,A. Castillo,401-555-8971,,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700336,2025-01-17,S112,Juneau,M. Bergstrom,907-555-2203,marcus.bergstrom@example.com,FF-TT,Tidewater Trail,Trail Running,7.5,1,165
+POS-700198,2025-01-24,S112,Juneau,T. Patel,907-555-0954,theo.patel@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700360,2025-01-24,S112,Juneau,A. Kim,907-555-3009,,FF-TT,Tidewater Trail,Trail Running,9.5,1,165
+POS-700011,2025-01-25,S108,Portland,I. Dubois,207-555-5227,isla.dubois@example.com,FF-CH,Cedar Mid Hiker,Hiking,10,1,185
+POS-700129,2025-01-26,S104,Portland,L. Nguyen,503-555-3880,lucas.nguyen@example.com,FF-CH,Cedar Mid Hiker,Hiking,8.5,1,185
+POS-700157,2025-01-26,S105,Eugene,J. Patel,541-555-7606,jonah.patel@example.com,FF-TT,Tidewater Trail,Trail Running,10,1,165
+POS-700387,2025-01-28,S107,Providence,K. Baker,401-555-3255,kai.baker@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700270,2025-01-29,S110,Pittsburgh,K. Lindqvist,412-555-8617,kai.lindqvist@example.com,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700721,2025-01-31,S109,Burlington,M. Petrov,802-555-9739,marcus.petrov@example.com,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700793,2025-02-03,S101,Seattle,O. Haddad,206-555-4565,,FF-RR,Rainline Road,Road Running,11.5,1,150
+POS-700552,2025-02-04,S107,Providence,K. Sato,401-555-5633,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700792,2025-02-04,S101,Seattle,O. Haddad,206-555-4565,,FF-RR,Rainline Road,Road Running,11.5,1,150
+POS-700066,2025-02-05,S106,Boston,F. Petrov,617-555-4903,felix.petrov@example.com,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700678,2025-02-06,S107,Providence,Z. Kim,401-555-9473,zoe.kim@example.com,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700365,2025-02-07,S108,Portland,L. Castillo,207-555-3639,,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700762,2025-02-07,S107,Providence,M. Novak,401-555-6449,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700184,2025-02-08,S103,Bellingham,E. Sullivan,360-555-3694,,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700664,2025-02-08,S104,Portland,P. Kowalski,503-555-7888,priya.kowalski@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700457,2025-02-09,S101,Seattle,A. Lindgren,206-555-6196,,FF-CH,Cedar Mid Hiker,Hiking,10,1,185
+POS-700699,2025-02-09,S111,Asheville,T. Larsen,828-555-9560,,FF-RR,Rainline Road,Road Running,11.5,1,150
+POS-700498,2025-02-11,S104,Portland,I. Okafor,503-555-4486,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700205,2025-02-15,S108,Portland,I. Arroyo,207-555-7562,ines.arroyo@example.com,FF-RR,Rainline Road,Road Running,9.5,1,150
+POS-700249,2025-02-18,S106,Boston,E. Lindqvist,617-555-6100,,FF-TT,Tidewater Trail,Trail Running,9.5,1,165
+POS-700416,2025-02-18,S112,Juneau,O. Petrov,907-555-5112,owen.petrov@example.com,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700574,2025-02-20,S112,Juneau,T. Okafor,907-555-8654,tobias.okafor@example.com,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700601,2025-02-20,S109,Burlington,I. Bianchi,802-555-5374,ines.bianchi@example.com,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700162,2025-02-22,S109,Burlington,W. Baker,802-555-1971,wren.baker@example.com,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700160,2025-02-23,S109,Burlington,W. Baker,802-555-1971,wren.baker@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700228,2025-02-27,S105,Eugene,O. Reid,541-555-4476,,FF-TT,Tidewater Trail,Trail Running,11.5,1,165
+POS-700486,2025-03-01,S108,Portland,I. Hughes,207-555-1075,,FF-TT,Tidewater Trail,Trail Running,7.5,1,165
+POS-700458,2025-03-02,S101,Seattle,A. Lindgren,206-555-6196,ava.lindgren@example.com,FF-CH,Cedar Mid Hiker,Hiking,10,1,185
+POS-700550,2025-03-02,S107,Providence,K. Sato,401-555-5633,kai.sato@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700380,2025-03-03,S107,Providence,K. Baker,401-555-3255,,FF-CH,Cedar Mid Hiker,Hiking,10.5,1,185
+POS-700453,2025-03-04,S101,Seattle,P. Hughes,206-555-7651,priya.hughes@example.com,FF-CH,Cedar Mid Hiker,Hiking,11,1,185
+POS-700266,2025-03-07,S103,Bellingham,A. Mbeki,360-555-8078,,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700068,2025-03-09,S110,Pittsburgh,P. Okafor,412-555-0549,priya.okafor@example.com,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700382,2025-03-10,S107,Providence,K. Baker,401-555-3255,kai.baker@example.com,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700007,2025-03-11,S103,Bellingham,R. Bianchi,360-555-4440,,FF-CH,Cedar Mid Hiker,Hiking,10.5,1,185
+POS-700589,2025-03-19,S103,Bellingham,A. Haddad,360-555-8414,anika.haddad@example.com,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700722,2025-03-19,S109,Burlington,M. Petrov,802-555-9739,,FF-TT,Tidewater Trail,Trail Running,8.5,1,165
+POS-700183,2025-03-28,S109,Burlington,G. Vargas,802-555-4110,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700636,2025-03-28,S101,Seattle,P. Tanaka,206-555-9182,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700756,2025-03-29,S101,Seattle,E. Iverson,206-555-3496,elena.iverson@example.com,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700176,2025-04-01,S108,Portland,O. Nguyen,207-555-0958,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700113,2025-04-02,S101,Seattle,R. Lindgren,206-555-3312,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700367,2025-04-02,S109,Burlington,M. Reid,802-555-0195,maren.reid@example.com,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700682,2025-04-03,S107,Providence,Z. Kim,401-555-9473,,FF-CH,Cedar Mid Hiker,Hiking,8.5,1,185
+POS-700234,2025-04-04,S106,Boston,F. Arroyo,617-555-8099,freya.arroyo@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700668,2025-04-10,S102,Tacoma,P. Walsh,253-555-6698,,FF-CH,Cedar Mid Hiker,Hiking,10.5,1,185
+POS-700643,2025-04-11,S104,Portland,D. Olsen,503-555-9554,dev.olsen@example.com,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700750,2025-04-12,S101,Seattle,N. Dubois,206-555-3413,naomi.dubois@example.com,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700168,2025-04-13,S106,Boston,V. Ortiz,617-555-4202,,FF-TT,Tidewater Trail,Trail Running,10,1,165
+POS-700706,2025-04-13,S105,Eugene,F. Dubois,541-555-1107,,FF-TT,Tidewater Trail,Trail Running,7.5,1,165
+POS-700745,2025-04-14,S106,Boston,M. Kowalski,617-555-7514,marcus.kowalski@example.com,FF-CH,Cedar Mid Hiker,Hiking,8,1,185
+POS-700622,2025-04-16,S112,Juneau,N. Iverson,907-555-7769,,FF-RR,Rainline Road,Road Running,7,1,150
+POS-700730,2025-04-18,S107,Providence,C. Larsen,401-555-6873,clara.larsen@example.com,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700641,2025-04-20,S104,Portland,A. Haddad,503-555-0179,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700163,2025-04-22,S112,Juneau,M. Kim,907-555-7783,maren.kim@example.com,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700487,2025-04-23,S108,Portland,I. Hughes,207-555-1075,isla.hughes@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700413,2025-04-25,S105,Eugene,A. Kim,541-555-8882,,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700316,2025-04-27,S112,Juneau,E. Sullivan,907-555-2325,emma.sullivan@example.com,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700139,2025-04-28,S102,Tacoma,J. Bianchi,253-555-9667,,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700100,2025-05-02,S105,Eugene,S. Kim,541-555-3848,simon.kim@example.com,FF-CH,Cedar Mid Hiker,Hiking,10.5,1,185
+POS-700341,2025-05-08,S107,Providence,C. Petrov,401-555-2931,,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700586,2025-05-14,S102,Tacoma,J. Thorne,253-555-2964,jalen.thorne@example.com,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700704,2025-05-14,S110,Pittsburgh,Y. Bianchi,412-555-2496,,FF-TT,Tidewater Trail,Trail Running,10,1,165
+POS-700714,2025-05-15,S105,Eugene,N. Garcia,541-555-4720,naomi.garcia@example.com,FF-TT,Tidewater Trail,Trail Running,7,1,165
+POS-700452,2025-05-19,S101,Seattle,P. Hughes,206-555-7651,priya.hughes@example.com,FF-CH,Cedar Mid Hiker,Hiking,11,1,185
+POS-700562,2025-05-19,S107,Providence,L. Garcia,401-555-6929,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700091,2025-05-20,S105,Eugene,Y. Vargas,541-555-7000,yuki.vargas@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700637,2025-05-20,S101,Seattle,P. Tanaka,206-555-9182,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700662,2025-05-22,S108,Portland,C. Olsen,207-555-1045,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700629,2025-05-24,S105,Eugene,J. Castillo,541-555-9998,,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700742,2025-05-25,S109,Burlington,Y. Hughes,802-555-1585,,FF-RR,Rainline Road,Road Running,7,1,150
+POS-700766,2025-05-27,S105,Eugene,T. Olsen,541-555-0162,talia.olsen@example.com,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700375,2025-05-28,S111,Asheville,C. Reid,828-555-7477,clara.reid@example.com,FF-CH,Cedar Mid Hiker,Hiking,10,1,185
+POS-700120,2025-05-30,S102,Tacoma,O. Patel,253-555-1841,,FF-CH,Cedar Mid Hiker,Hiking,8,1,185
+POS-700265,2025-06-03,S105,Eugene,E. Vargas,541-555-3125,,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700555,2025-06-04,S108,Portland,S. Thorne,207-555-0452,,FF-RR,Rainline Road,Road Running,11.5,1,150
+POS-700408,2025-06-06,S110,Pittsburgh,D. Lindqvist,412-555-0565,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700761,2025-06-06,S110,Pittsburgh,O. Larsen,412-555-2308,,FF-RR,Rainline Road,Road Running,11.5,1,150
+POS-700526,2025-06-07,S106,Boston,T. Rossi,617-555-2791,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700508,2025-06-08,S111,Asheville,O. Bianchi,828-555-9073,owen.bianchi@example.com,FF-CH,Cedar Mid Hiker,Hiking,11,1,185
+POS-700628,2025-06-08,S112,Juneau,A. Kowalski,907-555-3406,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700395,2025-06-12,S110,Pittsburgh,I. Kim,412-555-4394,ines.kim@example.com,FF-TT,Tidewater Trail,Trail Running,10,1,165
+POS-700179,2025-06-13,S108,Portland,O. Nguyen,207-555-0958,,FF-CH,Cedar Mid Hiker,Hiking,11,1,185
+POS-700138,2025-06-18,S102,Tacoma,J. Bianchi,253-555-9667,,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700397,2025-06-18,S108,Portland,L. Novak,207-555-5160,,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700008,2025-06-21,S103,Bellingham,R. Bianchi,360-555-4440,rohan.bianchi@example.com,FF-TT,Tidewater Trail,Trail Running,10.5,1,165
+POS-700165,2025-06-21,S112,Juneau,V. Okafor,907-555-5855,vera.okafor@example.com,FF-CH,Cedar Mid Hiker,Hiking,9.5,1,185
+POS-700442,2025-06-21,S105,Eugene,R. Abbasi,541-555-6916,rohan.abbasi@example.com,FF-TT,Tidewater Trail,Trail Running,10,1,165
+POS-700142,2025-06-24,S109,Burlington,N. Walsh,802-555-6192,nora.walsh@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700154,2025-06-24,S109,Burlington,E. Haddad,802-555-2295,,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700358,2025-06-25,S108,Portland,P. Garcia,207-555-4524,,FF-CH,Cedar Mid Hiker,Hiking,10.5,1,185
+POS-700482,2025-06-26,S111,Asheville,Z. Kowalski,828-555-0576,,FF-TT,Tidewater Trail,Trail Running,7,1,165
+POS-700149,2025-06-27,S102,Tacoma,A. Mwangi,253-555-8079,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700780,2025-06-28,S108,Portland,D. Delgado,207-555-3678,,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700231,2025-06-29,S112,Juneau,L. Vargas,907-555-6388,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700305,2025-06-30,S102,Tacoma,L. Novak,253-555-1987,,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700444,2025-07-01,S102,Tacoma,V. Osei,253-555-6704,vera.osei@example.com,FF-TT,Tidewater Trail,Trail Running,12,1,165
+POS-700478,2025-07-01,S108,Portland,S. Garcia,207-555-0306,simon.garcia@example.com,FF-RR,Rainline Road,Road Running,7,1,150
+POS-700540,2025-07-04,S101,Seattle,T. Haddad,206-555-3268,,FF-TT,Tidewater Trail,Trail Running,8.5,1,165
+POS-700104,2025-07-07,S108,Portland,S. Abbasi,207-555-5340,,FF-CH,Cedar Mid Hiker,Hiking,10,1,185
+POS-700409,2025-07-09,S110,Pittsburgh,D. Lindqvist,412-555-0565,,FF-TT,Tidewater Trail,Trail Running,10,1,165
+POS-700727,2025-07-10,S107,Providence,C. Larsen,401-555-6873,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700655,2025-07-11,S109,Burlington,V. Patel,802-555-2432,vera.patel@example.com,FF-RR,Rainline Road,Road Running,7,1,150
+POS-700797,2025-07-11,S108,Portland,P. Rossi,207-555-8527,priya.rossi@example.com,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700134,2025-07-12,S102,Tacoma,N. Abbasi,253-555-9639,,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700646,2025-07-12,S111,Asheville,C. Larsen,828-555-0847,,FF-TT,Tidewater Trail,Trail Running,8.5,1,165
+POS-700770,2025-07-13,S101,Seattle,T. Reid,206-555-2236,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700242,2025-07-14,S104,Portland,J. Lindqvist,503-555-1108,,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700250,2025-07-14,S101,Seattle,S. Olsen,206-555-8894,,FF-TT,Tidewater Trail,Trail Running,10,1,165
+POS-700222,2025-07-15,S105,Eugene,M. Adeyemi,541-555-1359,,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700284,2025-07-15,S102,Tacoma,S. Abbasi,253-555-6725,,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700613,2025-07-17,S108,Portland,L. Novak,207-555-1013,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700596,2025-07-22,S103,Bellingham,D. Olsen,360-555-8629,,FF-TT,Tidewater Trail,Trail Running,8,1,165
+POS-700582,2025-07-24,S106,Boston,G. Bergstrom,617-555-4655,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700293,2025-07-26,S108,Portland,R. Iverson,207-555-2576,rohan.iverson@example.com,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700496,2025-07-26,S106,Boston,D. Adeyemi,617-555-6240,,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700232,2025-07-29,S112,Juneau,L. Vargas,907-555-6388,liam.vargas@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700393,2025-07-29,S105,Eugene,N. Larsen,541-555-3239,nora.larsen@example.com,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700107,2025-07-30,S108,Portland,S. Abbasi,207-555-5340,,FF-RR,Rainline Road,Road Running,9.5,1,150
+POS-700708,2025-07-30,S111,Asheville,O. Vargas,828-555-9148,owen.vargas@example.com,FF-RR,Rainline Road,Road Running,9.5,1,150
+POS-700511,2025-08-04,S102,Tacoma,J. Sullivan,253-555-0149,jonah.sullivan@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700026,2025-08-07,S102,Tacoma,G. Osei,253-555-9582,,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700294,2025-08-08,S108,Portland,R. Iverson,207-555-2576,rohan.iverson@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700598,2025-08-09,S107,Providence,A. Fraser,401-555-8204,andre.fraser@example.com,FF-CH,Cedar Mid Hiker,Hiking,8.5,1,185
+POS-700788,2025-08-11,S108,Portland,D. Delgado,207-555-3678,diego.delgado@example.com,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700587,2025-08-16,S102,Tacoma,J. Thorne,253-555-2964,jalen.thorne@example.com,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700711,2025-08-17,S108,Portland,C. Garcia,207-555-8498,caleb.garcia@example.com,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700038,2025-08-21,S105,Eugene,A. Baker,541-555-2499,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700597,2025-08-23,S103,Bellingham,D. Olsen,360-555-8629,diego.olsen@example.com,FF-CH,Cedar Mid Hiker,Hiking,8,1,185
+POS-700614,2025-08-25,S108,Portland,L. Novak,207-555-1013,,FF-TT,Tidewater Trail,Trail Running,9.5,1,165
+POS-700125,2025-08-26,S110,Pittsburgh,M. Bergstrom,412-555-1407,maren.bergstrom@example.com,FF-CH,Cedar Mid Hiker,Hiking,11,1,185
+POS-700759,2025-08-28,S112,Juneau,E. Patel,907-555-6482,,FF-CH,Cedar Mid Hiker,Hiking,11,1,185
+POS-700438,2025-08-31,S101,Seattle,O. Bianchi,206-555-8134,,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700314,2025-09-01,S112,Juneau,E. Sullivan,907-555-2325,emma.sullivan@example.com,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700728,2025-09-02,S107,Providence,C. Larsen,401-555-6873,clara.larsen@example.com,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700760,2025-09-04,S110,Pittsburgh,O. Larsen,412-555-2308,,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700280,2025-09-08,S104,Portland,T. Delgado,503-555-5988,,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700264,2025-09-09,S105,Eugene,E. Vargas,541-555-3125,,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700608,2025-09-09,S103,Bellingham,J. Abbasi,360-555-9013,,FF-TT,Tidewater Trail,Trail Running,7,1,165
+POS-700755,2025-09-09,S104,Portland,A. Lindqvist,503-555-5308,,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700519,2025-09-13,S101,Seattle,J. Petrov,206-555-8609,jonah.petrov@example.com,FF-TT,Tidewater Trail,Trail Running,7.5,1,165
+POS-700609,2025-09-14,S105,Eugene,F. Olsen,541-555-5006,freya.olsen@example.com,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700700,2025-09-15,S111,Asheville,T. Larsen,828-555-9560,,FF-TT,Tidewater Trail,Trail Running,11.5,1,165
+POS-700022,2025-09-18,S107,Providence,C. Garcia,401-555-0462,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700481,2025-09-19,S108,Portland,D. Iverson,207-555-4616,,FF-CH,Cedar Mid Hiker,Hiking,10.5,1,185
+POS-700648,2025-09-19,S104,Portland,E. Fraser,503-555-3295,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700304,2025-09-20,S106,Boston,T. Petrov,617-555-9389,,FF-TT,Tidewater Trail,Trail Running,11.5,1,165
+POS-700557,2025-09-22,S108,Portland,S. Thorne,207-555-0452,,FF-RR,Rainline Road,Road Running,11.5,1,150
+POS-700757,2025-09-22,S101,Seattle,E. Iverson,206-555-3496,elena.iverson@example.com,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700563,2025-09-25,S107,Providence,L. Garcia,401-555-6929,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700124,2025-09-26,S101,Seattle,N. Kim,206-555-6382,noah.kim@example.com,FF-TT,Tidewater Trail,Trail Running,8.5,1,165
+POS-700261,2025-09-29,S105,Eugene,L. Petrov,541-555-6628,,FF-CH,Cedar Mid Hiker,Hiking,8.5,1,185
+POS-700591,2025-09-29,S110,Pittsburgh,C. Sullivan,412-555-7533,,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700268,2025-09-30,S103,Bellingham,A. Mbeki,360-555-8078,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700739,2025-09-30,S109,Burlington,E. Delgado,802-555-5547,,FF-RR,Rainline Road,Road Running,9.5,1,150
+POS-700001,2025-10-01,S101,Seattle,M. Chen,206-555-0142,,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700749,2025-10-01,S101,Seattle,N. Dubois,206-555-3413,,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700798,2025-10-01,S111,Asheville,N. Lindgren,828-555-9951,noah.lindgren@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700556,2025-10-02,S108,Portland,S. Thorne,207-555-0452,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700253,2025-10-03,S110,Pittsburgh,M. Sullivan,412-555-3124,,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700746,2025-10-03,S106,Boston,M. Kowalski,617-555-7514,,FF-TT,Tidewater Trail,Trail Running,8,1,165
+POS-700355,2025-10-04,S101,Seattle,O. Ortiz,206-555-8887,,FF-RR,Rainline Road,Road Running,7,1,150
+POS-700106,2025-10-05,S108,Portland,S. Abbasi,207-555-5340,sofia.abbasi@example.com,FF-CH,Cedar Mid Hiker,Hiking,10,1,185
+POS-700002,2025-10-07,S101,Seattle,M. Chen,206-555-0142,,FF-CH,Cedar Mid Hiker,Hiking,9.5,1,185
+POS-700207,2025-10-07,S109,Burlington,M. Halvorsen,802-555-1211,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700415,2025-10-07,S112,Juneau,T. Vargas,907-555-7201,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700733,2025-10-07,S101,Seattle,T. Lindqvist,206-555-3370,tobias.lindqvist@example.com,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700431,2025-10-12,S107,Providence,C. Nguyen,401-555-5149,,FF-RR,Rainline Road,Road Running,7,1,150
+POS-700060,2025-10-15,S108,Portland,O. Novak,207-555-4732,,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700499,2025-10-15,S104,Portland,I. Okafor,503-555-4486,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700401,2025-10-16,S108,Portland,L. Novak,207-555-5160,,FF-TT,Tidewater Trail,Trail Running,11.5,1,165
+POS-700362,2025-10-18,S112,Juneau,W. Arroyo,907-555-1307,,FF-TT,Tidewater Trail,Trail Running,9.5,1,165
+POS-700483,2025-10-18,S109,Burlington,L. Walsh,802-555-8885,,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700033,2025-10-21,S106,Boston,I. Tanaka,617-555-4065,ines.tanaka@example.com,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700271,2025-10-22,S110,Pittsburgh,K. Lindqvist,412-555-8617,kai.lindqvist@example.com,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700132,2025-10-26,S103,Bellingham,R. Garcia,360-555-0755,ruth.garcia@example.com,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700330,2025-10-26,S108,Portland,E. Rossi,207-555-7473,,FF-TT,Tidewater Trail,Trail Running,7.5,1,165
+POS-700020,2025-10-27,S107,Providence,S. Patel,401-555-1932,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700765,2025-10-28,S101,Seattle,O. Tanaka,206-555-0985,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700219,2025-11-01,S105,Eugene,M. Adeyemi,541-555-1359,maren.adeyemi@example.com,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700374,2025-11-02,S106,Boston,L. Kim,617-555-6651,liam.kim@example.com,FF-CH,Cedar Mid Hiker,Hiking,8,1,185
+POS-700558,2025-11-05,S108,Portland,S. Thorne,207-555-0452,,FF-CH,Cedar Mid Hiker,Hiking,12,1,185
+POS-700212,2025-11-06,S106,Boston,A. Osei,617-555-6240,,FF-RR,Rainline Road,Road Running,9.5,1,150
+POS-700211,2025-11-07,S106,Boston,A. Osei,617-555-6240,,FF-TT,Tidewater Trail,Trail Running,9.5,1,165
+POS-700080,2025-11-08,S103,Bellingham,E. Castillo,360-555-7181,emil.castillo@example.com,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700329,2025-11-08,S108,Portland,E. Rossi,207-555-7473,,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700594,2025-11-08,S102,Tacoma,S. Lindqvist,253-555-0591,,FF-TT,Tidewater Trail,Trail Running,8.5,1,165
+POS-700783,2025-11-08,S108,Portland,D. Delgado,207-555-3678,diego.delgado@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700097,2025-11-09,S101,Seattle,W. Ortiz,206-555-6064,,FF-CH,Cedar Mid Hiker,Hiking,10,1,185
+POS-700640,2025-11-09,S105,Eugene,V. Bergstrom,541-555-6514,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700335,2025-11-11,S108,Portland,M. Santos,207-555-9033,,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700776,2025-11-12,S104,Portland,W. Castillo,503-555-1456,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700204,2025-11-13,S108,Portland,L. Haddad,207-555-9690,,FF-CH,Cedar Mid Hiker,Hiking,8.5,1,185
+POS-700403,2025-11-13,S108,Portland,L. Novak,207-555-5160,,FF-TT,Tidewater Trail,Trail Running,11.5,1,165
+POS-700516,2025-11-13,S110,Pittsburgh,K. Nguyen,412-555-5218,kai.nguyen@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700241,2025-11-15,S104,Portland,J. Lindqvist,503-555-1108,,FF-CH,Cedar Mid Hiker,Hiking,9.5,1,185
+POS-700631,2025-11-16,S107,Providence,M. Fraser,401-555-8703,,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700764,2025-11-16,S101,Seattle,O. Tanaka,206-555-0985,,FF-CH,Cedar Mid Hiker,Hiking,11,1,185
+POS-700799,2025-11-18,S111,Asheville,N. Lindgren,828-555-9951,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700484,2025-11-21,S109,Burlington,L. Walsh,802-555-8885,leo.walsh@example.com,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700673,2025-11-23,S107,Providence,Z. Kim,401-555-9473,,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700110,2025-11-25,S102,Tacoma,V. Iverson,253-555-3784,vera.iverson@example.com,FF-CH,Cedar Mid Hiker,Hiking,11,1,185
+POS-700170,2025-11-29,S107,Providence,P. Thorne,401-555-6127,,FF-TT,Tidewater Trail,Trail Running,10,1,165
+POS-700181,2025-11-30,S102,Tacoma,F. Walsh,253-555-6996,,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700188,2025-11-30,S108,Portland,Z. Novak,207-555-6306,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700414,2025-12-02,S112,Juneau,T. Vargas,907-555-7201,,FF-TT,Tidewater Trail,Trail Running,10.5,1,165
+POS-700434,2025-12-02,S101,Seattle,O. Bianchi,206-555-8134,,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700405,2025-12-03,S110,Pittsburgh,D. Lindqvist,412-555-0565,dev.lindqvist@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700807,2025-12-04,S103,Bellingham,T. Mwangi,360-555-6459,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700512,2025-12-05,S102,Tacoma,J. Sullivan,253-555-0149,jonah.sullivan@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700041,2025-12-06,S104,Portland,E. Delgado,503-555-8131,emil.delgado@example.com,FF-TT,Tidewater Trail,Trail Running,7,1,165
+POS-700548,2025-12-06,S107,Providence,K. Sato,401-555-5633,,FF-CH,Cedar Mid Hiker,Hiking,8.5,1,185
+POS-700357,2025-12-07,S109,Burlington,C. Mbeki,802-555-2241,cole.mbeki@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700086,2025-12-11,S103,Bellingham,E. Castillo,360-555-7181,emil.castillo@example.com,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700236,2025-12-13,S106,Boston,F. Arroyo,617-555-8099,,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700581,2025-12-13,S106,Boston,G. Bergstrom,617-555-4655,,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700229,2025-12-14,S101,Seattle,M. Murphy,206-555-6687,,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700324,2025-12-15,S112,Juneau,A. Thorne,907-555-5257,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700307,2025-12-20,S102,Tacoma,L. Novak,253-555-1987,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700274,2025-12-21,S106,Boston,A. Adeyemi,617-555-8545,,FF-RR,Rainline Road,Road Running,10,1,150
+POS-700600,2025-12-21,S107,Providence,A. Fraser,401-555-8204,,FF-TT,Tidewater Trail,Trail Running,8.5,1,165
+POS-700004,2025-12-23,S111,Asheville,N. Olsen,828-555-2971,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700032,2025-12-25,S106,Boston,L. Osei,617-555-1549,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700535,2025-12-25,S112,Juneau,J. Hughes,907-555-0160,jonah.hughes@example.com,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700251,2025-12-28,S110,Pittsburgh,M. Sullivan,412-555-3124,maren.sullivan@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700771,2025-12-29,S101,Seattle,T. Reid,206-555-2236,tobias.reid@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700023,2026-01-01,S107,Providence,C. Garcia,401-555-0462,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700579,2026-01-01,S107,Providence,N. Santos,401-555-3085,,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700605,2026-01-01,S110,Pittsburgh,J. Murphy,412-555-9729,jonah.murphy@example.com,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700634,2026-01-01,S107,Providence,M. Fraser,401-555-8703,,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700654,2026-01-01,S109,Burlington,R. Baker,802-555-1724,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700377,2026-01-02,S111,Asheville,C. Reid,828-555-7477,clara.reid@example.com,FF-CH,Cedar Mid Hiker,Hiking,10,1,185
+POS-700322,2026-01-03,S112,Juneau,A. Thorne,907-555-5257,ava.thorne@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700145,2026-01-04,S106,Boston,R. Garcia,617-555-2021,rohan.garcia@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700359,2026-01-04,S108,Portland,P. Garcia,207-555-4524,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700703,2026-01-12,S105,Eugene,N. Reid,541-555-4085,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700684,2026-01-13,S110,Pittsburgh,S. Abbasi,412-555-7934,,FF-RR,Rainline Road,Road Running,9.5,1,150
+POS-700047,2026-01-15,S107,Providence,N. Petrov,401-555-0823,,FF-TT,Tidewater Trail,Trail Running,7.5,1,165
+POS-700795,2026-01-15,S103,Bellingham,F. Petrov,360-555-5228,,FF-CH,Cedar Mid Hiker,Hiking,10.5,1,185
+POS-700502,2026-01-20,S111,Asheville,O. Bianchi,828-555-9073,owen.bianchi@example.com,FF-CH,Cedar Mid Hiker,Hiking,10.5,1,185
+POS-700606,2026-01-20,S110,Pittsburgh,J. Murphy,412-555-9729,jonah.murphy@example.com,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700681,2026-01-23,S107,Providence,Z. Kim,401-555-9473,zoe.kim@example.com,FF-CH,Cedar Mid Hiker,Hiking,8.5,1,185
+POS-700262,2026-01-26,S105,Eugene,L. Petrov,541-555-6628,,FF-CH,Cedar Mid Hiker,Hiking,8.5,1,185
+POS-700063,2026-01-28,S103,Bellingham,J. Lindqvist,360-555-3645,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700244,2026-01-28,S105,Eugene,R. Sato,541-555-7890,rohan.sato@example.com,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700506,2026-01-29,S111,Asheville,O. Bianchi,828-555-9073,owen.bianchi@example.com,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700544,2026-01-29,S102,Tacoma,E. Rossi,253-555-4790,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700459,2026-01-30,S101,Seattle,A. Lindgren,206-555-6196,,FF-CH,Cedar Mid Hiker,Hiking,10,1,185
+POS-700782,2026-01-31,S108,Portland,D. Delgado,207-555-3678,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700590,2026-02-03,S103,Bellingham,A. Haddad,360-555-8414,,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700577,2026-02-06,S104,Portland,T. Kim,503-555-7080,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700570,2026-02-07,S112,Juneau,O. Hughes,907-555-6527,,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700528,2026-02-08,S106,Boston,T. Rossi,617-555-2791,,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700235,2026-02-09,S106,Boston,F. Arroyo,617-555-8099,freya.arroyo@example.com,FF-TT,Tidewater Trail,Trail Running,8.5,1,165
+POS-700772,2026-02-10,S108,Portland,D. Bergstrom,207-555-6224,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700223,2026-02-13,S105,Eugene,E. Abbasi,541-555-7612,emma.abbasi@example.com,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700166,2026-02-17,S112,Juneau,V. Okafor,907-555-5855,,FF-CH,Cedar Mid Hiker,Hiking,9.5,1,185
+POS-700542,2026-02-17,S102,Tacoma,E. Rossi,253-555-4790,ethan.rossi@example.com,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700630,2026-02-21,S105,Eugene,J. Castillo,541-555-9998,jonah.castillo@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700451,2026-02-22,S101,Seattle,P. Hughes,206-555-7651,,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700144,2026-02-25,S106,Boston,R. Garcia,617-555-2021,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700490,2026-02-25,S108,Portland,I. Hughes,207-555-1075,,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700350,2026-02-26,S105,Eugene,S. Delgado,541-555-3359,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700671,2026-02-26,S102,Tacoma,P. Walsh,253-555-6698,,FF-RR,Rainline Road,Road Running,10,1,150
+POS-700196,2026-03-05,S108,Portland,E. Castillo,207-555-8230,emma.castillo@example.com,FF-CH,Cedar Mid Hiker,Hiking,10,1,185
+POS-700633,2026-03-05,S107,Providence,M. Fraser,401-555-8703,,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700332,2026-03-07,S101,Seattle,S. Bianchi,206-555-0209,,FF-CH,Cedar Mid Hiker,Hiking,7,1,185
+POS-700627,2026-03-08,S112,Juneau,A. Kowalski,907-555-3406,,FF-TT,Tidewater Trail,Trail Running,8,1,165
+POS-700146,2026-03-09,S109,Burlington,L. Arroyo,802-555-1824,,FF-TT,Tidewater Trail,Trail Running,7.5,1,165
+POS-700492,2026-03-10,S111,Asheville,E. Kim,828-555-1322,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700647,2026-03-10,S106,Boston,G. Tanaka,617-555-3467,,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700331,2026-03-12,S107,Providence,M. Iverson,401-555-3864,mateo.iverson@example.com,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700239,2026-03-13,S106,Boston,O. Delgado,617-555-7815,olivia.delgado@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700505,2026-03-13,S111,Asheville,O. Bianchi,828-555-9073,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700553,2026-03-14,S108,Portland,S. Thorne,207-555-0452,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700767,2026-03-16,S101,Seattle,T. Reid,206-555-2236,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700233,2026-03-17,S106,Boston,F. Arroyo,617-555-8099,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700794,2026-03-21,S101,Seattle,O. Haddad,206-555-4565,,FF-CH,Cedar Mid Hiker,Hiking,12,1,185
+POS-700048,2026-03-26,S107,Providence,N. Petrov,401-555-0823,,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700503,2026-03-27,S111,Asheville,O. Bianchi,828-555-9073,owen.bianchi@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700710,2026-03-29,S108,Portland,C. Garcia,207-555-8498,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700789,2026-04-02,S105,Eugene,D. Santos,541-555-4056,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700116,2026-04-03,S102,Tacoma,O. Patel,253-555-1841,,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700504,2026-04-03,S111,Asheville,O. Bianchi,828-555-9073,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700507,2026-04-04,S111,Asheville,O. Bianchi,828-555-9073,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700019,2026-04-05,S107,Providence,S. Patel,401-555-1932,,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700734,2026-04-06,S101,Seattle,T. Lindqvist,206-555-3370,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700215,2026-04-07,S104,Portland,S. Kim,503-555-9738,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700339,2026-04-08,S104,Portland,E. Nguyen,503-555-4370,,FF-CH,Cedar Mid Hiker,Hiking,8,1,185
+POS-700690,2026-04-09,S106,Boston,A. Okafor,617-555-2461,,FF-RR,Rainline Road,Road Running,9.5,1,150
+POS-700351,2026-04-10,S105,Eugene,S. Delgado,541-555-3359,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700688,2026-04-13,S102,Tacoma,H. Murphy,253-555-1226,,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700369,2026-04-14,S104,Portland,O. Haddad,503-555-1832,,FF-CH,Cedar Mid Hiker,Hiking,8,1,185
+POS-700368,2026-04-16,S109,Burlington,M. Reid,802-555-0195,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700513,2026-04-16,S108,Portland,O. Mbeki,207-555-1722,,FF-TT,Tidewater Trail,Trail Running,11.5,1,165
+POS-700088,2026-04-17,S103,Bellingham,E. Castillo,360-555-7181,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700309,2026-04-17,S102,Tacoma,L. Novak,253-555-1987,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700035,2026-04-18,S111,Asheville,C. Ortiz,828-555-2649,,FF-TT,Tidewater Trail,Trail Running,12,1,165
+POS-700197,2026-04-18,S102,Tacoma,C. Iverson,253-555-6326,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700461,2026-04-18,S101,Seattle,A. Lindgren,206-555-6196,ava.lindgren@example.com,FF-TT,Tidewater Trail,Trail Running,10,1,165
+POS-700077,2026-04-19,S104,Portland,N. Dubois,503-555-5056,nora.dubois@example.com,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700059,2026-04-21,S107,Providence,V. Adeyemi,401-555-2430,vera.adeyemi@example.com,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700751,2026-04-21,S104,Portland,I. Reid,503-555-3144,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700325,2026-04-22,S110,Pittsburgh,T. Kim,412-555-5068,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700402,2026-04-23,S108,Portland,L. Novak,207-555-5160,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700152,2026-04-24,S109,Burlington,E. Haddad,802-555-2295,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700443,2026-04-26,S102,Tacoma,V. Osei,253-555-6704,,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700185,2026-04-28,S103,Bellingham,E. Sullivan,360-555-3694,,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700599,2026-04-28,S107,Providence,A. Fraser,401-555-8204,,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700425,2026-04-29,S112,Juneau,O. Petrov,907-555-5112,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700267,2026-05-02,S103,Bellingham,A. Mbeki,360-555-8078,,FF-TT,Tidewater Trail,Trail Running,8.5,1,165
+POS-700208,2026-05-05,S105,Eugene,E. Reid,541-555-6879,elena.reid@example.com,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700040,2026-05-06,S106,Boston,A. Halvorsen,617-555-6527,,FF-CH,Cedar Mid Hiker,Hiking,8,1,185
+POS-700786,2026-05-06,S108,Portland,D. Delgado,207-555-3678,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700202,2026-05-07,S108,Portland,L. Haddad,207-555-9690,,FF-CH,Cedar Mid Hiker,Hiking,8,1,185
+POS-700533,2026-05-09,S112,Juneau,J. Hughes,907-555-0160,,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700796,2026-05-09,S103,Bellingham,F. Petrov,360-555-5228,freya.petrov@example.com,FF-TT,Tidewater Trail,Trail Running,10.5,1,165
+POS-700006,2026-05-11,S109,Burlington,E. Patel,802-555-7240,emil.patel@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700092,2026-05-12,S105,Eugene,Y. Vargas,541-555-7000,,FF-RR,Rainline Road,Road Running,10,1,150
+POS-700017,2026-05-15,S107,Providence,J. Thorne,401-555-8458,,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700661,2026-05-17,S105,Eugene,C. Fraser,541-555-0851,,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700296,2026-05-18,S112,Juneau,T. Garcia,907-555-5809,tobias.garcia@example.com,FF-RR,Rainline Road,Road Running,7,1,150
+POS-700411,2026-05-18,S105,Eugene,A. Kim,541-555-8882,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700327,2026-05-19,S110,Pittsburgh,T. Kim,412-555-5068,,FF-RR,Rainline Road,Road Running,11.5,1,150
+POS-700410,2026-05-24,S110,Pittsburgh,D. Lindqvist,412-555-0565,,FF-TT,Tidewater Trail,Trail Running,10,1,165
+POS-700435,2026-05-25,S101,Seattle,O. Bianchi,206-555-8134,omar.bianchi@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700392,2026-05-28,S107,Providence,K. Bergstrom,401-555-3262,kai.bergstrom@example.com,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700472,2026-05-28,S104,Portland,V. Petrov,503-555-7971,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700419,2026-05-29,S112,Juneau,O. Petrov,907-555-5112,,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700169,2026-05-30,S106,Boston,V. Ortiz,617-555-4202,vera.ortiz@example.com,FF-CH,Cedar Mid Hiker,Hiking,10.5,1,185
+POS-700651,2026-05-30,S104,Portland,E. Fraser,503-555-3295,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700421,2026-06-05,S112,Juneau,O. Petrov,907-555-5112,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700158,2026-06-07,S105,Eugene,J. Patel,541-555-7606,,FF-CH,Cedar Mid Hiker,Hiking,10,1,185
+POS-700464,2026-06-10,S106,Boston,N. Garcia,617-555-6398,,FF-CH,Cedar Mid Hiker,Hiking,11,1,185
+POS-700141,2026-06-17,S101,Seattle,N. Delgado,206-555-1530,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700177,2026-06-17,S108,Portland,O. Nguyen,207-555-0958,omar.nguyen@example.com,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700802,2026-06-18,S111,Asheville,N. Lindgren,828-555-9951,,FF-RR,Rainline Road,Road Running,7.5,1,150
+POS-700044,2026-06-21,S107,Providence,S. Walsh,401-555-3301,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700115,2026-06-23,S108,Portland,T. Mbeki,207-555-3026,,FF-TT,Tidewater Trail,Trail Running,11.5,1,165
+POS-700272,2026-06-25,S110,Pittsburgh,K. Lindqvist,412-555-8617,kai.lindqvist@example.com,FF-RR,Rainline Road,Road Running,11.5,1,150
+POS-700705,2026-06-26,S110,Pittsburgh,Y. Bianchi,412-555-2496,,FF-CH,Cedar Mid Hiker,Hiking,10.5,1,185
+POS-700720,2026-06-26,S109,Burlington,M. Petrov,802-555-9739,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700074,2026-06-28,S104,Portland,N. Dubois,503-555-5056,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700361,2026-06-28,S112,Juneau,A. Kim,907-555-3009,anika.kim@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700258,2026-06-30,S105,Eugene,L. Petrov,541-555-6628,,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700090,2026-07-02,S105,Eugene,Y. Vargas,541-555-7000,yuki.vargas@example.com,FF-CH,Cedar Mid Hiker,Hiking,10.5,1,185
+POS-700240,2026-07-02,S104,Portland,J. Lindqvist,503-555-1108,jonah.lindqvist@example.com,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700386,2026-07-02,S107,Providence,K. Baker,401-555-3255,,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700349,2026-07-05,S105,Eugene,S. Delgado,541-555-3359,,FF-TT,Tidewater Trail,Trail Running,10,1,165
+POS-700547,2026-07-05,S107,Providence,K. Sato,401-555-5633,,FF-CH,Cedar Mid Hiker,Hiking,8.5,1,185
+POS-700695,2026-07-06,S105,Eugene,C. Fraser,541-555-1011,,FF-RR,Rainline Road,Road Running,11.5,1,150
+POS-700083,2026-07-08,S103,Bellingham,E. Castillo,360-555-7181,,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700221,2026-07-08,S105,Eugene,M. Adeyemi,541-555-1359,maren.adeyemi@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700121,2026-07-12,S106,Boston,D. Reid,617-555-2976,,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700584,2026-07-12,S102,Tacoma,J. Thorne,253-555-2964,,FF-CH,Cedar Mid Hiker,Hiking,8.5,1,185
+POS-700248,2026-07-14,S106,Boston,E. Lindqvist,617-555-6100,,FF-TT,Tidewater Trail,Trail Running,9.5,1,165
+POS-700576,2026-07-15,S102,Tacoma,F. Mbeki,253-555-1738,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700123,2026-07-21,S101,Seattle,N. Kim,206-555-6382,,FF-TT,Tidewater Trail,Trail Running,8,1,165
+POS-700084,2026-07-22,S103,Bellingham,E. Castillo,360-555-7181,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700269,2026-07-22,S110,Pittsburgh,K. Lindqvist,412-555-8617,,FF-TT,Tidewater Trail,Trail Running,11.5,1,165
+POS-700753,2026-07-25,S104,Portland,I. Reid,503-555-3144,isla.reid@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700290,2026-08-02,S112,Juneau,S. Larsen,907-555-7289,,FF-TT,Tidewater Trail,Trail Running,10,1,165
+POS-700441,2026-08-02,S105,Eugene,R. Abbasi,541-555-6916,,FF-RR,Rainline Road,Road Running,10,1,150
+POS-700738,2026-08-02,S109,Burlington,E. Delgado,802-555-5547,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700427,2026-08-04,S112,Juneau,I. Novak,907-555-8694,,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700479,2026-08-05,S108,Portland,S. Garcia,207-555-0306,,FF-RR,Rainline Road,Road Running,7,1,150
+POS-700520,2026-08-06,S104,Portland,V. Halvorsen,503-555-7617,,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700058,2026-08-11,S107,Providence,V. Adeyemi,401-555-2430,,FF-TT,Tidewater Trail,Trail Running,7.5,1,165
+POS-700130,2026-08-11,S104,Portland,L. Nguyen,503-555-3880,lucas.nguyen@example.com,FF-CH,Cedar Mid Hiker,Hiking,8.5,1,185
+POS-700378,2026-08-11,S102,Tacoma,I. Nguyen,253-555-4639,ines.nguyen@example.com,FF-TT,Tidewater Trail,Trail Running,10.5,1,165
+POS-700571,2026-08-14,S112,Juneau,O. Hughes,907-555-6527,,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700255,2026-08-19,S111,Asheville,D. Novak,828-555-6177,,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700194,2026-08-20,S108,Portland,E. Castillo,207-555-8230,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700769,2026-08-21,S101,Seattle,T. Reid,206-555-2236,,FF-TT,Tidewater Trail,Trail Running,9.5,1,165
+POS-700638,2026-08-22,S101,Seattle,P. Tanaka,206-555-9182,priya.tanaka@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700595,2026-08-23,S103,Bellingham,D. Olsen,360-555-8629,,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700650,2026-08-24,S104,Portland,E. Fraser,503-555-3295,emma.fraser@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700128,2026-08-25,S108,Portland,C. Dubois,207-555-6712,cole.dubois@example.com,FF-TT,Tidewater Trail,Trail Running,7,1,165
+POS-700259,2026-08-25,S105,Eugene,L. Petrov,541-555-6628,,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700447,2026-08-26,S102,Tacoma,V. Osei,253-555-6704,vera.osei@example.com,FF-CH,Cedar Mid Hiker,Hiking,12,1,185
+POS-700150,2026-08-29,S102,Tacoma,A. Mwangi,253-555-8079,,FF-CH,Cedar Mid Hiker,Hiking,7.5,1,185
+POS-700053,2026-08-31,S102,Tacoma,M. Novak,253-555-7717,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700186,2026-08-31,S108,Portland,Z. Novak,207-555-6306,zoe.novak@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700424,2026-09-01,S112,Juneau,O. Petrov,907-555-5112,owen.petrov@example.com,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700747,2026-09-02,S103,Bellingham,C. Tanaka,360-555-1494,clara.tanaka@example.com,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700517,2026-09-07,S108,Portland,R. Halvorsen,207-555-6814,ruth.halvorsen@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700353,2026-09-10,S112,Juneau,E. Patel,907-555-5643,,FF-RR,Rainline Road,Road Running,9.5,1,150
+POS-700404,2026-09-11,S110,Pittsburgh,D. Lindqvist,412-555-0565,,FF-TT,Tidewater Trail,Trail Running,10,1,165
+POS-700295,2026-09-12,S112,Juneau,T. Garcia,907-555-5809,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700029,2026-09-14,S107,Providence,W. Hughes,401-555-0819,wren.hughes@example.com,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700278,2026-09-14,S106,Boston,S. Arroyo,617-555-4576,,FF-CH,Cedar Mid Hiker,Hiking,8.5,1,185
+POS-700300,2026-09-15,S109,Burlington,M. Mbeki,802-555-4274,,FF-TT,Tidewater Trail,Trail Running,8,1,165
+POS-700054,2026-09-16,S102,Tacoma,M. Novak,253-555-7717,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700018,2026-09-20,S107,Providence,J. Thorne,401-555-8458,,FF-TT,Tidewater Trail,Trail Running,9.5,1,165
+POS-700449,2026-09-22,S101,Seattle,P. Hughes,206-555-7651,,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700583,2026-09-23,S106,Boston,G. Bergstrom,617-555-4655,,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700693,2026-09-24,S105,Eugene,C. Fraser,541-555-1011,,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700137,2026-09-25,S102,Tacoma,J. Bianchi,253-555-9667,jalen.bianchi@example.com,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700561,2026-09-28,S107,Providence,L. Garcia,401-555-6929,liam.garcia@example.com,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700480,2026-10-01,S108,Portland,D. Iverson,207-555-4616,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700171,2026-10-05,S106,Boston,P. Halvorsen,617-555-2945,priya.halvorsen@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700161,2026-10-07,S109,Burlington,W. Baker,802-555-1971,wren.baker@example.com,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700317,2026-10-07,S112,Juneau,E. Sullivan,907-555-2325,emma.sullivan@example.com,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700298,2026-10-09,S101,Seattle,N. Thorne,206-555-5363,naomi.thorne@example.com,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700523,2026-10-09,S110,Pittsburgh,A. Petrov,412-555-9543,,FF-TT,Tidewater Trail,Trail Running,8,1,165
+POS-700276,2026-10-11,S102,Tacoma,Y. Halvorsen,253-555-7054,,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700491,2026-10-12,S108,Portland,I. Hughes,207-555-1075,,FF-TT,Tidewater Trail,Trail Running,7.5,1,165
+POS-700417,2026-10-16,S112,Juneau,O. Petrov,907-555-5112,owen.petrov@example.com,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700432,2026-10-18,S104,Portland,J. Vargas,503-555-3097,,FF-RR,Rainline Road,Road Running,8,1,150
+POS-700660,2026-10-21,S105,Eugene,C. Fraser,541-555-0851,,FF-CH,Cedar Mid Hiker,Hiking,11,1,185
+POS-700364,2026-10-22,S108,Portland,L. Castillo,207-555-3639,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700189,2026-10-23,S104,Portland,L. Abbasi,503-555-0116,,FF-TT,Tidewater Trail,Trail Running,7.5,1,165
+POS-700790,2026-10-23,S105,Eugene,D. Santos,541-555-4056,,FF-RR,Rainline Road,Road Running,10.5,1,150
+POS-700340,2026-10-25,S104,Portland,E. Nguyen,503-555-4370,,FF-TT,Tidewater Trail,Trail Running,8,1,165
+POS-700347,2026-10-26,S105,Eugene,S. Delgado,541-555-3359,sofia.delgado@example.com,FF-CH,Cedar Mid Hiker,Hiking,9.5,1,185
+POS-700010,2026-10-30,S103,Bellingham,R. Bianchi,360-555-4440,,FF-CH,Cedar Mid Hiker,Hiking,10.5,1,185
+POS-700406,2026-10-30,S110,Pittsburgh,D. Lindqvist,412-555-0565,,FF-RR,Rainline Road,Road Running,9.5,1,150
+POS-700488,2026-11-01,S108,Portland,I. Hughes,207-555-1075,,FF-TT,Tidewater Trail,Trail Running,7.5,1,165
+POS-700809,2026-11-01,S104,Portland,Z. Walsh,503-555-6398,,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700187,2026-11-02,S108,Portland,Z. Novak,207-555-6306,,FF-TT,Tidewater Trail,Trail Running,8,1,165
+POS-700619,2026-11-05,S110,Pittsburgh,K. Adeyemi,412-555-5083,kai.adeyemi@example.com,FF-RR,Rainline Road,Road Running,11,1,150
+POS-700644,2026-11-06,S111,Asheville,C. Larsen,828-555-0847,caleb.larsen@example.com,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700076,2026-11-08,S104,Portland,N. Dubois,503-555-5056,,FF-MS,Merino Trail Socks 3-Pack,Accessories,,1,36
+POS-700366,2026-11-09,S108,Portland,L. Castillo,207-555-3639,lucas.castillo@example.com,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700536,2026-11-12,S101,Seattle,N. Sullivan,206-555-9576,,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700291,2026-11-15,S112,Juneau,D. Rossi,907-555-2654,diego.rossi@example.com,FF-SJ,Stormshell Run Jacket,Apparel,,1,140
+POS-700475,2026-11-15,S101,Seattle,N. Rossi,206-555-4051,,FF-RR,Rainline Road,Road Running,10,1,150
+POS-700246,2026-11-17,S105,Eugene,R. Sato,541-555-7890,,FF-RR,Rainline Road,Road Running,9,1,150
+POS-700344,2026-11-17,S109,Burlington,J. Vargas,802-555-2429,,FF-RR,Rainline Road,Road Running,8.5,1,150
+POS-700423,2026-11-18,S112,Juneau,O. Petrov,907-555-5112,,FF-CH,Cedar Mid Hiker,Hiking,9,1,185
+POS-700072,2026-11-21,S111,Asheville,E. Bianchi,828-555-3459,,FF-TT,Tidewater Trail,Trail Running,7,1,165
+POS-700418,2026-11-22,S112,Juneau,O. Petrov,907-555-5112,,FF-TT,Tidewater Trail,Trail Running,9,1,165
+POS-700618,2026-11-22,S110,Pittsburgh,K. Adeyemi,412-555-5083,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700286,2026-11-24,S112,Juneau,S. Larsen,907-555-7289,silas.larsen@example.com,FF-RR,Rainline Road,Road Running,9.5,1,150
+POS-700389,2026-11-25,S107,Providence,K. Baker,401-555-3255,,FF-TT,Tidewater Trail,Trail Running,11,1,165
+POS-700669,2026-11-25,S102,Tacoma,P. Walsh,253-555-6698,,FF-CH,Cedar Mid Hiker,Hiking,10.5,1,185
+POS-700216,2026-11-26,S107,Providence,Y. Iverson,401-555-6519,,FF-TT,Tidewater Trail,Trail Running,7.5,1,165
+POS-700273,2026-11-26,S110,Pittsburgh,K. Lindqvist,412-555-8617,,FF-CH,Cedar Mid Hiker,Hiking,11.5,1,185
+POS-700440,2026-11-27,S105,Eugene,R. Abbasi,541-555-6916,,FF-CH,Cedar Mid Hiker,Hiking,10,1,185
+POS-700611,2026-11-29,S110,Pittsburgh,T. Bergstrom,412-555-4542,theo.bergstrom@example.com,FF-CH,Cedar Mid Hiker,Hiking,9,1,185

@@ -1,0 +1,34 @@
+# FootwearForce demo: project notes
+
+A demo exploring Salesforce Data 360 and Agentforce. Fictional brand: FootwearForce, waterproof running and outdoor shoes for adults who run and hike in rainy places.
+
+## Rules
+
+- The repo is public. Never commit keys, tokens, org passwords or `.env` files. Salesforce credentials for the storefront live only in Vercel environment variables.
+- All data is fictional. Customer emails use `example.com`.
+- Commit as `William Zhu <wzhu1997@gmail.com>` (set in this repo's git config) or Vercel blocks the deploy.
+- Storefront design uses William's Web App Building Standard as a reference (`../web-app-building-standard/SKILL.md`). Where Salesforce needs something different, Salesforce wins.
+- Show William any storefront look in real Chrome before treating it as done.
+- Check current Salesforce docs for each feature before building on it; these products change often.
+
+## Orgs
+
+- Demo org: a Developer Edition org (alias `ff`). Build here.
+- `william@williamzhu.ai` is a Starter trial that expires 2027-01-04 and has no Apex. Do not build there.
+
+## The story the demo must tell
+
+1. Three sources (CRM loyalty members, web orders, store sales) become one profile in Data 360. Maya Chen is "M. Chen" with only a phone number in store data.
+2. Maya (Gold) says her Tidewater Trail in size 9 is too tight. The agent sees she keeps a 9 in the Rainline Road but exchanged the waterproof Cedar Mid Hiker from 9 to 9.5, recommends 9.5 and creates a free exchange.
+3. Jordan (Bronze, order 47 days old) says the same thing and gets the out-of-window answer.
+4. The exchange and case appear on Maya's record in Salesforce.
+
+## Return policy (fictional, used by the agent)
+
+- Bronze: 30 days from delivery.
+- Silver: 45 days from delivery.
+- Gold: 90 days from delivery, free exchanges with express shipping.
+
+## Changelog
+
+- 2026-12-04: Repo created. Data generator (`data/generate.mjs`) written. Domain footwearforce.space bought on Vercel.

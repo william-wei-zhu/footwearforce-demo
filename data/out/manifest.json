@@ -1,0 +1,35 @@
+{
+  "as_of": "2026-12-05",
+  "counts": {
+    "customers": 400,
+    "crm_contacts": 328,
+    "web_orders": 799,
+    "store_sales": 809,
+    "returns": 195
+  },
+  "tiers": {
+    "Gold": 98,
+    "Silver": 174,
+    "Bronze": 128
+  },
+  "heroes": {
+    "maya": {
+      "customer_id": "C-10001",
+      "name": "Maya Chen",
+      "email": "maya.chen@example.com",
+      "phone": "206-555-0142",
+      "loyalty_tier": "Gold",
+      "lifetime_spend": 1348,
+      "trail_order_id": "WEB-50010"
+    },
+    "jordan": {
+      "customer_id": "C-10002",
+      "name": "Jordan Reyes",
+      "email": "jordan.reyes@example.com",
+      "phone": "617-555-0187",
+      "loyalty_tier": "Bronze",
+      "lifetime_spend": 165,
+      "trail_order_id": "WEB-50011"
+    }
+  }
+}
