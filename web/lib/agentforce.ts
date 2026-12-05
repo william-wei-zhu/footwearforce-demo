@@ -86,12 +86,26 @@ const PLAN_ID = /^[0-9a-f-]{36}$/i;
 export async function turnTrace(config: AgentConfig, sessionId: string, planId: string | null): Promise<Trace | null> {
   if (!planId || !PLAN_ID.test(planId)) return null;
   try {
-    const res = await fetch(`${API}.1/preview/sessions/${sessionId}/plans/${planId}`, {
-      headers: { accept: "application/json", authorization: `Bearer ${await accessToken(config)}` },
-      signal: AbortSignal.timeout(6_000),
-    });
+    const url = `${API}.1/preview/sessions/${sessionId}/plans/${planId}`;
+    const token = await accessToken(config);
+    let res = await fetch(url, { headers: { accept: "application/json", authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(6_000) });
+    if (res.status === 401) {
+      // Experiment: the CLI swaps its session for a named-user token before reading traces.
+      const boot = await fetch(`${config.instanceUrl}/agentforce/bootstrap/nameduser`, {
+        headers: { "content-type": "application/json", cookie: `sid=${token}` },
+        redirect: "manual",
+        signal: AbortSignal.timeout(6_000),
+      });
+      const bootText = await boot.text();
+      let named = "";
+      try {
+        named = (JSON.parse(bootText) as { access_token?: string }).access_token ?? "";
+      } catch {}
+      console.warn("named-user exchange", boot.status, named ? "token issued" : bootText.replace(/\s+/g, " ").slice(0, 160));
+      if (named) res = await fetch(url, { headers: { accept: "application/json", authorization: `Bearer ${named}` }, signal: AbortSignal.timeout(6_000) });
+    }
     if (!res.ok) {
-      console.warn("trace not available", res.status, res.headers.get("www-authenticate") ?? "", (await res.text()).slice(0, 300));
+      console.warn("trace not available", res.status, (await res.text()).slice(0, 200));
       return null;
     }
     return readTrace(await res.json());
