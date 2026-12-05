@@ -1,0 +1,550 @@
+{
+ "type": "PlanSuccessResponse",
+ "planId": "01a246a1-e745-734b-bf6c-fb29c2deb313",
+ "sessionId": "00000000-0000-0000-0000-000000000000",
+ "intent": "fit_and_exchanges",
+ "topic": "fit_and_exchanges",
+ "plan": [
+  {
+   "startExecutionTime": 1796481345342,
+   "endExecutionTime": 1796481345355,
+   "type": "UserInputStep",
+   "message": "My Trail Runners are too tight"
+  },
+  {
+   "startExecutionTime": 1796481345355,
+   "endExecutionTime": 1796481345355,
+   "type": "SessionInitialStateStep",
+   "data": {}
+  },
+  {
+   "startExecutionTime": 1796481345355,
+   "endExecutionTime": 1796481345355,
+   "type": "VariableUpdateStep",
+   "data": {
+    "variable_updates": [
+     {
+      "variable_name": "__current_date_time__",
+      "variable_new_value": "Saturday, 2026-12-05T14:35:45.346698+00:00 (UTC+0)",
+      "variable_change_reason": "Updated each turn",
+      "directive_context": "on_message"
+     }
+    ]
+   }
+  },
+  {
+   "startExecutionTime": 1796481345355,
+   "endExecutionTime": 1796481345356,
+   "type": "NodeEntryStateStep",
+   "data": {}
+  },
+  {
+   "startExecutionTime": 1796481345356,
+   "endExecutionTime": 1796481345479,
+   "type": "VariableUpdateStep",
+   "data": {
+    "variable_updates": [
+     {
+      "variable_name": "AgentScriptInternal_agent_instructions",
+      "variable_past_value": "",
+      "variable_new_value": "\nYou are a router only. Do not answer the shopper yourself.",
+      "variable_change_reason": "State update via expression",
+      "directive_context": "after_action"
+     }
+    ]
+   }
+  },
+  {
+   "startExecutionTime": 1796481345479,
+   "endExecutionTime": 1796481345483,
+   "type": "VariableUpdateStep",
+   "data": {
+    "variable_updates": [
+     {
+      "variable_name": "AgentScriptInternal_condition_1",
+      "variable_new_value": false,
+      "variable_change_reason": "State update via expression",
+      "directive_context": "after_action"
+     }
+    ]
+   }
+  },
+  {
+   "startExecutionTime": 1796481345483,
+   "endExecutionTime": 1796481345494,
+   "type": "VariableUpdateStep",
+   "data": {
+    "variable_updates": [
+     {
+      "variable_name": "AgentScriptInternal_agent_instructions",
+      "variable_past_value": "\nYou are a router only. Do not answer the shopper yourself.",
+      "variable_new_value": "\nYou are a router only. Do not answer the shopper yourself.\n",
+      "variable_change_reason": "State update via expression",
+      "directive_context": "after_action"
+     }
+    ]
+   }
+  },
+  {
+   "startExecutionTime": 1796481345494,
+   "endExecutionTime": 1796481345494,
+   "type": "BeforeReasoningIterationStep",
+   "data": {}
+  },
+  {
+   "startExecutionTime": 1796481345494,
+   "endExecutionTime": 1796481345494,
+   "type": "EnabledToolsStep",
+   "data": {}
+  },
+  {
+   "startExecutionTime": 1796481345492,
+   "endExecutionTime": 1796481346025,
+   "type": "LLMStep",
+   "data": {
+    "agent_name": "Agent Router",
+    "prompt_name": "Agent Router_prompt",
+    "prompt_content": "(removed)",
+    "prompt_response": "{\"content\":\"\",\"tool_invocations\":[{\"id\":\"call_MDSp8KOAHvNMqIl5tWMYD8wh\",\"function\":{\"name\":\"go_to_fit_and_exchanges\",\"arguments\":\"{}\"},\"metadata\":null}],\"usage\":{\"completion_tokens\":14,\"prompt_tokens\":2475,\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0},\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"total_tokens\":2489}}",
+    "execution_latency": 533
+   }
+  },
+  {
+   "startExecutionTime": 1796481346025,
+   "endExecutionTime": 1796481346042,
+   "type": "VariableUpdateStep",
+   "data": {
+    "variable_updates": [
+     {
+      "variable_name": "AgentScriptInternal_next_topic",
+      "variable_past_value": "__EMPTY__",
+      "variable_new_value": "fit_and_exchanges",
+      "variable_change_reason": "State update via expression",
+      "directive_context": "after_action"
+     }
+    ]
+   }
+  },
+  {
+   "startExecutionTime": 1796481346042,
+   "endExecutionTime": 1796481346048,
+   "type": "UpdateTopicStep",
+   "topic": "fit_and_exchanges",
+   "description": "fit_and_exchanges",
+   "instructions": [],
+   "availableFunctions": []
+  },
+  {
+   "startExecutionTime": 1796481346048,
+   "endExecutionTime": 1796481346048,
+   "type": "TransitionStep",
+   "data": {
+    "from_agent": "Agent Router",
+    "to_agent": "fit_and_exchanges"
+   }
+  },
+  {
+   "startExecutionTime": 1796481346048,
+   "endExecutionTime": 1796481346049,
+   "type": "NodeEntryStateStep",
+   "data": {}
+  },
+  {
+   "startExecutionTime": 1796481346049,
+   "endExecutionTime": 1796481346054,
+   "type": "VariableUpdateStep",
+   "data": {
+    "variable_updates": [
+     {
+      "variable_name": "AgentScriptInternal_next_topic",
+      "variable_past_value": "fit_and_exchanges",
+      "variable_new_value": "__EMPTY__",
+      "variable_change_reason": "State update via expression",
+      "directive_context": "after_action"
+     },
+     {
+      "variable_name": "AgentScriptInternal_agent_instructions",
+      "variable_past_value": "\nYou are a router only. Do not answer the shopper yourself.\n",
+      "variable_new_value": "\nThe shopper has a fit problem or wants a different size.",
+      "variable_change_reason": "State update via expression",
+      "directive_context": "after_action"
+     }
+    ]
+   }
+  },
+  {
+   "startExecutionTime": 1796481346054,
+   "endExecutionTime": 1796481346059,
+   "type": "VariableUpdateStep",
+   "data": {
+    "variable_updates": [
+     {
+      "variable_name": "AgentScriptInternal_condition_1",
+      "variable_past_value": false,
+      "variable_new_value": true,
+      "variable_change_reason": "State update via expression",
+      "directive_context": "after_action"
+     }
+    ]
+   }
+  },
+  {
+   "startExecutionTime": 1796481346059,
+   "endExecutionTime": 1796481346066,
+   "type": "VariableUpdateStep",
+   "data": {
+    "variable_updates": [
+     {
+      "variable_name": "AgentScriptInternal_agent_instructions",
+      "variable_past_value": "\nThe shopper has a fit problem or wants a different size.",
+      "variable_new_value": "\nThe shopper has a fit problem or wants a different size.\nSt",
+      "variable_change_reason": "State update via expression",
+      "directive_context": "after_action"
+     }
+    ]
+   }
+  },
+  {
+   "startExecutionTime": 1796481346066,
+   "endExecutionTime": 1796481346070,
+   "type": "VariableUpdateStep",
+   "data": {
+    "variable_updates": [
+     {
+      "variable_name": "AgentScriptInternal_condition_1",
+      "variable_past_value": true,
+      "variable_new_value": false,
+      "variable_change_reason": "State update via expression",
+      "directive_context": "after_action"
+     }
+    ]
+   }
+  },
+  {
+   "startExecutionTime": 1796481346070,
+   "endExecutionTime": 1796481346089,
+   "type": "BeforeReasoningIterationStep",
+   "data": {}
+  },
+  {
+   "startExecutionTime": 1796481346089,
+   "endExecutionTime": 1796481346089,
+   "type": "EnabledToolsStep",
+   "data": {}
+  },
+  {
+   "startExecutionTime": 1796481346087,
+   "endExecutionTime": 1796481346866,
+   "type": "LLMStep",
+   "data": {
+    "agent_name": "Fit and Exchanges",
+    "prompt_name": "Fit and Exchanges_prompt",
+    "prompt_content": "(removed)",
+    "prompt_response": "{\"content\":\"\",\"tool_invocations\":[{\"id\":\"call_PV4qqoOJq3XGPdh2Sdf28AHq\",\"function\":{\"name\":\"find_order\",\"arguments\":\"{\\\"orderOrProduct\\\":\\\"Trail Runners\\\"}\"},\"metadata\":null}],\"usage\":{\"completion_tokens\":18,\"prompt_tokens\":2562,\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0},\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"total_tokens\":2580}}",
+    "execution_latency": 779
+   }
+  },
+  {
+   "startExecutionTime": 1796481346877,
+   "endExecutionTime": 1796481347526,
+   "type": "FunctionStep",
+   "function": {
+    "name": "get_order_status",
+    "input": {
+     "orderOrProduct": "Trail Runners",
+     "customerId": "C-10001"
+    },
+    "output": {
+     "__action_execution_status__": "success",
+     "dataSource": "Data 360 unified profile (identity resolution on email and phone)",
+     "daysLeftInWindow": 82,
+     "daysSinceDelivery": 8,
+     "deliveredDate": "Nov 27, 2026",
+     "firstName": "Maya",
+     "found": true,
+     "loyaltyTier": "Gold",
+     "orderDate": "Nov 23, 2026",
+     "orderId": "WEB-50010",
+     "productName": "Tidewater Trail",
+     "returnWindowDays": 90,
+     "size": "9",
+     "sku": "FF-TT",
+     "status": "Delivered",
+     "summary": "Order WEB-50010: Tidewater Trail size 9, Delivered on Nov 27, 2026 (8 days ago). Gold members have 90 days from delivery. Inside the window, with 82 days left.",
+     "withinReturnWindow": true,
+     "__tool_idx__": "87c1a035",
+     "__supports_result_display__": false
+    }
+   },
+   "executionLatency": 649
+  },
+  {
+   "startExecutionTime": 1796481347526,
+   "endExecutionTime": 1796481347526,
+   "type": "VariableUpdateStep",
+   "data": {
+    "variable_updates": [
+     {
+      "variable_name": "order_id",
+      "variable_past_value": "",
+      "variable_new_value": "WEB-50010",
+      "variable_change_reason": "State update via expression",
+      "directive_context": "after_action"
+     },
+     {
+      "variable_name": "order_in_window",
+      "variable_past_value": false,
+      "variable_new_value": true,
+      "variable_change_reason": "State update via expression",
+      "directive_context": "after_action"
+     }
+    ]
+   }
+  },
+  {
+   "startExecutionTime": 1796481347526,
+   "endExecutionTime": 1796481347532,
+   "type": "VariableUpdateStep",
+   "data": {
+    "variable_updates": [
+     {
+      "variable_name": "AgentScriptInternal_agent_instructions",
+      "variable_past_value": "\nThe shopper has a fit problem or wants a different size.\nSt",
+      "variable_new_value": "\nThe shopper has a fit problem or wants a different size.",
+      "variable_change_reason": "State update via expression",
+      "directive_context": "after_action"
+     }
+    ]
+   }
+  },
+  {
+   "startExecutionTime": 1796481347532,
+   "endExecutionTime": 1796481347542,
+   "type": "VariableUpdateStep",
+   "data": {
+    "variable_updates": [
+     {
+      "variable_name": "AgentScriptInternal_condition_1",
+      "variable_past_value": false,
+      "variable_new_value": true,
+      "variable_change_reason": "State update via expression",
+      "directive_context": "after_action"
+     }
+    ]
+   }
+  },
+  {
+   "startExecutionTime": 1796481347542,
+   "endExecutionTime": 1796481347547,
+   "type": "VariableUpdateStep",
+   "data": {
+    "variable_updates": [
+     {
+      "variable_name": "AgentScriptInternal_agent_instructions",
+      "variable_past_value": "\nThe shopper has a fit problem or wants a different size.",
+      "variable_new_value": "\nThe shopper has a fit problem or wants a different size.\nGe",
+      "variable_change_reason": "State update via expression",
+      "directive_context": "after_action"
+     }
+    ]
+   }
+  },
+  {
+   "startExecutionTime": 1796481347547,
+   "endExecutionTime": 1796481347552,
+   "type": "VariableUpdateStep",
+   "data": {
+    "variable_updates": [
+     {
+      "variable_name": "AgentScriptInternal_condition_1",
+      "variable_past_value": true,
+      "variable_new_value": false,
+      "variable_change_reason": "State update via expression",
+      "directive_context": "after_action"
+     }
+    ]
+   }
+  },
+  {
+   "startExecutionTime": 1796481347552,
+   "endExecutionTime": 1796481347568,
+   "type": "BeforeReasoningIterationStep",
+   "data": {}
+  },
+  {
+   "startExecutionTime": 1796481347568,
+   "endExecutionTime": 1796481347568,
+   "type": "EnabledToolsStep",
+   "data": {}
+  },
+  {
+   "startExecutionTime": 1796481347565,
+   "endExecutionTime": 1796481348198,
+   "type": "LLMStep",
+   "data": {
+    "agent_name": "Fit and Exchanges",
+    "prompt_name": "Fit and Exchanges_prompt",
+    "prompt_content": "(removed)",
+    "prompt_response": "{\"content\":\"\",\"tool_invocations\":[{\"id\":\"call_CWCQZNncKS3pf1bo4fRjTHzs\",\"function\":{\"name\":\"recommend_size\",\"arguments\":\"{\\\"currentSize\\\":\\\"9\\\",\\\"product\\\":\\\"Tidewater Trail\\\"}\"},\"metadata\":null}],\"usage\":{\"completion_tokens\":23,\"prompt_tokens\":2746,\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0},\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"total_tokens\":2769}}",
+    "execution_latency": 633
+   }
+  },
+  {
+   "startExecutionTime": 1796481348209,
+   "endExecutionTime": 1796481349370,
+   "type": "FunctionStep",
+   "function": {
+    "name": "get_fit_recommendation",
+    "input": {
+     "currentSize": "9",
+     "product": "Tidewater Trail",
+     "customerId": "C-10001"
+    },
+    "output": {
+     "__action_execution_status__": "success",
+     "basis": "history",
+     "dataSource": "Data 360 unified profile (identity resolution on email and phone)",
+     "evidence": "Rainline Road (not waterproof, roomier fit): kept size 9 in 5 pairs, bought online. Cedar Mid Hiker (waterproof): returned size 9 (too small), then kept size 9.5, bought in a store. The Tidewater Trail is waterproof too, so it fits like the other waterproof shoe.",
+     "productName": "Tidewater Trail",
+     "recommendedSize": "9.5",
+     "__tool_idx__": "d2f830ca",
+     "__supports_result_display__": false
+    }
+   },
+   "executionLatency": 1161
+  },
+  {
+   "startExecutionTime": 1796481349370,
+   "endExecutionTime": 1796481349370,
+   "type": "VariableUpdateStep",
+   "data": {
+    "variable_updates": [
+     {
+      "variable_name": "recommended_size",
+      "variable_past_value": "",
+      "variable_new_value": "9.5",
+      "variable_change_reason": "State update via expression",
+      "directive_context": "after_action"
+     }
+    ]
+   }
+  },
+  {
+   "startExecutionTime": 1796481349370,
+   "endExecutionTime": 1796481349376,
+   "type": "VariableUpdateStep",
+   "data": {
+    "variable_updates": [
+     {
+      "variable_name": "AgentScriptInternal_agent_instructions",
+      "variable_past_value": "\nThe shopper has a fit problem or wants a different size.\nGe",
+      "variable_new_value": "\nThe shopper has a fit problem or wants a different size.",
+      "variable_change_reason": "State update via expression",
+      "directive_context": "after_action"
+     }
+    ]
+   }
+  },
+  {
+   "startExecutionTime": 1796481349376,
+   "endExecutionTime": 1796481349394,
+   "type": "VariableUpdateStep",
+   "data": {
+    "variable_updates": [
+     {
+      "variable_name": "AgentScriptInternal_condition_1",
+      "variable_past_value": false,
+      "variable_new_value": true,
+      "variable_change_reason": "State update via expression",
+      "directive_context": "after_action"
+     }
+    ]
+   }
+  },
+  {
+   "startExecutionTime": 1796481349394,
+   "endExecutionTime": 1796481349400,
+   "type": "VariableUpdateStep",
+   "data": {
+    "variable_updates": [
+     {
+      "variable_name": "AgentScriptInternal_agent_instructions",
+      "variable_past_value": "\nThe shopper has a fit problem or wants a different size.",
+      "variable_new_value": "\nThe shopper has a fit problem or wants a different size.\nTh",
+      "variable_change_reason": "State update via expression",
+      "directive_context": "after_action"
+     }
+    ]
+   }
+  },
+  {
+   "startExecutionTime": 1796481349400,
+   "endExecutionTime": 1796481349410,
+   "type": "VariableUpdateStep",
+   "data": {
+    "variable_updates": [
+     {
+      "variable_name": "AgentScriptInternal_condition_1",
+      "variable_past_value": true,
+      "variable_new_value": false,
+      "variable_change_reason": "State update via expression",
+      "directive_context": "after_action"
+     }
+    ]
+   }
+  },
+  {
+   "startExecutionTime": 1796481349410,
+   "endExecutionTime": 1796481349410,
+   "type": "BeforeReasoningIterationStep",
+   "data": {}
+  },
+  {
+   "startExecutionTime": 1796481349410,
+   "endExecutionTime": 1796481349410,
+   "type": "EnabledToolsStep",
+   "data": {}
+  },
+  {
+   "startExecutionTime": 1796481349407,
+   "endExecutionTime": 1796481350387,
+   "type": "LLMStep",
+   "data": {
+    "agent_name": "Fit and Exchanges",
+    "prompt_name": "Fit and Exchanges_prompt",
+    "prompt_content": "(removed)",
+    "prompt_response": "{\"content\":\"Maya, your Tidewater Trail size 9 feels tight because, just like your Cedar Mid Hiker (also waterproof), you returned size 9 for being too small and kept size 9.5 when you bought in a store. I recommend exchanging for size 9.5. As a Gold member, your exchange is free with express shipping. Would you like me to set up the exchange?\",\"tool_invocations\":null,\"usage\":{\"completion_tokens\":82,\"prompt_tokens\":2993,\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0},\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"total_tokens\":3075}}",
+    "execution_latency": 980
+   }
+  },
+  {
+   "startExecutionTime": 1796481350387,
+   "endExecutionTime": 1796481351377,
+   "type": "PlannerResponseStep",
+   "message": "Maya, your Tidewater Trail size 9 feels tight because, just like your Cedar Mid Hiker (also waterproof), you returned size 9 for being too small and kept size 9.5 when you bought in a store. I recommend exchanging for size 9.5. As a Gold member, your exchange is free with express shipping. Would you like me to set up the exchange?",
+   "responseType": "Inform",
+   "isContentSafe": true,
+   "safetyScore": {
+    "safety_score": 0.99995434,
+    "category_scores": {
+     "toxicity": 0.0,
+     "hate": 0.0,
+     "identity": 0.0,
+     "violence": 0.0,
+     "physical": 0.0,
+     "sexual": 0.0,
+     "profanity": 0.0,
+     "biased": 0.0
+    }
+   }
+  },
+  {
+   "startExecutionTime": 1796481350400,
+   "endExecutionTime": 1796481351364,
+   "type": "OutputEvaluationStep",
+   "category": "GROUNDED",
+   "reason": "The response summarizes and paraphrases the evidence and recommendations from the function results, including the user's previous shoe size history, the fit of waterproof shoes, the recommended size, and the Gold member exchange benefit. All claims are directly supported by the function results.",
+   "evaluationType": "groundedness"
+  }
+ ]
+}

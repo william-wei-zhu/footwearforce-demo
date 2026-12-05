@@ -4,6 +4,8 @@
 // The signed-in shopper is passed as the agent's `customer_id` variable when a session starts.
 // The agent's actions read the shopper from that variable only, never from what is typed in chat.
 
+import { readTrace, type Trace } from "./trace";
+
 export type AgentConfig = { instanceUrl: string; clientId: string; clientSecret: string; agentId: string };
 
 const API = "https://api.salesforce.com/einstein/ai-agent/v1";
@@ -36,7 +38,7 @@ export async function accessToken(config: Pick<AgentConfig, "instanceUrl" | "cli
   return cached.token;
 }
 
-async function call(config: AgentConfig, path: string, body: unknown): Promise<{ sessionId?: string; messages?: { type?: string; message?: string }[] }> {
+async function call(config: AgentConfig, path: string, body: unknown): Promise<{ sessionId?: string; messages?: { type?: string; message?: string; planId?: string }[] }> {
   for (const fresh of [false, true]) {
     const res = await fetch(`${API}${path}`, {
       method: "POST",
@@ -63,12 +65,38 @@ export async function startSession(config: AgentConfig, customerId: string): Pro
   return data.sessionId;
 }
 
-export async function sendMessage(config: AgentConfig, sessionId: string, text: string): Promise<string> {
+export async function sendMessage(config: AgentConfig, sessionId: string, text: string): Promise<{ reply: string; planId: string | null }> {
   const data = await call(config, `/sessions/${sessionId}/messages`, { message: { sequenceId: Date.now(), type: "Text", text } });
-  const reply = (data.messages ?? [])
+  const messages = data.messages ?? [];
+  const reply = messages
     .map((m) => m.message?.trim())
     .filter(Boolean)
     .join("\n\n");
   if (!reply) throw new AgentError(502, "empty reply");
-  return reply;
+  return { reply, planId: messages.find((m) => m.planId)?.planId ?? null };
+}
+
+const PLAN_ID = /^[0-9a-f-]{36}$/i;
+
+/**
+ * What the agent did to produce one reply: the subagent it chose, the actions it ran and what they
+ * returned. This is the trace the Salesforce CLI's own preview reads; it is not part of the documented
+ * Agent API, so every failure here is quiet and the reply is shown without it.
+ */
+export async function turnTrace(config: AgentConfig, sessionId: string, planId: string | null): Promise<Trace | null> {
+  if (!planId || !PLAN_ID.test(planId)) return null;
+  try {
+    const res = await fetch(`${API}.1/preview/sessions/${sessionId}/plans/${planId}`, {
+      headers: { accept: "application/json", authorization: `Bearer ${await accessToken(config)}` },
+      signal: AbortSignal.timeout(6_000),
+    });
+    if (!res.ok) {
+      console.warn("trace not available", res.status);
+      return null;
+    }
+    return readTrace(await res.json());
+  } catch (e) {
+    console.warn("trace not available", e instanceof Error ? e.message : e);
+    return null;
+  }
 }
