@@ -19,9 +19,9 @@ type State = {
   voice: boolean;
 };
 
-export const SIDE_DEFAULT = 440;
+export const SIDE_DEFAULT = 560;
 export const SIDE_MIN = 340;
-export const SIDE_MAX = 680;
+export const SIDE_MAX = 780;
 
 const initial: State = {
   hydrated: false,
@@ -88,7 +88,7 @@ export const actions = {
       if (isShopperKey(s)) shopper = s;
       const t = localStorage.getItem("ff-theme");
       if (t === "light" || t === "dark" || t === "system") theme = t;
-      const w = Number(localStorage.getItem("ff-side"));
+      const w = Number(localStorage.getItem("ff-side-2"));
       if (w) sideWidth = clampSide(w);
     } catch {
       // Keep the defaults.
@@ -123,7 +123,7 @@ export const actions = {
   },
   setSideWidth(w: number, persist = true) {
     const sideWidth = clampSide(w);
-    if (persist) save("ff-side", String(sideWidth));
+    if (persist) save("ff-side-2", String(sideWidth));
     set({ sideWidth });
   },
 };

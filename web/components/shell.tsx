@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { actions, applyTheme, useStore } from "@/lib/store";
+import { actions, applyTheme, SIDE_DEFAULT, useStore } from "@/lib/store";
 
 /**
  * Wraps the page. Loads saved choices once, and on wide screens makes room on the left for the
@@ -15,7 +15,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     actions.hydrate();
-    const onResize = () => actions.setSideWidth(Number(localStorage.getItem("ff-side")) || 440, false);
+    const onResize = () => actions.setSideWidth(Number(localStorage.getItem("ff-side-2")) || SIDE_DEFAULT, false);
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);

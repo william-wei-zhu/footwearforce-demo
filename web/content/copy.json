@@ -245,7 +245,7 @@
         "label": "unified customers"
       },
       {
-        "value": "5",
+        "value": "8",
         "label": "agent actions"
       }
     ],
@@ -305,19 +305,19 @@
         "key": "agent",
         "title": "Agent routes the question",
         "where": "Agentforce",
-        "body": "Written in Agent Script, the agent's router hands each question to one of three topics: fit and exchanges, order status, or loyalty, and politely turns away anything else. The customer id comes only from the session variable, so nothing typed in chat can change it and a shopper cannot see someone else's orders."
+        "body": "Written in Agent Script, the agent's router hands each question to one of four topics: fit and exchanges, order status, loyalty, or shopping, and politely turns away anything else. The customer id comes only from the session variable, so nothing typed in chat can change it and a shopper cannot see someone else's orders."
       },
       {
         "key": "apex",
         "title": "Apex enforces the policy",
         "where": "Apex",
-        "body": "Topics call Apex actions that read the customer snapshot, order status and fit recommendation, create exchanges and open support cases. The return policy is enforced in this code, not the prompt (30 days for Bronze, 45 for Silver, 90 for Gold with free express exchanges), so the agent cannot be talked past it. The actions have automated tests."
+        "body": "Topics call Apex actions that read the customer snapshot, order status and fit recommendation, create exchanges and open support cases, and browse the catalog, review an order and place it once the shopper confirms. The return policy is enforced in this code, not the prompt (30 days for Bronze, 45 for Silver, 90 for Gold with free express exchanges), so the agent cannot be talked past it. The actions have automated tests."
       },
       {
         "key": "data",
         "title": "Data 360 unifies records",
         "where": "Data 360",
-        "body": "Each action asks Data 360, in about a tenth of a second, which records belong to this customer. An identity resolution rule matches four streams (loyalty members, web orders, store sales, returns) on email or phone, turning 1,936 source records into 399 unified customers. For Maya it links 1 loyalty record, 10 web orders and 2 phone-only store receipts."
+        "body": "Each action asks Data 360, in about a tenth of a second, which records belong to this customer. An identity resolution rule matches the three sources (loyalty members, web orders and store sales) on email or phone, turning 1,936 source records into 399 unified customers. Returns arrive as a fourth stream that is attached to the purchases it belongs to rather than counted among those records. For Maya it links 1 loyalty record, 10 web orders and 2 phone-only store receipts."
       },
       {
         "key": "crm",
@@ -329,7 +329,7 @@
         "key": "voice",
         "title": "Puddles answers aloud",
         "where": "Back in the browser",
-        "body": "The answer comes back as text in about 5 to 8 seconds. Google Gemini text to speech reads it aloud in Puddles' voice, and the site offers two or three follow-up questions. If the voice service fails, the browser's built-in voice is used instead, so the reply is still spoken."
+        "body": "The answer comes back as text in about 5 to 8 seconds, together with cards built from what the actions actually returned and an expandable list of the steps that ran. Google Gemini text to speech reads it aloud in Puddles' voice, and the site offers two or three follow-up questions. If the voice service fails, the browser's built-in voice is used instead, so the reply is still spoken."
       }
     ],
     "stackHeading": "Tech stack",
@@ -400,7 +400,8 @@
       "topics": [
         "Fit and exchanges",
         "Order status",
-        "Loyalty"
+        "Loyalty",
+        "Shopping"
       ],
       "offTopic": "Anything else is turned away",
       "actions": [
@@ -408,7 +409,10 @@
         "Get order status",
         "Get fit recommendation",
         "Create exchange",
-        "Open support case"
+        "Open support case",
+        "Browse products",
+        "Review order",
+        "Place order"
       ],
       "windowTitle": "Return window by tier, in days",
       "windows": [
