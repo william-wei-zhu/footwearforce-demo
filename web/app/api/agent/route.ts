@@ -1,5 +1,5 @@
 import { cleanMessage, createDailyBudget, createLimiter, trustedClientIp } from "@/lib/rate-limit";
-import { AgentError, sendMessage, startSession, turnTrace, type AgentConfig } from "@/lib/agentforce";
+import { AgentError, sendMessage, startSession, type AgentConfig } from "@/lib/agentforce";
 import { speechPass } from "@/lib/speech";
 import { isShopperKey, shopperByKey } from "@/lib/shoppers";
 
@@ -45,20 +45,17 @@ export async function POST(request: Request) {
   const known = typeof sessionId === "string" && SESSION_ID.test(sessionId) ? sessionId : null;
   try {
     let session = known ?? (await startSession(config, customerId));
-    let turn: Awaited<ReturnType<typeof sendMessage>>;
+    let reply: string;
     try {
-      turn = await sendMessage(config, session, text);
+      reply = await sendMessage(config, session, text);
     } catch (e) {
       // A session the agent no longer knows (it timed out) is replaced once with a new one.
       if (!known || !(e instanceof AgentError) || e.status < 400 || e.status >= 500) throw e;
       session = await startSession(config, customerId);
-      turn = await sendMessage(config, session, text);
+      reply = await sendMessage(config, session, text);
     }
-    const { reply } = turn;
-    // What the agent did for this reply, for the "how Puddles worked this out" view. Optional.
-    const trace = await turnTrace(config, session, turn.planId);
     // `speech` is a pass that lets the browser ask /api/say to read exactly this reply aloud.
-    return json(200, { reply, sessionId: session, speech: speechPass(reply) ?? undefined, steps: trace?.steps, totalMs: trace?.totalMs });
+    return json(200, { reply, sessionId: session, speech: speechPass(reply) ?? undefined });
   } catch (e) {
     console.error("agent call failed", e instanceof Error ? e.message : e);
     return json(502, { code: "agent_error" });
