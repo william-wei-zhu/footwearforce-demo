@@ -2,6 +2,7 @@ import Link from "next/link";
 import copy from "@/content/copy.json";
 
 const LINKS = [
+  { href: "/insights", label: "Insights" },
   { href: "/about", label: "About" },
   { href: "/privacy", label: "Privacy" },
   { href: "/settings", label: "Settings" },

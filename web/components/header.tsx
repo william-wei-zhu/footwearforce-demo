@@ -10,7 +10,6 @@ import { actions, useStore } from "@/lib/store";
 const NAV = [
   { href: "/shop", label: "Shop" },
   { href: "/account", label: "Account" },
-  { href: "/insights", label: "Insights" },
   { href: "/about", label: "About" },
 ];
 
