@@ -1,5 +1,6 @@
 import { cleanMessage, createDailyBudget, createLimiter, trustedClientIp } from "@/lib/rate-limit";
 import { AgentError, sendMessage, startSession, type AgentConfig } from "@/lib/agentforce";
+import { speechPass } from "@/lib/speech";
 import { isShopperKey, shopperByKey } from "@/lib/shoppers";
 
 // The storefront's only server endpoint: it passes a shopper's message to the Agentforce agent.
@@ -53,7 +54,8 @@ export async function POST(request: Request) {
       session = await startSession(config, customerId);
       reply = await sendMessage(config, session, text);
     }
-    return json(200, { reply, sessionId: session });
+    // `speech` is a pass that lets the browser ask /api/say to read exactly this reply aloud.
+    return json(200, { reply, sessionId: session, speech: speechPass(reply) ?? undefined });
   } catch (e) {
     console.error("agent call failed", e instanceof Error ? e.message : e);
     return json(502, { code: "agent_error" });

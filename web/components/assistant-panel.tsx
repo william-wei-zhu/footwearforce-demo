@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import copy from "@/content/copy.json";
+import { speakReply, stopSpeech, unlock } from "@/lib/voice";
 import { Close, Mic, Send, Speaker, SpeakerOff } from "@/components/icons";
 import { ShopperSelect } from "@/components/shopper-select";
 import { shopperByKey, type ShopperKey } from "@/lib/shoppers";
@@ -54,11 +55,20 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
   const scroller = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
 
+  // Replies are read in the generated voice when the server issued a pass for them, and in the
+  // browser's own voice when it did not or when the generated voice fails.
   const say = useCallback(
-    (text: string) => {
-      if (!speak || typeof speechSynthesis === "undefined") return;
-      speechSynthesis.cancel();
-      speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+    (text: string, pass?: string) => {
+      if (!speak) return;
+      const browserVoice = () => {
+        if (typeof speechSynthesis === "undefined") return;
+        speechSynthesis.cancel();
+        speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+      };
+      if (!pass) return browserVoice();
+      void speakReply(text, pass).then((played) => {
+        if (!played) browserVoice();
+      });
     },
     [speak],
   );
@@ -78,11 +88,11 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ message: text, shopper: shopperKey, sessionId: sessionId.current }),
         });
-        const data = (await res.json().catch(() => ({}))) as { reply?: string; sessionId?: string; code?: string };
+        const data = (await res.json().catch(() => ({}))) as { reply?: string; sessionId?: string; speech?: string; code?: string };
         if (res.ok && data.reply) {
           sessionId.current = data.sessionId ?? sessionId.current;
           setMessages((m) => [...m, { id: nextId.current++, from: "assistant", text: data.reply! }]);
-          say(data.reply);
+          say(data.reply, data.speech);
         } else if (data.code === "not_connected") {
           setProblem("not_connected");
         } else if (data.code === "busy") {
@@ -112,6 +122,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
   useEffect(() => {
     if (!open) {
       recognition.current?.stop();
+      stopSpeech();
       if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
       return;
     }
@@ -199,7 +210,12 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
         <button
           type="button"
           onClick={() => {
-            if (speak && typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+            if (speak) {
+              stopSpeech();
+              if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+            } else {
+              unlock(); // sound may only start from a tap
+            }
             setSpeak(!speak);
           }}
           aria-pressed={speak}

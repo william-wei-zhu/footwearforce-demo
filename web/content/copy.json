@@ -165,6 +165,10 @@
         "body": "The microphone button uses your browser's built-in speech recognition. Depending on your browser, this may send your audio to the browser vendor's speech service."
       },
       {
+        "title": "Replies read aloud",
+        "body": "When you turn on read-aloud, the text of each assistant reply is sent to Google's Gemini speech service, which turns it into the voice you hear. If that service is unavailable, your browser's built-in voice reads the reply instead."
+      },
+      {
         "title": "What is saved in your browser",
         "body": "The site saves your chosen theme, your chosen demo shopper and the width of the chat panel in your browser's local storage, so they are still set the next time you visit."
       },
