@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import copy from "@/content/copy.json";
 import { AskButton } from "@/components/ask-button";
-import { Arrow, Box, Calendar, Drop, Medal, Ruler, Swap } from "@/components/icons";
+import { Box, Calendar, Drop, Medal, Ruler, Swap } from "@/components/icons";
 import { RainHero } from "@/components/rain-hero";
 import { productBySku, usd } from "@/lib/products";
 
@@ -23,21 +23,10 @@ export default function Home() {
   const { home } = copy;
   return (
     <>
-      {/* The intro is one slim row, so the shoes are the first thing a shopper sees. */}
-      <section className="mx-auto flex max-w-6xl items-center gap-x-6 px-4 py-3 sm:px-6">
-        <div className="mr-auto flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <p className="kicker">{home.heroLabel}</p>
-          <h1 className="text-lg sm:text-xl">{home.h1}</h1>
-        </div>
-        <Link href="/shop" className="btn btn-primary hidden shrink-0 md:inline-flex">
-          {home.primaryCta}
-          <Arrow />
-        </Link>
-      </section>
-
-      <section className="border-y-2 border-line bg-sunk">
+      {/* The page opens on the shoes, the way a real shoe store does. */}
+      <section className="border-b-2 border-line bg-sunk">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-          <h2 className="text-3xl sm:text-4xl">{home.linesHeading}</h2>
+          <h1 className="text-3xl sm:text-4xl">{home.linesHeading}</h1>
           <ul className="mt-6 grid gap-5 md:grid-cols-3">
             {home.lines.map((line, i) => {
               const p = productBySku(line.sku)!;

@@ -12,6 +12,7 @@ export function Footer() {
     <footer className="border-t-2 border-line bg-sunk">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between">
         <div>
+          <p className="kicker">{copy.home.heroLabel}</p>
           <p>{copy.footer.demoLine}</p>
           <p>
             <a href="https://www.linkedin.com/in/william-wei-zhu/" target="_blank" rel="noreferrer" className="underline decoration-2 underline-offset-4">
