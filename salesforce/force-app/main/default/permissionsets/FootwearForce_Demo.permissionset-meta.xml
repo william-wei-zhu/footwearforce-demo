@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>FootwearForce Demo</label>
+    <description>Access to the FootwearForce demo fields and exchange requests.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <fieldPermissions><editable>true</editable><field>Contact.Customer_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Contact.Loyalty_Tier__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Contact.Loyalty_Points__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Contact.Member_Since__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Exchange_Request__c.Case__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Exchange_Request__c.Contact__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Exchange_Request__c.Created_By_Agent__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Exchange_Request__c.Fee__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Exchange_Request__c.From_Size__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Exchange_Request__c.Order_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Exchange_Request__c.Product_Name__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Exchange_Request__c.Reason__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Exchange_Request__c.SKU__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Exchange_Request__c.Shipping__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Exchange_Request__c.Status__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Exchange_Request__c.To_Size__c</field><readable>true</readable></fieldPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>true</modifyAllRecords><object>Exchange_Request__c</object><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <tabSettings><tab>Exchange_Request__c</tab><visibility>Visible</visibility></tabSettings>
+</PermissionSet>

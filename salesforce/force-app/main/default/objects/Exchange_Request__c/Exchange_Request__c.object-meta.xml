@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Exchange Request</label>
+    <pluralLabel>Exchange Requests</pluralLabel>
+    <description>A size or product exchange created for a customer, by the storefront agent or by a service rep.</description>
+    <nameField>
+        <label>Exchange Number</label>
+        <type>AutoNumber</type>
+        <displayFormat>EX-{00000}</displayFormat>
+    </nameField>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>ReadWrite</sharingModel>
+    <enableActivities>true</enableActivities>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+</CustomObject>

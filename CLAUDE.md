@@ -13,7 +13,7 @@ A demo exploring Salesforce Data 360 and Agentforce. Fictional brand: FootwearFo
 
 ## Orgs
 
-- Demo org: a Developer Edition org (alias `ff`). Build here.
+- Demo org: a Developer Edition org, CLI alias `ff`. Build here. Agentforce and Data 360 were turned on by deploying `salesforce/force-app/main/default/settings/`. The agents setting (`Bot`) could not be deployed because it needs terms accepted in Setup.
 - `william@williamzhu.ai` is a Starter trial that expires 2027-01-04 and has no Apex. Do not build there.
 
 ## The story the demo must tell
@@ -32,3 +32,4 @@ A demo exploring Salesforce Data 360 and Agentforce. Fictional brand: FootwearFo
 ## Changelog
 
 - 2026-12-04: Repo created. Data generator (`data/generate.mjs`) written. Domain footwearforce.space bought on Vercel.
+- 2026-12-04: Developer Edition org connected as `ff`. Agentforce and Data 360 turned on. Contact loyalty fields, `Exchange_Request__c` and the `FootwearForce_Demo` permission set deployed. 328 loyalty members loaded with `scripts/load-crm.mjs` (the org uses state and country picklists, so rows carry `MailingStateCode` and `MailingCountryCode`).
