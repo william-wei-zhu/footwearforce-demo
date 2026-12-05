@@ -19,7 +19,9 @@ export function followUps(reply: string, asked: string[]): string[] {
   const question = text.trimEnd().endsWith("?");
   let picks: string[];
 
-  if (question && has(text, /exchange/) && !has(text, /support team/)) {
+  // Only the closing question decides: "want details about exchanges?" is not an offer to set one up.
+  const closing = text.slice(Math.max(text.lastIndexOf(". "), text.lastIndexOf("! ")) + 1);
+  if (question && has(closing, /(set (it |this |that )?up|arrange|start|create|go ahead)[^?]*/) && has(text, /exchange/) && !has(text, /support team/)) {
     // Puddles has offered to set up an exchange.
     picks = ["Yes, please set it up", "What will the exchange cost me?", "How long do I have to decide?"];
   } else if (question && has(text, /support team|exception/)) {

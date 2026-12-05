@@ -24,3 +24,9 @@ test("a plain answer offers general questions, never one already asked, and at m
   assert.ok(!out.includes("Where is my latest order?"));
   assert.ok(!out.includes("What do I get at my loyalty tier?"));
 });
+
+test("a question that only mentions exchanges is not treated as an offer to set one up", () => {
+  const out = followUps("Your latest order was delivered on November 27. Would you like details about returns or exchanges?", ["Where is my latest order?"]);
+  assert.ok(!out.some((q) => q.startsWith("Yes")));
+  assert.ok(!out.includes("Where is my latest order?"));
+});
