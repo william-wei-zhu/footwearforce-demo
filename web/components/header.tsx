@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import copy from "@/content/copy.json";
-import { Chat, Moon, Sun } from "@/components/icons";
+import { Moon, Sun } from "@/components/icons";
 import { ShopperSelect } from "@/components/shopper-select";
 import { actions } from "@/lib/store";
 
@@ -17,23 +17,24 @@ export function Header() {
   const toggleTheme = () => actions.setTheme(document.documentElement.classList.contains("dark") ? "light" : "dark");
 
   return (
-    <header className="border-b-2 border-line bg-paper">
+    <header className="border-b border-line bg-paper">
+      <p className="bg-pine px-4 py-2 text-center text-[0.7rem] font-medium uppercase tracking-[0.16em] text-pine-contrast">{copy.home.announcement}</p>
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-3 px-4 py-3 sm:px-6">
         <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="FootwearForce home">
-          <Image src="/images/logo.png" alt="" width={56} height={56} priority className="h-12 w-12 sm:h-14 sm:w-14" />
-          <span className="text-xl font-extrabold tracking-tight sm:text-2xl">FootwearForce</span>
+          <Image src="/images/logo.png" alt="" width={56} height={56} priority className="h-10 w-10 sm:h-11 sm:w-11" />
+          <span className="text-lg font-semibold uppercase tracking-[0.12em] sm:text-xl">FootwearForce</span>
         </Link>
 
         <nav aria-label="Main" className="order-3 flex w-full items-center gap-1 xl:order-none xl:w-auto">
           {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="rounded-full px-3 py-2 font-bold underline decoration-2 underline-offset-4 hover:bg-sunk">
+            <Link key={item.href} href={item.href} className="px-3 py-2 text-[0.82rem] font-medium uppercase tracking-[0.1em] underline-offset-8 hover:underline">
               {item.label}
             </Link>
           ))}
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <div className="hidden sm:block">
+          <div className="hidden xl:block">
             <ShopperSelect compact />
           </div>
           <button type="button" onClick={toggleTheme} aria-label="Switch between light and dark theme" className="btn btn-secondary !min-h-11 !w-11 !px-0">
@@ -41,7 +42,7 @@ export function Header() {
             <Moon className="h-5 w-5 dark:hidden" />
           </button>
           <button type="button" onClick={() => actions.openAssistant()} className="btn btn-primary">
-            <Chat />
+            <Image src="/images/logo.png" alt="" width={28} height={28} className="h-7 w-7 rounded-full bg-paper" />
             <span className="hidden sm:inline">{copy.home.headerCta}</span>
             <span className="sm:hidden">Ask</span>
           </button>

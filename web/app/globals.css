@@ -2,34 +2,35 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Light: warm paper, pine ink, rain-jacket yellow. Text is always a solid color, never a faded one. */
+/* Light: clean white, near-black ink with a pine tint, hairline rules. Pine green and rain-jacket
+   yellow carry the brand. Text is always a solid color, never a faded one. */
 :root {
-  --paper: #fbfaf2;
+  --paper: #ffffff;
   --surface: #ffffff;
-  --sunk: #eef3e6;
-  --ink: #0d2219;
-  --ink-soft: #254436;
-  --line: #0d2219;
+  --sunk: #f3f4f0;
+  --ink: #101814;
+  --ink-soft: #47524b;
+  --line: #dcdfd7;
   --pine: #0e4a33;
   --pine-contrast: #ffffff;
   --sun: #ffd21f;
-  --sun-ink: #0d2219;
+  --sun-ink: #101814;
   --rain: #2f8fd6;
   --danger: #a3261b;
   --side-open: 0px;
 }
 
 .dark {
-  --paper: #08160f;
-  --surface: #10251b;
-  --sunk: #173327;
-  --ink: #f5f7ee;
-  --ink-soft: #d3e3d6;
-  --line: #5d8a72;
+  --paper: #0b1410;
+  --surface: #121d17;
+  --sunk: #18261e;
+  --ink: #f3f5ef;
+  --ink-soft: #bccabf;
+  --line: #2e4136;
   --pine: #ffd21f;
-  --pine-contrast: #0d2219;
+  --pine-contrast: #101814;
   --sun: #ffd21f;
-  --sun-ink: #0d2219;
+  --sun-ink: #101814;
   --rain: #7cc4f5;
   --danger: #ff9d92;
 }
@@ -47,40 +48,48 @@
   --color-sun-ink: var(--sun-ink);
   --color-rain: var(--rain);
   --color-danger: var(--danger);
-  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Everything scales up together: large type for easy reading. */
-html {
-  font-size: 120%;
-}
+@layer base {
+  html {
+    font-size: 112.5%;
+  }
 
-body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  font-weight: 600;
-  line-height: 1.65;
-}
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.6;
+  }
 
-h1,
-h2,
-h3 {
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+  }
+
+  h1,
+  h2 {
+    text-transform: uppercase;
+    letter-spacing: 0;
+  }
 }
 
 :focus-visible {
-  outline: 3px solid var(--rain);
+  outline: 2px solid var(--rain);
   outline-offset: 2px;
 }
 
-/* One card style and two button styles for the whole site. */
+/* One card style and two button styles for the whole site: flat, square, hairline. */
 @utility card {
   background: var(--surface);
-  border: 2px solid var(--line);
-  border-radius: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
 }
 
 @utility btn {
@@ -89,46 +98,44 @@ h3 {
   justify-content: center;
   gap: 0.5rem;
   min-height: 2.75rem;
-  padding: 0.55rem 1.25rem;
-  border-radius: 999px;
-  border: 2px solid var(--line);
-  font-weight: 700;
+  padding: 0.55rem 1.4rem;
+  border-radius: 0.2rem;
+  border: 1px solid var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   line-height: 1.2;
   text-align: center;
   cursor: pointer;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-  box-shadow: 0 3px 0 0 var(--line);
+  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
   &:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 0 0 var(--line);
-  }
-  &:active {
-    transform: translateY(2px);
-    box-shadow: 0 1px 0 0 var(--line);
+    opacity: 0.86;
   }
   &:disabled {
     cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
+    opacity: 1;
+    border-color: var(--line);
     background: var(--sunk);
     color: var(--ink-soft);
   }
 }
 
 @utility btn-primary {
-  background: var(--sun);
-  color: var(--sun-ink);
+  background: var(--pine);
+  border-color: var(--pine);
+  color: var(--pine-contrast);
 }
 
 @utility btn-secondary {
-  background: var(--surface);
+  background: transparent;
   color: var(--ink);
 }
 
 @utility kicker {
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }

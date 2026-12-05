@@ -113,7 +113,7 @@ export function RainHero() {
   }, []);
 
   return (
-    <div ref={frame} className="relative aspect-[16/10] w-full sm:aspect-[21/9] overflow-hidden rounded-[1.75rem] border-2 border-line bg-sunk shadow-[0_6px_0_0_var(--line)]">
+    <div ref={frame} className="relative aspect-[16/10] w-full sm:aspect-[21/9] overflow-hidden rounded-sm border border-line bg-sunk">
       <Image
         src="/images/hero.jpg"
         alt="A runner in green waterproof trail shoes splashing through a puddle on a forest trail"

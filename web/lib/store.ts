@@ -75,7 +75,10 @@ export const actions = {
     let shopper = state.shopper;
     let theme = state.theme;
     let sideWidth = state.sideWidth;
+    // On wide screens the assistant starts open, unless the visitor closed it on an earlier visit.
+    let assistantOpen = state.assistantOpen;
     try {
+      assistantOpen = assistantOpen || (window.innerWidth >= 1024 && localStorage.getItem("ff-assistant") !== "closed");
       const s = localStorage.getItem("ff-shopper");
       if (isShopperKey(s)) shopper = s;
       const t = localStorage.getItem("ff-theme");
@@ -85,7 +88,7 @@ export const actions = {
     } catch {
       // Keep the defaults.
     }
-    set({ hydrated: true, shopper, theme, sideWidth });
+    set({ hydrated: true, shopper, theme, sideWidth, assistantOpen });
   },
   setShopper(shopper: ShopperKey) {
     save("ff-shopper", shopper);
@@ -97,9 +100,11 @@ export const actions = {
     set({ theme });
   },
   openAssistant(question?: string) {
+    save("ff-assistant", "open");
     set({ assistantOpen: true, pendingQuestion: question ?? null });
   },
   closeAssistant() {
+    save("ff-assistant", "closed");
     set({ assistantOpen: false, pendingQuestion: null });
   },
   takePendingQuestion() {

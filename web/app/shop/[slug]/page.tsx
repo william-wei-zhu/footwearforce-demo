@@ -20,7 +20,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-      <Link href="/shop" className="font-bold underline decoration-2 underline-offset-4">
+      <Link href="/shop" className="font-medium underline underline-offset-4">
         Back to the shop
       </Link>
       <div className="mt-5 grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
@@ -31,16 +31,16 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
           height={880}
           priority
           sizes="(min-width: 1024px) 600px, 100vw"
-          className="card aspect-[4/3] w-full object-cover shadow-[0_6px_0_0_var(--line)]"
+          className="card aspect-[4/3] w-full object-cover"
         />
         <div>
           <p className="kicker">{product.line}</p>
           <h1 className="mt-2 text-4xl sm:text-5xl">{product.name}</h1>
-          <p className="mt-3 text-3xl font-extrabold">{usd(product.price)}</p>
+          <p className="mt-3 text-3xl font-semibold">{usd(product.price)}</p>
           <p className="mt-4 text-lg">{product.description}</p>
           <ul className="mt-5 flex flex-wrap gap-2">
             {product.features.map((f) => (
-              <li key={f} className="rounded-full border-2 border-line bg-sunk px-4 py-1.5 font-bold">
+              <li key={f} className="rounded-sm border border-line px-3 py-1 font-mono text-[0.72rem] uppercase tracking-[0.08em]">
                 {f}
               </li>
             ))}

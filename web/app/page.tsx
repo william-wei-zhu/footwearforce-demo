@@ -24,7 +24,7 @@ export default function Home() {
   return (
     <>
       {/* The page opens on the shoes, the way a real shoe store does. */}
-      <section className="border-b-2 border-line bg-sunk">
+      <section>
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
           <h1 className="text-3xl sm:text-4xl">{home.linesHeading}</h1>
           <ul className="mt-6 grid gap-5 md:grid-cols-3">
@@ -32,12 +32,12 @@ export default function Home() {
               const p = productBySku(line.sku)!;
               return (
                 <li key={p.sku}>
-                  <Link href={`/shop/${p.slug}`} className="card group block overflow-hidden transition-transform hover:-translate-y-1">
-                    <Image src={p.image} alt={p.name} width={1168} height={880} priority={i === 0} sizes="(min-width: 768px) 360px, 100vw" className="aspect-[4/3] w-full border-b-2 border-line object-cover" />
-                    <div className="px-5 py-4">
+                  <Link href={`/shop/${p.slug}`} className="group block">
+                    <Image src={p.image} alt={p.name} width={1168} height={880} priority={i === 0} sizes="(min-width: 768px) 360px, 100vw" className="aspect-[4/3] w-full rounded-sm bg-sunk object-cover transition-opacity group-hover:opacity-90" />
+                    <div className="pt-4">
                       <div className="flex items-baseline justify-between gap-3">
-                        <h3 className="text-xl">{p.name}</h3>
-                        <span className="font-extrabold">{usd(p.price)}</span>
+                        <h3 className="text-lg">{p.name}</h3>
+                        <span className="font-medium">{usd(p.price)}</span>
                       </div>
                       <p className="mt-1 text-ink-soft">{line.short}</p>
                     </div>
@@ -58,9 +58,9 @@ export default function Home() {
           </div>
           <ul className="grid grid-cols-2 gap-3">
             {HELP.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex flex-col items-center gap-2 rounded-2xl border-2 border-line bg-sunk px-3 py-5 text-center">
-                <Icon className="h-9 w-9 text-pine" />
-                <span className="font-bold">{label}</span>
+              <li key={label} className="flex flex-col items-center gap-2 rounded-sm bg-sunk px-3 py-6 text-center">
+                <Icon className="h-8 w-8 text-pine" />
+                <span className="font-medium">{label}</span>
               </li>
             ))}
           </ul>
@@ -79,13 +79,13 @@ export default function Home() {
         <FitPicture />
       </section>
 
-      <section className="border-t-2 border-line bg-sunk">
+      <section className="border-t border-line bg-sunk">
         <div className={section}>
           <h2 className="text-3xl sm:text-4xl">{home.loyaltyHeading}</h2>
           <ul className="mt-7 grid gap-5 md:grid-cols-3">
             {home.tiers.map((tier) => (
               <li key={tier.name} className="card flex items-center gap-4 px-5 py-5">
-                <span className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-line ${TIER_STYLE[tier.name]}`}>
+                <span className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-line ${TIER_STYLE[tier.name]}`}>
                   <Medal className="h-8 w-8" />
                 </span>
                 <div>
@@ -114,12 +114,12 @@ function FitPicture() {
         const p = productBySku(r.sku)!;
         return (
           <figure key={r.sku} className="card relative overflow-hidden">
-            <Image src={p.image} alt={p.name} width={1168} height={880} sizes="(min-width: 1024px) 280px, 50vw" className="aspect-[4/3] w-full border-b-2 border-line object-cover" />
-            <span className="absolute right-3 top-3 flex h-14 min-w-14 items-center justify-center rounded-full border-2 border-[#0d2219] bg-sun px-3 text-2xl font-extrabold text-sun-ink sm:h-16 sm:min-w-16 sm:text-3xl">
+            <Image src={p.image} alt={p.name} width={1168} height={880} sizes="(min-width: 1024px) 280px, 50vw" className="aspect-[4/3] w-full border-b border-line object-cover" />
+            <span className="absolute right-3 top-3 flex h-14 min-w-14 items-center justify-center rounded-full border border-[#0d2219] bg-sun px-3 text-2xl font-semibold text-sun-ink sm:h-16 sm:min-w-16 sm:text-3xl">
               {r.size}
             </span>
             <figcaption className="px-4 py-3">
-              <span className="block text-lg font-extrabold">{p.name}</span>
+              <span className="block text-lg font-semibold">{p.name}</span>
               <span className="flex items-center gap-1.5 text-ink-soft">
                 {r.sealed && <Drop className="h-5 w-5 shrink-0 text-rain" />}
                 {r.note}

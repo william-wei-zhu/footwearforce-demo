@@ -16,7 +16,7 @@ export default function About() {
       <ol className="mt-5 space-y-4">
         {about.steps.map((step, i) => (
           <li key={step.title} className="card flex gap-4 px-5 py-5">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-line bg-sun text-xl font-extrabold text-sun-ink">{i + 1}</span>
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line bg-sun text-xl font-semibold text-sun-ink">{i + 1}</span>
             <div>
               <h3 className="text-xl">{step.title}</h3>
               <p className="mt-1">{step.body}</p>

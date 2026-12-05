@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import copy from "@/content/copy.json";
 import { speakReply, stopSpeech, unlock } from "@/lib/voice";
+import Image from "next/image";
 import { Close, Mic, Send, Speaker, SpeakerOff } from "@/components/icons";
 import { ShopperSelect } from "@/components/shopper-select";
 import { shopperByKey, type ShopperKey } from "@/lib/shoppers";
@@ -190,7 +191,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
     <aside
       aria-label={copy.assistant.title}
       hidden={!open}
-      className={`fixed inset-0 z-40 flex-col bg-paper lg:left-auto lg:w-[var(--side-open)] lg:border-l-2 lg:border-line ${open ? "flex" : "hidden"}`}
+      className={`fixed inset-0 z-40 flex-col bg-paper lg:left-auto lg:w-[var(--side-open)] lg:border-l lg:border-line ${open ? "flex" : "hidden"}`}
     >
       <div
         role="separator"
@@ -205,8 +206,12 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
         <span className="h-14 w-1.5 rounded-full bg-line group-hover:bg-rain group-focus-visible:bg-rain" />
       </div>
 
-      <div className="flex items-center gap-2 border-b-2 border-line px-4 py-3">
-        <h2 className="mr-auto text-lg">{copy.assistant.title}</h2>
+      <div className="flex items-center gap-2 border-b border-line px-4 py-3">
+        <Image src="/images/logo.png" alt="" width={48} height={48} className="h-11 w-11 shrink-0 rounded-full bg-sunk" />
+        <div className="mr-auto min-w-0">
+          <h2 className="text-base normal-case font-semibold leading-tight">{copy.assistant.name}</h2>
+          <p className="truncate text-[0.78rem] leading-tight text-ink-soft">{copy.assistant.role}</p>
+        </div>
         <button
           type="button"
           onClick={() => {
@@ -225,17 +230,17 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
         >
           {speak ? <Speaker /> : <SpeakerOff />}
         </button>
-        <button type="button" onClick={() => actions.closeAssistant()} aria-label="Close the assistant" className="btn btn-secondary !min-h-11 !w-11 !px-0">
+        <button type="button" onClick={() => actions.closeAssistant()} aria-label={`Close ${copy.assistant.name}`} className="btn btn-secondary !min-h-11 !w-11 !px-0">
           <Close />
         </button>
       </div>
 
-      <div className="border-b-2 border-line bg-sunk px-4 py-2">
+      <div className="border-b border-line bg-sunk px-4 py-2">
         <ShopperSelect />
       </div>
 
       <div ref={scroller} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
-        <p className="card px-4 py-3">
+        <p className="max-w-[88%] rounded-sm bg-sunk px-4 py-3">
           {copy.assistant.intro.replace(/^Hi,/, `Hi ${shopper.first_name},`)}
         </p>
 
@@ -243,7 +248,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
           <ul className="space-y-2">
             {copy.assistant.examples.map((q) => (
               <li key={q}>
-                <button type="button" onClick={() => void ask(q)} className="btn btn-secondary w-full !justify-start !rounded-2xl !text-left">
+                <button type="button" onClick={() => void ask(q)} className="w-full cursor-pointer rounded-sm border border-line px-4 py-2.5 text-left hover:border-ink">
                   {q}
                 </button>
               </li>
@@ -254,16 +259,14 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
         {messages.map((m) => (
           <p
             key={m.id}
-            className={`rise max-w-[88%] whitespace-pre-wrap rounded-2xl border-2 border-line px-4 py-3 ${
-              m.from === "shopper" ? "ml-auto bg-sun text-sun-ink" : "bg-surface"
-            }`}
+            className={`rise max-w-[88%] whitespace-pre-wrap rounded-sm px-4 py-3 ${m.from === "shopper" ? "ml-auto bg-pine text-pine-contrast" : "bg-sunk"}`}
           >
             {m.text}
           </p>
         ))}
 
         {waiting && (
-          <p role="status" className="flex w-fit items-center gap-2 rounded-2xl border-2 border-line bg-surface px-4 py-3">
+          <p role="status" className="flex w-fit items-center gap-2 rounded-sm bg-sunk px-4 py-3">
             <span>{copy.assistant.thinking}</span>
             {[0, 1, 2].map((i) => (
               <span key={i} className="h-2 w-2 rounded-full bg-ink" style={{ animation: `dot 1s ${i * 0.15}s infinite` }} />
@@ -288,7 +291,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
           e.preventDefault();
           void ask(draft);
         }}
-        className="border-t-2 border-line px-4 py-3"
+        className="border-t border-line px-4 py-3"
       >
         {micNote && <p className="mb-2">{copy.assistant.micUnsupported}</p>}
         <div className="flex items-end gap-2">
@@ -306,7 +309,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
             maxLength={600}
             placeholder={listening ? "Listening" : copy.assistant.placeholder}
             aria-label={copy.assistant.placeholder}
-            className="max-h-32 min-h-11 min-w-0 flex-1 resize-none rounded-2xl border-2 border-line bg-surface px-4 py-2 text-ink [field-sizing:content] placeholder:text-ink-soft"
+            className="max-h-32 min-h-11 min-w-0 flex-1 resize-none rounded-sm border border-line bg-surface px-4 py-2 text-ink [field-sizing:content] placeholder:text-ink-soft"
           />
           <button
             type="button"

@@ -13,7 +13,7 @@ export function BuyBox({ sized }: { sized: boolean }) {
     <div className="mt-7">
       {sized && (
         <fieldset>
-          <legend className="font-bold">{copy.shop.sizeLabel}</legend>
+          <legend className="font-medium">{copy.shop.sizeLabel}</legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {SHOE_SIZES.map((s) => (
               <button
@@ -21,7 +21,7 @@ export function BuyBox({ sized }: { sized: boolean }) {
                 type="button"
                 aria-pressed={size === s}
                 onClick={() => setSize(s)}
-                className={`h-12 min-w-12 rounded-full border-2 border-line px-3 font-bold ${size === s ? "bg-sun text-sun-ink" : "bg-surface"}`}
+                className={`h-12 min-w-12 rounded-sm border border-line px-3 font-medium ${size === s ? "bg-sun text-sun-ink" : "bg-surface"}`}
               >
                 {s}
               </button>

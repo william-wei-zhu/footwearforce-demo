@@ -1,6 +1,6 @@
 "use client";
 
-import { Chat } from "@/components/icons";
+import Image from "next/image";
 import { actions } from "@/lib/store";
 
 /** Opens the assistant panel. With a question, it also sends that question straight away. */
@@ -19,7 +19,7 @@ export function AskButton({
 }) {
   return (
     <button type="button" onClick={() => actions.openAssistant(question)} className={`btn btn-${variant} ${className}`}>
-      {icon && <Chat />}
+      {icon && <Image src="/images/logo.png" alt="" width={28} height={28} className="h-7 w-7 rounded-full bg-paper" />}
       {label}
     </button>
   );

@@ -5,7 +5,7 @@
     "heroLabel": "Waterproof running footwear",
     "h1": "Shoes and gear for running and hiking in the rain",
     "primaryCta": "Shop the collection",
-    "secondaryCta": "Ask the shopping assistant",
+    "secondaryCta": "Ask Puddles",
     "linesHeading": "Best sellers",
     "lines": [
       {
@@ -38,10 +38,11 @@
         "line": "90-day returns plus free exchanges with express shipping"
       }
     ],
-    "assistantHeading": "A shopping assistant that knows your history",
-    "assistantBody": "The assistant answers each shopper using their full history across the website, the stores and the loyalty program. It can help with fit, check on an order, explain your return window and set up an exchange.",
-    "assistantCta": "Open the shopping assistant",
-    "headerCta": "Ask the assistant"
+    "assistantHeading": "Meet Puddles, the assistant that knows your history",
+    "assistantBody": "Puddles the otter answers each shopper using their full history across the website, the stores and the loyalty program. Puddles can help with fit, check on an order, explain your return window and set up an exchange.",
+    "assistantCta": "Ask Puddles",
+    "headerCta": "Ask Puddles",
+    "announcement": "Gold members get free exchanges with express shipping"
   },
   "products": {
     "FF-RR": {
@@ -97,8 +98,8 @@
     "demoNote": "This is a demo store, so nothing can be bought and no order has been placed."
   },
   "assistant": {
-    "title": "Shopping assistant",
-    "intro": "Hi, I can help with fit, check on an order, explain your return window or set up an exchange, so just ask.",
+    "title": "Puddles",
+    "intro": "Hi, I'm Puddles, the FootwearForce otter. I can help with fit, check on an order, explain your return window or set up an exchange, so just ask.",
     "examples": [
       "My Trail Runners are too tight",
       "Where is my latest order?",
@@ -113,12 +114,14 @@
     "speakOn": "Read replies aloud",
     "speakOff": "Stop reading replies aloud",
     "thinking": "Thinking",
-    "notConnected": "The shopping assistant has not been connected to Salesforce yet, so it cannot answer questions right now. You can still browse the store in the meantime.",
+    "notConnected": "Puddles has not been connected to Salesforce yet, and cannot answer questions right now. You can still browse the store in the meantime.",
     "error": "Something went wrong getting a reply, so please try again.",
     "retry": "Try again",
     "busy": "The demo has reached its usage limit for today, so please come back tomorrow.",
     "signedInAs": "Signed in as",
-    "switchShopper": "Switch demo shopper"
+    "switchShopper": "Switch demo shopper",
+    "name": "Puddles",
+    "role": "Shopping assistant"
   },
   "account": {
     "heading": "Your account",
@@ -131,7 +134,7 @@
   },
   "about": {
     "heading": "About this demo store",
-    "intro": "FootwearForce is a demo storefront built by William Zhu to show Salesforce Data 360 and Agentforce working together. The shopping assistant on this site answers each shopper using their full history across the website, the stores and the loyalty program. Nothing here is for sale, and no orders or payments are taken.",
+    "intro": "FootwearForce is a demo storefront built by William Zhu to show Salesforce Data 360 and Agentforce working together. Puddles, the shopping assistant on this site, answers each shopper using their full history across the website, the stores and the loyalty program. Nothing here is for sale, and no orders or payments are taken.",
     "howHeading": "How it works",
     "steps": [
       {
@@ -187,7 +190,7 @@
       "System"
     ],
     "shopperLabel": "Demo shopper",
-    "shopperHelp": "Choose Maya Chen, a Gold member in Seattle, or Jordan Reyes, a Bronze member in Boston, to see how the assistant answers each of them."
+    "shopperHelp": "Choose Maya Chen, a Gold member in Seattle, or Jordan Reyes, a Bronze member in Boston, to see how Puddles answers each of them."
   },
   "footer": {
     "builtBy": "Built by William Zhu",

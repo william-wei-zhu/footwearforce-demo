@@ -34,7 +34,7 @@ export function AccountView() {
         {facts.map((f) => (
           <div key={f.label} className="card px-5 py-4">
             <dt className="kicker">{f.label}</dt>
-            <dd className="mt-1 text-2xl font-extrabold">{f.value}</dd>
+            <dd className="mt-1 text-2xl font-semibold">{f.value}</dd>
           </div>
         ))}
       </dl>
@@ -54,11 +54,11 @@ export function AccountView() {
               <li key={o.order_id} className="card flex flex-wrap items-center gap-x-6 gap-y-1 px-5 py-4">
                 <div className="min-w-[14rem] flex-1">
                   {product ? (
-                    <Link href={`/shop/${product.slug}`} className="text-lg font-extrabold underline decoration-2 underline-offset-4">
+                    <Link href={`/shop/${product.slug}`} className="text-lg font-semibold underline underline-offset-4">
                       {o.product_name}
                     </Link>
                   ) : (
-                    <span className="text-lg font-extrabold">{o.product_name}</span>
+                    <span className="text-lg font-semibold">{o.product_name}</span>
                   )}
                   <p className="text-ink-soft">
                     Order {o.order_id}
@@ -67,7 +67,7 @@ export function AccountView() {
                 </div>
                 <p>Ordered {formatDate(o.order_date)}</p>
                 <p>{o.delivered_date ? `${o.status} ${formatDate(o.delivered_date)}` : o.status}</p>
-                <p className="font-extrabold">{usd(o.unit_price)}</p>
+                <p className="font-semibold">{usd(o.unit_price)}</p>
               </li>
             );
           })}

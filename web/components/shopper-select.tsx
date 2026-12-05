@@ -9,12 +9,12 @@ export function ShopperSelect({ compact = false }: { compact?: boolean }) {
   const shopper = useStore((s) => s.shopper);
   return (
     <label className={`flex items-center gap-2 ${compact ? "" : "flex-wrap"}`}>
-      <span className={compact ? "sr-only" : "font-bold"}>{copy.assistant.signedInAs}</span>
+      <span className={compact ? "sr-only" : "font-medium"}>{copy.assistant.signedInAs}</span>
       <select
         value={shopper}
         onChange={(e) => isShopperKey(e.target.value) && actions.setShopper(e.target.value)}
         aria-label={copy.assistant.switchShopper}
-        className="min-h-11 cursor-pointer rounded-full border-2 border-line bg-surface py-2 pl-4 pr-9 font-bold text-ink"
+        className="min-h-11 cursor-pointer rounded-sm border border-line bg-surface py-2 pl-4 pr-9 font-medium text-ink"
       >
         {SHOPPERS.map((s) => (
           <option key={s.key} value={s.key}>

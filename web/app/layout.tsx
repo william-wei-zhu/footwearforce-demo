@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import { Inter } from "next/font/google";
 import copy from "@/content/copy.json";
 import { AssistantPanel } from "@/components/assistant-panel";
 import { Footer } from "@/components/footer";
@@ -7,7 +7,7 @@ import { Header } from "@/components/header";
 import { Shell } from "@/components/shell";
 import "./globals.css";
 
-const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"], weight: ["500", "600", "700", "800"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://footwearforce.space"),
@@ -17,12 +17,13 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "FootwearForce", description: copy.tagline },
 };
 
-// Applies the saved theme before the first paint, so the page never flashes the wrong one.
-const themeScript = `try{var t=localStorage.getItem("ff-theme")||"system";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d)}catch(e){}`;
+// Applies the saved theme before the first paint, so the page never flashes the wrong one, and on
+// wide screens reserves room for the assistant panel, which is open unless the visitor closed it.
+const themeScript = `try{var t=localStorage.getItem("ff-theme")||"system";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);if(innerWidth>=1024&&localStorage.getItem("ff-assistant")!=="closed"){var w=Math.max(340,Math.min(680,Math.round(innerWidth*0.6),Number(localStorage.getItem("ff-side"))||440));document.documentElement.style.setProperty("--side-open",w+"px")}}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${montserrat.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
