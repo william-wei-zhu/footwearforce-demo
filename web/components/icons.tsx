@@ -93,3 +93,61 @@ export const Gear = (p: P) => (
     <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100" />
   </Svg>
 );
+
+export const Database = (p: P) => (
+  <Svg {...p}>
+    <ellipse cx="12" cy="6" rx="7" ry="3" />
+    <path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" />
+  </Svg>
+);
+export const Globe = (p: P) => (
+  <Svg {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18" />
+  </Svg>
+);
+export const Cart = (p: P) => (
+  <Svg {...p}>
+    <path d="M3 4h2.5l2.2 10.5h10L20 7H7" />
+    <circle cx="9.5" cy="18.5" r="1.4" />
+    <circle cx="16.5" cy="18.5" r="1.4" />
+  </Svg>
+);
+export const Store = (p: P) => (
+  <Svg {...p}>
+    <path d="M4 10v10h16V10M3 10l2-6h14l2 6M3 10c0 1.5 1.3 2.5 3 2.5S9 11.5 9 10c0 1.5 1.3 2.5 3 2.5s3-1 3-2.5c0 1.5 1.3 2.5 3 2.5s3-1 3-2.5M10 20v-5h4v5" />
+  </Svg>
+);
+export const Code = (p: P) => (
+  <Svg {...p}>
+    <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" />
+  </Svg>
+);
+export const Lock = (p: P) => (
+  <Svg {...p}>
+    <rect x="5" y="11" width="14" height="9" rx="1.5" />
+    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+  </Svg>
+);
+export const User = (p: P) => (
+  <Svg {...p}>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4.5 20c1-4 4-5.5 7.5-5.5s6.500 1.500 7.500 5.500" />
+  </Svg>
+);
+export const Shield = (p: P) => (
+  <Svg {...p}>
+    <path d="M12 3 5 6v5.500c0 4.500 3 7.800 7 9.500 4-1.700 7-5 7-9.500V6l-7-3Z" />
+    <path d="m9 12 2.200 2.200L15 10.400" />
+  </Svg>
+);
+export const Bolt = (p: P) => (
+  <Svg {...p}>
+    <path d="M13 3 5 13.500h6L10 21l8-10.500h-6L13 3Z" />
+  </Svg>
+);
+export const Sparkle = (p: P) => (
+  <Svg {...p}>
+    <path d="M12 3.500 13.800 9 19.500 11l-5.700 2L12 18.500 10.200 13 4.500 11l5.700-2L12 3.500Z" />
+  </Svg>
+);

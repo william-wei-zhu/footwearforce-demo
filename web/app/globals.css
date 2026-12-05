@@ -17,6 +17,10 @@
   --sun-ink: #101814;
   --rain: #2f8fd6;
   --danger: #a3261b;
+  /* Chart series colors, checked for color-blind separation in both themes. */
+  --c1: #178a5c;
+  --c2: #3b86d6;
+  --c3: #c8830a;
   --side-open: 0px;
 }
 
@@ -33,6 +37,9 @@
   --sun-ink: #101814;
   --rain: #7cc4f5;
   --danger: #ff9d92;
+  --c1: #35a676;
+  --c2: #5596d9;
+  --c3: #c9931a;
 }
 
 @theme inline {

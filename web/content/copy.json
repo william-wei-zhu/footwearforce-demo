@@ -133,132 +133,148 @@
     "returnWindowLabel": "Return window"
   },
   "about": {
-    "heading": "About this demo store",
-    "intro": "FootwearForce is a demo storefront built by William Zhu to show Salesforce Data 360 and Agentforce working together. Puddles, the shopping assistant on this site, answers each shopper using their full history across the website, the stores and the loyalty program. Nothing here is for sale, and no orders or payments are taken.",
-    "howHeading": "How it works",
-    "steps": [
+    "kicker": "Salesforce Data 360 + Agentforce",
+    "heading": "About this demo",
+    "intro": "One shopping assistant that knows each customer across the website, the stores and the loyalty program. Built on Salesforce Data 360 and Agentforce.",
+    "stats": [
       {
-        "title": "Three systems each know part of a customer",
-        "body": "The website, the stores and the loyalty program each keep their own record of a shopper. On its own, none of them has the full picture."
+        "value": "3",
+        "label": "source systems"
       },
       {
-        "title": "Salesforce Data 360 joins them into one profile",
-        "body": "Data 360 brings those records together into a single profile for each shopper, so their history from every channel sits in one place."
+        "value": "1,936",
+        "label": "source records"
       },
       {
-        "title": "The Agentforce assistant answers from that profile",
-        "body": "The shopping assistant reads that profile to answer questions about fit, orders and returns. It can also take action, such as setting up an exchange."
+        "value": "399",
+        "label": "unified customers"
+      },
+      {
+        "value": "5",
+        "label": "agent actions"
       }
     ],
-    "fictionalNote": "The FootwearForce brand, its stores, its customers and all of the data on this site are fictional.",
-    "architecture": {
-      "heading": "Technical architecture",
-      "intro": "A question travels from the browser to Salesforce and back in five steps. Salesforce does all of the reasoning and holds all of the customer data; the website only shows the result.",
-      "browser": {
-        "title": "Shopper's browser",
-        "items": [
-          "Storefront pages",
-          "Puddles chat panel",
-          "Microphone (browser speech recognition)",
-          "Voice player"
-        ]
+    "unifyHeading": "Three systems, one customer",
+    "unifyChartTitle": "Records before and after Data 360 matches them",
+    "sources": [
+      {
+        "key": "loyalty",
+        "label": "Loyalty members",
+        "count": 328
       },
-      "server": {
-        "title": "Website server on Vercel",
-        "items": [
-          "/api/agent: checks the message, limits usage, looks up the signed-in shopper's customer id",
-          "/api/say: turns a reply into speech"
-        ]
+      {
+        "key": "web",
+        "label": "Web orders",
+        "count": 799
       },
-      "voice": {
-        "title": "Google Gemini",
-        "items": [
-          "Text to speech for Puddles' voice"
-        ]
+      {
+        "key": "store",
+        "label": "Store sales",
+        "count": 809
+      }
+    ],
+    "sourcesTotalLabel": "Source records",
+    "unifiedLabel": "Unified customers",
+    "unifiedCount": 399,
+    "matchRule": "Matched on email or phone",
+    "exampleHeading": "Maya Chen, one profile",
+    "example": [
+      {
+        "value": "1",
+        "label": "loyalty record"
       },
-      "salesforce": {
-        "title": "Salesforce org",
-        "agent": {
-          "title": "Agentforce agent (Puddles)",
-          "items": [
-            "Written in Agent Script",
-            "Topics: fit and exchanges, order status, loyalty",
-            "Knows the shopper only through a session variable the website sets"
-          ]
-        },
-        "actions": {
-          "title": "Apex actions",
-          "items": [
-            "Get customer snapshot",
-            "Get order status",
-            "Get fit recommendation",
-            "Create exchange",
-            "Open support case",
-            "Return policy is enforced here, not in the prompt"
-          ]
-        },
-        "data": {
-          "title": "Data 360",
-          "items": [
-            "Four data streams: loyalty members, web orders, store sales, returns",
-            "Identity resolution on email or phone",
-            "1,936 source records become 399 unified customers"
-          ]
-        },
-        "crm": {
-          "title": "CRM records",
-          "items": [
-            "Contact with loyalty tier",
-            "Exchange request",
-            "Case"
-          ]
-        }
+      {
+        "value": "10",
+        "label": "web orders"
       },
-      "arrows": [
-        "1. Question and signed-in shopper",
-        "2. Agent API call, signed in with OAuth client credentials",
-        "3. The agent picks a topic and calls an action",
-        "4. The action asks Data 360 which records belong to this customer, then reads or writes CRM records",
-        "5. The reply returns as text, and Gemini reads it aloud"
-      ],
-      "stackHeading": "Tech stack",
-      "stack": [
-        {
-          "layer": "Customer data",
-          "tools": "Salesforce Data 360: data streams, data model mappings, identity resolution"
-        },
-        {
-          "layer": "AI agent",
-          "tools": "Salesforce Agentforce, built in Agent Script and reached through the Agent API"
-        },
-        {
-          "layer": "Business logic",
-          "tools": "Apex invocable actions with tests, custom objects, permission sets"
-        },
-        {
-          "layer": "Website",
-          "tools": "Next.js, React, TypeScript and Tailwind CSS, hosted on Vercel"
-        },
-        {
-          "layer": "Voice",
-          "tools": "Google Gemini text to speech for replies, the browser's speech recognition for the microphone"
-        },
-        {
-          "layer": "Delivery",
-          "tools": "Salesforce CLI and metadata in a public GitHub repository, deployed from source"
-        }
-      ],
-      "integrationHeading": "How Salesforce is integrated",
-      "integration": [
-        "The website server signs in to Salesforce as a dedicated agent user through an External Client App, using the OAuth client credentials flow. The keys live only in server settings and never reach the browser.",
-        "Each conversation is an Agent API session. The server passes the signed-in shopper's customer id as a session variable, so a shopper cannot ask about someone else's orders by typing a name.",
-        "The agent calls Apex actions. Each action asks Data 360 which web orders and store receipts were matched to the customer, which is how two store receipts with only a phone number are found for Maya.",
-        "Rules such as the return window are checked in Apex, so the agent cannot be talked into an exchange the policy does not allow.",
-        "Exchanges and cases the agent creates are ordinary Salesforce records that a service team would see on the customer's page."
-      ],
-      "repoLabel": "See the source code on GitHub",
-      "repoUrl": "https://github.com/william-wei-zhu/footwearforce-demo"
-    }
+      {
+        "value": "2",
+        "label": "store receipts, phone number only"
+      }
+    ],
+    "flowHeading": "How a question is answered",
+    "flow": [
+      {
+        "key": "shopper",
+        "title": "Shopper",
+        "note": "Asks Puddles by text or voice"
+      },
+      {
+        "key": "site",
+        "title": "Website",
+        "note": "Next.js on Vercel adds who is signed in"
+      },
+      {
+        "key": "agent",
+        "title": "Agentforce",
+        "note": "Picks a topic and an action"
+      },
+      {
+        "key": "apex",
+        "title": "Apex actions",
+        "note": "Apply the return policy"
+      },
+      {
+        "key": "data",
+        "title": "Data 360 + CRM",
+        "note": "Unified history in, exchange and case out"
+      }
+    ],
+    "voiceNote": "Replies are read aloud by Google Gemini text to speech.",
+    "stackHeading": "Tech stack",
+    "stack": [
+      {
+        "key": "data",
+        "layer": "Customer data",
+        "tools": "Salesforce Data 360"
+      },
+      {
+        "key": "agent",
+        "layer": "AI agent",
+        "tools": "Agentforce, Agent Script, Agent API"
+      },
+      {
+        "key": "apex",
+        "layer": "Business logic",
+        "tools": "Apex actions with tests"
+      },
+      {
+        "key": "site",
+        "layer": "Website",
+        "tools": "Next.js, React, Tailwind, Vercel"
+      },
+      {
+        "key": "voice",
+        "layer": "Voice",
+        "tools": "Google Gemini speech"
+      },
+      {
+        "key": "code",
+        "layer": "Delivery",
+        "tools": "Salesforce CLI, GitHub"
+      }
+    ],
+    "safeHeading": "Built to be trusted",
+    "safe": [
+      {
+        "key": "lock",
+        "title": "Keys stay on the server",
+        "note": "OAuth client credentials, never in the browser"
+      },
+      {
+        "key": "user",
+        "title": "Identity comes from the site",
+        "note": "Typing another name changes nothing"
+      },
+      {
+        "key": "shield",
+        "title": "Policy lives in code",
+        "note": "The agent cannot grant a late exchange"
+      }
+    ],
+    "repoLabel": "Source code on GitHub",
+    "repoUrl": "https://github.com/william-wei-zhu/footwearforce-demo",
+    "fictionalNote": "The FootwearForce brand, its stores, its customers and all of the data on this site are fictional."
   },
   "privacy": {
     "heading": "Privacy",
