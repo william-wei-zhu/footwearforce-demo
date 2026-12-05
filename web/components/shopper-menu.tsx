@@ -16,7 +16,7 @@ const about = (s: Shopper) => `${t.member.replace("{tier}", s.loyalty_tier)} · 
  * with a link to the account page and the other shoppers to switch to.
  *
  * - `header`: the account menu at the far right of the site header.
- * - `panel`: a smaller one inside Puddles' panel, with a "Signed in as" label.
+ * - `panel`: a smaller one inside Puddles' panel.
  * - `page`: on the account and settings pages, where the link to the account page is left out.
  */
 export function ShopperMenu({ variant = "header" }: { variant?: "header" | "panel" | "page" }) {
@@ -44,9 +44,7 @@ export function ShopperMenu({ variant = "header" }: { variant?: "header" | "pane
   const small = variant === "panel";
   return (
     <div className={`flex min-w-0 items-center ${small ? "gap-1.5" : "gap-2"}`}>
-      {variant !== "header" && (
-        <span className={small ? "shrink-0 text-[0.78rem] text-ink-soft" : "shrink-0 font-medium"}>{t.signedInAs}</span>
-      )}
+      {variant === "page" && <span className="shrink-0 font-medium">{t.signedInAs}</span>}
       <div ref={root} className="relative min-w-0">
         <button
           type="button"
