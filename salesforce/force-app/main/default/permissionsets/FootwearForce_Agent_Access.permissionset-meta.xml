@@ -6,6 +6,7 @@
     <classAccesses><apexClass>FF_GetCustomerSnapshot</apexClass><enabled>true</enabled></classAccesses>
     <classAccesses><apexClass>FF_GetFitRecommendation</apexClass><enabled>true</enabled></classAccesses>
     <classAccesses><apexClass>FF_GetOrderStatus</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>FF_Insights</apexClass><enabled>true</enabled></classAccesses>
     <classAccesses><apexClass>FF_OpenSupportCase</apexClass><enabled>true</enabled></classAccesses>
     <description>Lets the shopping assistant's own user run its Apex actions and reach the records they use: read on customers and purchase history, create on cases and exchange requests.</description>
     <fieldPermissions><editable>false</editable><field>Contact.Customer_Id__c</field><readable>true</readable></fieldPermissions>

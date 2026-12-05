@@ -416,5 +416,88 @@
   "footer": {
     "builtBy": "Built by William Zhu",
     "demoLine": "This is a demo store with fictional products."
+  },
+  "insights": {
+    "kicker": "Salesforce Data 360 + Agentforce",
+    "heading": "Customer insights",
+    "intro": "Loyalty records, web orders and store receipts live in three systems. Salesforce Data 360 matches them on email or phone, so one shopper becomes one customer.",
+    "builtOn": "Built on",
+    "live": "Live from Salesforce",
+    "saved": "Saved copy",
+    "savedNote": "Salesforce could not be reached just now, so this is the last saved copy.",
+    "updated": "updated",
+    "stats": {
+      "records": "source records in three systems",
+      "unified": "unified customers after matching",
+      "allThree": "of customers appear in all three systems",
+      "tooSmall": "of returns say the shoe was too small"
+    },
+    "sourceData360": "Salesforce Data 360, identity resolution",
+    "sourceCrm": "Salesforce CRM records, linked by Data 360",
+    "sourceAgent": "Agentforce, records created by the assistant",
+    "overlapHeading": "Where each customer shows up",
+    "overlapFinding": "{n} store shoppers have no loyalty record at all. Without matching, the brand could not see them as people.",
+    "overlapNote": "{n} unified customers, grouped by the systems that hold a record for them.",
+    "overlap": {
+      "cws": "Loyalty, web and store",
+      "cw": "Loyalty and web",
+      "cs": "Loyalty and store",
+      "s": "Store only, no loyalty record",
+      "w": "Web only, no loyalty record",
+      "ws": "Web and store, no loyalty record",
+      "c": "Loyalty only"
+    },
+    "beforeHeading": "Records before and after matching",
+    "beforeFinding": "Three lists of {records} rows collapse into {unified} people.",
+    "sourceRecords": "Source records",
+    "unifiedCustomers": "Unified customers",
+    "sources": {
+      "loyalty": "Loyalty members",
+      "web": "Web orders",
+      "store": "Store sales"
+    },
+    "salesHeading": "Sales by quarter, web and store",
+    "salesFinding": "The two channels sell about the same amount, {web} on the web and {store} in stores, so either one alone shows half of a customer.",
+    "salesNote": "Sales before refunds. The last bar is the current quarter so far.",
+    "smallHeading": "Too-small returns by shoe",
+    "smallFinding": "The two waterproof shoes come back as too small. The road shoe rarely does. This is the pattern the assistant uses for size advice.",
+    "smallNote": "Share of pairs sold that were returned as too small.",
+    "waterproof": "waterproof",
+    "tierHeading": "Spend per loyalty member",
+    "tierFinding": "A Gold member is worth several times a Bronze member once store receipts are counted.",
+    "tierNote": "Sales net of returns across web and store, per member.",
+    "members": "members",
+    "agentHeading": "Exchanges set up by Puddles",
+    "agentFinding": "When the assistant arranges an exchange in the chat, it appears here within seconds, because it is an ordinary Salesforce record.",
+    "agentEmpty": "No exchanges yet. Sign in as Maya, tell Puddles her Trail Runners are too tight, accept the exchange, then reload this page.",
+    "agentCount": "created by the assistant",
+    "express": "Express shipping",
+    "standard": "Standard shipping",
+    "free": "no fee",
+    "customerHeading": "One customer, every channel",
+    "customerSource": "Data 360 unified profile",
+    "loyaltyRecord": "loyalty record",
+    "webOrders": "web orders",
+    "webOrder": "web order",
+    "storeReceipts": "store receipts, matched by phone",
+    "storeReceipt": "store receipt, matched by phone",
+    "points": "points",
+    "verdictLabel": "What the Agentforce assistant tells them",
+    "verdicts": {
+      "C-10001": "She keeps size 9 in the Rainline Road, but swapped the waterproof Cedar Mid Hiker from 9 to 9.5 in a Seattle store. Her new Tidewater Trail in 9 is waterproof too, so the advice is 9.5, and as a Gold member her exchange is free with express shipping.",
+      "C-10002": "One web order and no other history, so size advice falls back to the general guide. As a Bronze member the return window is 30 days, and this order is past it, so the assistant opens a support case instead of promising an exchange."
+    },
+    "table": {
+      "date": "Date",
+      "source": "Source",
+      "product": "Product",
+      "size": "Size",
+      "price": "Price",
+      "web": "Web order",
+      "store": "Store receipt",
+      "returned": "Returned"
+    },
+    "fictionalNote": "The FootwearForce brand, its stores, its customers and all of the data on this page are fictional.",
+    "loading": "Reading the latest numbers from Salesforce."
   }
 }

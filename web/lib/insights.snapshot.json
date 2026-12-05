@@ -1,0 +1,291 @@
+{
+  "exchanges": {
+    "recent": [
+      {
+        "at": "2026-12-05T03:03:34.000Z",
+        "fee": 0,
+        "shipping": "Express",
+        "toSize": 9.5,
+        "fromSize": 9,
+        "product": "Tidewater Trail",
+        "who": "Maya",
+        "number": "EX-00003"
+      }
+    ],
+    "count": 1
+  },
+  "people": [
+    {
+      "items": [
+        {
+          "ret": null,
+          "city": null,
+          "price": 150,
+          "size": "9",
+          "p": "Rainline Road",
+          "id": "WEB-50001",
+          "ch": "web",
+          "d": "2023-12-01"
+        },
+        {
+          "ret": null,
+          "city": null,
+          "price": 150,
+          "size": "9",
+          "p": "Rainline Road",
+          "id": "WEB-50002",
+          "ch": "web",
+          "d": "2024-07-18"
+        },
+        {
+          "ret": null,
+          "city": null,
+          "price": 36,
+          "size": null,
+          "p": "Merino Trail Socks 3-Pack",
+          "id": "WEB-50007",
+          "ch": "web",
+          "d": "2024-07-28"
+        },
+        {
+          "ret": null,
+          "city": null,
+          "price": 150,
+          "size": "9",
+          "p": "Rainline Road",
+          "id": "WEB-50003",
+          "ch": "web",
+          "d": "2025-03-05"
+        },
+        {
+          "ret": null,
+          "city": null,
+          "price": 140,
+          "size": null,
+          "p": "Stormshell Run Jacket",
+          "id": "WEB-50006",
+          "ch": "web",
+          "d": "2025-03-25"
+        },
+        {
+          "ret": null,
+          "city": null,
+          "price": 36,
+          "size": null,
+          "p": "Merino Trail Socks 3-Pack",
+          "id": "WEB-50008",
+          "ch": "web",
+          "d": "2025-07-23"
+        },
+        {
+          "ret": null,
+          "city": null,
+          "price": 150,
+          "size": "9",
+          "p": "Rainline Road",
+          "id": "WEB-50004",
+          "ch": "web",
+          "d": "2025-10-21"
+        },
+        {
+          "ret": null,
+          "city": null,
+          "price": 150,
+          "size": "9",
+          "p": "Rainline Road",
+          "id": "WEB-50005",
+          "ch": "web",
+          "d": "2026-07-08"
+        },
+        {
+          "ret": null,
+          "city": null,
+          "price": 36,
+          "size": null,
+          "p": "Merino Trail Socks 3-Pack",
+          "id": "WEB-50009",
+          "ch": "web",
+          "d": "2026-07-18"
+        },
+        {
+          "ret": null,
+          "city": null,
+          "price": 165,
+          "size": "9",
+          "p": "Tidewater Trail",
+          "id": "WEB-50010",
+          "ch": "web",
+          "d": "2026-11-23"
+        },
+        {
+          "ret": "Too small",
+          "city": "Seattle",
+          "price": 185,
+          "size": "9",
+          "p": "Cedar Mid Hiker",
+          "id": "POS-700001",
+          "ch": "store",
+          "d": "2025-10-01"
+        },
+        {
+          "ret": null,
+          "city": "Seattle",
+          "price": 185,
+          "size": "9.5",
+          "p": "Cedar Mid Hiker",
+          "id": "POS-700002",
+          "ch": "store",
+          "d": "2025-10-07"
+        }
+      ],
+      "city": "Seattle",
+      "points": 1348,
+      "tier": "Gold",
+      "name": "Maya Chen",
+      "id": "C-10001"
+    },
+    {
+      "items": [
+        {
+          "ret": null,
+          "city": null,
+          "price": 165,
+          "size": "10",
+          "p": "Tidewater Trail",
+          "id": "WEB-50011",
+          "ch": "web",
+          "d": "2026-10-19"
+        }
+      ],
+      "city": "Boston",
+      "points": 165,
+      "tier": "Bronze",
+      "name": "Jordan Reyes",
+      "id": "C-10002"
+    }
+  ],
+  "tiers": {
+    "Silver": {
+      "spend": 71330,
+      "members": 152
+    },
+    "Bronze": {
+      "spend": 14076,
+      "members": 95
+    },
+    "Gold": {
+      "spend": 84383,
+      "members": 81
+    }
+  },
+  "small": [
+    {
+      "small": 71,
+      "units": 393,
+      "name": "Cedar Mid Hiker"
+    },
+    {
+      "small": 52,
+      "units": 404,
+      "name": "Tidewater Trail"
+    },
+    {
+      "small": 0,
+      "units": 413,
+      "name": "Rainline Road"
+    }
+  ],
+  "quarters": [
+    {
+      "store": 3303,
+      "web": 4053,
+      "q": "2023 Q2"
+    },
+    {
+      "store": 6618,
+      "web": 6702,
+      "q": "2023 Q3"
+    },
+    {
+      "store": 10421,
+      "web": 9101,
+      "q": "2023 Q4"
+    },
+    {
+      "store": 9103,
+      "web": 9496,
+      "q": "2024 Q1"
+    },
+    {
+      "store": 6599,
+      "web": 7356,
+      "q": "2024 Q2"
+    },
+    {
+      "store": 8153,
+      "web": 9129,
+      "q": "2024 Q3"
+    },
+    {
+      "store": 7602,
+      "web": 10128,
+      "q": "2024 Q4"
+    },
+    {
+      "store": 8045,
+      "web": 6920,
+      "q": "2025 Q1"
+    },
+    {
+      "store": 8417,
+      "web": 7564,
+      "q": "2025 Q2"
+    },
+    {
+      "store": 9094,
+      "web": 10211,
+      "q": "2025 Q3"
+    },
+    {
+      "store": 9914,
+      "web": 10296,
+      "q": "2025 Q4"
+    },
+    {
+      "store": 7754,
+      "web": 8677,
+      "q": "2026 Q1"
+    },
+    {
+      "store": 8896,
+      "web": 6769,
+      "q": "2026 Q2"
+    },
+    {
+      "store": 8120,
+      "web": 7949,
+      "q": "2026 Q3"
+    },
+    {
+      "store": 6353,
+      "web": 3804,
+      "q": "2026 Q4"
+    }
+  ],
+  "overlap": {
+    "s": 72,
+    "cs": 28,
+    "cw": 81,
+    "cws": 218
+  },
+  "unified": 399,
+  "data360": true,
+  "totals": {
+    "tooSmall": 123,
+    "returns": 195,
+    "store": 809,
+    "web": 799,
+    "loyalty": 328
+  },
+  "generatedAt": "2026-12-05T03:45:18.267Z"
+}

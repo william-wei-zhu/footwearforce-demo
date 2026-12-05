@@ -20,7 +20,8 @@ export class AgentError extends Error {
 
 let cached: { token: string; expires: number } | null = null;
 
-async function accessToken(config: AgentConfig, fresh = false): Promise<string> {
+/** A Salesforce access token for the site's own user (OAuth client credentials), kept for 20 minutes. */
+export async function accessToken(config: Pick<AgentConfig, "instanceUrl" | "clientId" | "clientSecret">, fresh = false): Promise<string> {
   if (!fresh && cached && cached.expires > Date.now()) return cached.token;
   const res = await fetch(`${config.instanceUrl}/services/oauth2/token`, {
     method: "POST",
