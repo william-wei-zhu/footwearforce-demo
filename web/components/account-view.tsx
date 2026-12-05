@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import type { ChatOrder } from "@/app/api/orders/route";
 import copy from "@/content/copy.json";
 import { Sparkle } from "@/components/icons";
 import { AskButton } from "@/components/ask-button";
@@ -12,9 +14,28 @@ import { useStore } from "@/lib/store";
 /** What the website alone knows about the signed-in demo shopper: their profile and online orders. */
 export function AccountView() {
   const shopper = shopperByKey(useStore((s) => s.shopper));
-  // Orders placed in the chat come first; they are already in Salesforce.
-  const placed = useStore((s) => s.placed).filter((o) => o.shopper === shopper.key);
-  const orders: (OnlineOrder & { shopper?: string; quantity?: number })[] = [...placed, ...shopper.online_orders.filter((o) => !placed.some((p) => p.order_id === o.order_id))];
+  // Orders placed in the chat are read from Salesforce. One placed a moment ago shows at once, from
+  // the chat's own answer, and the list is read again so it matches what Salesforce holds.
+  const justPlaced = useStore((s) => s.placed);
+  const [fromSalesforce, setFromSalesforce] = useState<{ shopper: string; orders: ChatOrder[] } | null>(null);
+  useEffect(() => {
+    let current = true;
+    fetch("/api/orders", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ shopper: shopper.key }) })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { orders?: ChatOrder[] } | null) => {
+        if (current && data && Array.isArray(data.orders)) setFromSalesforce({ shopper: shopper.key, orders: data.orders });
+      })
+      .catch(() => {
+        // Salesforce did not answer: the page keeps what it already shows.
+      });
+    return () => {
+      current = false;
+    };
+  }, [shopper.key, justPlaced]);
+  const saved = fromSalesforce?.shopper === shopper.key ? fromSalesforce.orders : [];
+  const fresh = justPlaced.filter((o) => o.shopper === shopper.key && !saved.some((s) => s.order_id === o.order_id));
+  const chat = new Set([...fresh, ...saved].map((o) => o.order_id));
+  const orders: (OnlineOrder & { quantity?: number })[] = [...fresh, ...saved, ...shopper.online_orders.filter((o) => !chat.has(o.order_id))];
   const facts = [
     { label: copy.account.tierLabel, value: shopper.loyalty_tier },
     { label: copy.account.pointsLabel, value: shopper.loyalty_points.toLocaleString("en-US") },
@@ -54,10 +75,11 @@ export function AccountView() {
         <ul className="mt-5 space-y-3">
           {orders.map((o) => {
             const product = productBySku(o.sku);
-            const fresh = Boolean(o.shopper);
+            const fromChat = chat.has(o.order_id);
+            const arrived = justPlaced.some((p) => p.order_id === o.order_id);
             const quantity = o.quantity ?? 1;
             return (
-              <li key={o.order_id} className={`card flex flex-wrap items-center gap-x-6 gap-y-1 px-5 py-4 ${fresh ? "order-new" : ""}`}>
+              <li key={o.order_id} className={`card flex flex-wrap items-center gap-x-6 gap-y-1 px-5 py-4 ${arrived ? "order-new" : ""}`}>
                 <div className="min-w-[14rem] flex-1">
                   {product ? (
                     <Link href={`/shop/${product.slug}`} className="text-lg font-semibold underline underline-offset-4">
@@ -71,7 +93,7 @@ export function AccountView() {
                     {o.size ? `, size ${o.size}` : ""}
                     {quantity > 1 ? `, quantity ${quantity}` : ""}
                   </p>
-                  {fresh && (
+                  {fromChat && (
                     <p className="mt-1.5 inline-flex items-center gap-1.5 border-[1.5px] border-line bg-sun px-2 py-0.5 text-[0.78rem] font-semibold text-sun-ink">
                       <Sparkle className="h-3.5 w-3.5" />
                       {copy.account.placedInChat}

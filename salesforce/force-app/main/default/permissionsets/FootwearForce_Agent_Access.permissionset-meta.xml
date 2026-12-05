@@ -8,6 +8,7 @@
     <classAccesses><apexClass>FF_GetFitRecommendation</apexClass><enabled>true</enabled></classAccesses>
     <classAccesses><apexClass>FF_GetOrderStatus</apexClass><enabled>true</enabled></classAccesses>
     <classAccesses><apexClass>FF_Insights</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>FF_Orders</apexClass><enabled>true</enabled></classAccesses>
     <classAccesses><apexClass>FF_OpenSupportCase</apexClass><enabled>true</enabled></classAccesses>
     <classAccesses><apexClass>FF_PlaceOrder</apexClass><enabled>true</enabled></classAccesses>
     <classAccesses><apexClass>FF_ReviewOrder</apexClass><enabled>true</enabled></classAccesses>

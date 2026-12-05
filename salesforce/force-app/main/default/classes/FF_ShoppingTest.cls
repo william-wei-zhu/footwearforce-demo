@@ -174,4 +174,30 @@ private class FF_ShoppingTest {
         FF_Turn.log('nope', 'x', 0, null);
         Assert.areEqual(0, [SELECT COUNT() FROM Agent_Turn__c]);
     }
+
+    @IsTest
+    static void theAccountPageListsOnlyThisShoppersChatOrders() {
+        place('C-1', 'FF-TT', '9.5', '2');
+        place('C-3', 'FF-TT', '10', '1');
+        RestContext.request = new RestRequest();
+        RestContext.request.requestBody = Blob.valueOf('{"customerId":"C-1"}');
+        RestContext.response = new RestResponse();
+        FF_Orders.recent();
+        List<Object> orders = (List<Object>) ((Map<String, Object>) JSON.deserializeUntyped(RestContext.response.responseBody.toString())).get('orders');
+        Assert.areEqual(1, orders.size());
+        Map<String, Object> first = (Map<String, Object>) orders[0];
+        Assert.areEqual('FF-TT', first.get('sku'));
+        Assert.areEqual(2, first.get('quantity'));
+        Assert.isTrue(String.valueOf(first.get('number')).startsWith('WEB-9'));
+
+        RestContext.request.requestBody = Blob.valueOf('{"customerId":"C-404"}');
+        RestContext.response = new RestResponse();
+        FF_Orders.recent();
+        Assert.areEqual('{"orders":[]}', RestContext.response.responseBody.toString());
+
+        RestContext.request.requestBody = Blob.valueOf('nonsense');
+        RestContext.response = new RestResponse();
+        FF_Orders.recent();
+        Assert.areEqual(400, RestContext.response.statusCode);
+    }
 }

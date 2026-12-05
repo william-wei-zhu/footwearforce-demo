@@ -17,7 +17,7 @@ type State = {
   sideWidth: number;
   /** Read Puddles' replies aloud. On unless the visitor turned it off. */
   voice: boolean;
-  /** Orders placed in the chat on this device, newest first, so the account page can show them at once. */
+  /** Orders placed in the chat during this visit, newest first: the account page shows them at once and then reads Salesforce. */
   placed: PlacedOrder[];
 };
 
@@ -86,10 +86,7 @@ export const actions = {
     // On wide screens the assistant starts open, unless the visitor closed it on an earlier visit.
     let assistantOpen = state.assistantOpen;
     let voice = state.voice;
-    let placed = state.placed;
     try {
-      const saved: unknown = JSON.parse(localStorage.getItem("ff-orders") ?? "[]");
-      if (Array.isArray(saved)) placed = saved.filter((o) => o && typeof o.order_id === "string" && isShopperKey(o.shopper)).slice(0, 20);
       voice = localStorage.getItem("ff-voice-2") !== "off";
       assistantOpen = assistantOpen || (window.innerWidth >= 1024 && localStorage.getItem("ff-assistant") !== "closed");
       const s = localStorage.getItem("ff-shopper");
@@ -101,7 +98,7 @@ export const actions = {
     } catch {
       // Keep the defaults.
     }
-    set({ hydrated: true, shopper, theme, sideWidth, assistantOpen, voice, placed });
+    set({ hydrated: true, shopper, theme, sideWidth, assistantOpen, voice });
   },
   setShopper(shopper: ShopperKey) {
     save("ff-shopper", shopper);
@@ -129,11 +126,9 @@ export const actions = {
     save("ff-voice-2", voice ? "on" : "off");
     set({ voice });
   },
-  /** Remembers an order the assistant just placed. The same order number replaces the earlier entry. */
+  /** Notes an order the assistant just placed, for this visit only. Salesforce keeps the lasting record. */
   addPlacedOrder(order: PlacedOrder) {
-    const placed = [order, ...state.placed.filter((o) => o.order_id !== order.order_id)].slice(0, 20);
-    save("ff-orders", JSON.stringify(placed));
-    set({ placed });
+    set({ placed: [order, ...state.placed.filter((o) => o.order_id !== order.order_id)].slice(0, 20) });
   },
   setSideWidth(w: number, persist = true) {
     const sideWidth = clampSide(w);
