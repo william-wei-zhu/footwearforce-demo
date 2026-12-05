@@ -122,10 +122,8 @@
     "name": "Puddles",
     "role": "Shopping assistant",
     "followUps": "Suggested follow-up questions",
-    "launcherLabel": "Chat with Puddles",
-    "launcherTitle": "Hi, I'm Puddles!",
-    "launcherHint": "Tap me to find your size, check an order or set up an exchange.",
-    "launcherDismiss": "Hide this tip",
+    "launcherTitle": "Chat with Puddles",
+    "launcherHint": "Tap to find your size or track an order",
     "poweredBy": "Powered by",
     "poweredByDetail": "Agentforce and Data 360",
     "steps": {

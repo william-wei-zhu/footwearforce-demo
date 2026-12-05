@@ -180,6 +180,68 @@
 .launcher-bob {
   animation: puddles-bob 2.6s ease-in-out infinite;
 }
+.launcher-shine {
+  left: -5rem;
+  transform: skewX(-20deg);
+  animation: launcher-shine 3.2s ease-in-out infinite;
+}
+.launcher-wiggle {
+  transform-origin: 50% 90%;
+  animation: launcher-wiggle 3.2s ease-in-out infinite;
+}
+.launcher-nudge {
+  animation: launcher-nudge 1.2s ease-in-out infinite;
+}
+.mic-ring {
+  animation: mic-ring 1.6s ease-out infinite;
+}
+@keyframes mic-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes launcher-shine {
+  0%,
+  55% {
+    left: -5rem;
+  }
+  100% {
+    left: 110%;
+  }
+}
+@keyframes launcher-wiggle {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+  68% {
+    transform: rotate(-10deg) scale(1.08);
+  }
+  76% {
+    transform: rotate(9deg) scale(1.08);
+  }
+  84% {
+    transform: rotate(-6deg);
+  }
+  92% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes launcher-nudge {
+  0%,
+  100% {
+    transform: translateX(-2px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
 @keyframes launcher-ring {
   0% {
     transform: scale(1);
@@ -187,7 +249,7 @@
   }
   70%,
   100% {
-    transform: scale(1.55);
+    transform: scale(1.08, 1.45);
     opacity: 0;
   }
 }
