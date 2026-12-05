@@ -23,31 +23,28 @@ export default function Home() {
   const { home } = copy;
   return (
     <>
-      <section className={`${section} grid items-center gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12`}>
-        <div className="rise">
+      {/* The intro is one slim row, so the shoes are the first thing a shopper sees. */}
+      <section className="mx-auto flex max-w-6xl items-center gap-x-6 px-4 py-3 sm:px-6">
+        <div className="mr-auto flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <p className="kicker">{home.heroLabel}</p>
-          <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl">{home.h1}</h1>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/shop" className="btn btn-primary">
-              {home.primaryCta}
-              <Arrow />
-            </Link>
-            <AskButton label={home.secondaryCta} variant="secondary" />
-          </div>
+          <h1 className="text-lg sm:text-xl">{home.h1}</h1>
         </div>
-        <RainHero />
+        <Link href="/shop" className="btn btn-primary hidden shrink-0 md:inline-flex">
+          {home.primaryCta}
+          <Arrow />
+        </Link>
       </section>
 
       <section className="border-y-2 border-line bg-sunk">
-        <div className={section}>
+        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
           <h2 className="text-3xl sm:text-4xl">{home.linesHeading}</h2>
-          <ul className="mt-7 grid gap-5 md:grid-cols-3">
-            {home.lines.map((line) => {
+          <ul className="mt-6 grid gap-5 md:grid-cols-3">
+            {home.lines.map((line, i) => {
               const p = productBySku(line.sku)!;
               return (
                 <li key={p.sku}>
                   <Link href={`/shop/${p.slug}`} className="card group block overflow-hidden transition-transform hover:-translate-y-1">
-                    <Image src={p.image} alt={p.name} width={1168} height={880} sizes="(min-width: 768px) 360px, 100vw" className="aspect-[4/3] w-full border-b-2 border-line object-cover" />
+                    <Image src={p.image} alt={p.name} width={1168} height={880} priority={i === 0} sizes="(min-width: 768px) 360px, 100vw" className="aspect-[4/3] w-full border-b-2 border-line object-cover" />
                     <div className="px-5 py-4">
                       <div className="flex items-baseline justify-between gap-3">
                         <h3 className="text-xl">{p.name}</h3>
@@ -61,6 +58,10 @@ export default function Home() {
             })}
           </ul>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 sm:pt-16">
+        <RainHero />
       </section>
 
       <section className={`${section} grid items-center gap-8 lg:grid-cols-2`}>
