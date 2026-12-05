@@ -7,6 +7,42 @@
 let ctx: AudioContext | null = null;
 let current: { stop: () => void } | null = null;
 
+// Whether a reply is being spoken right now, so the mascot can move while it talks.
+let speaking = false;
+let quiet: ReturnType<typeof setTimeout> | undefined;
+const listeners = new Set<() => void>();
+function setSpeaking(value: boolean) {
+  clearTimeout(quiet);
+  if (speaking === value) return;
+  speaking = value;
+  for (const fn of listeners) fn();
+}
+export const subscribeSpeaking = (fn: () => void) => {
+  listeners.add(fn);
+  return () => {
+    listeners.delete(fn);
+  };
+};
+export const isSpeaking = () => speaking;
+
+/** Reads text in the browser's own voice. Used when the generated voice is not available. */
+export function speakInBrowserVoice(text: string) {
+  if (typeof speechSynthesis === "undefined") return;
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.onstart = () => setSpeaking(true);
+  utterance.onend = () => setSpeaking(false);
+  utterance.onerror = () => setSpeaking(false);
+  speechSynthesis.speak(utterance);
+}
+
+/** Stops everything that is being read aloud, in either voice. */
+export function stopAllSpeech() {
+  stopSpeech();
+  if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+  setSpeaking(false);
+}
+
 export function unlock() {
   if (typeof window === "undefined") return;
   if (!ctx) {
@@ -22,6 +58,7 @@ export function unlock() {
 export function stopSpeech() {
   current?.stop();
   current = null;
+  setSpeaking(false);
 }
 
 /** Speaks a reply. A newer one cuts this one off. Resolves true if any sound was played. */
@@ -79,6 +116,12 @@ export async function speakReply(text: string, pass: string): Promise<boolean> {
       src.start(head);
       head += buf.duration;
       sources.push(src);
+      setSpeaking(true);
+    }
+    // The sound is queued ahead of time, so speaking ends when the last piece has played.
+    if (!stopped && sources.length > 0) {
+      clearTimeout(quiet);
+      quiet = setTimeout(() => current === null && setSpeaking(false), Math.max(0, (head - audio.currentTime) * 1000));
     }
     return sources.length > 0 || stopped;
   } catch {

@@ -99,11 +99,12 @@
   },
   "assistant": {
     "title": "Puddles",
-    "intro": "Hi, I'm Puddles, the FootwearForce otter. I can help with fit, check on an order, explain your return window or set up an exchange, so just ask.",
+    "intro": "Hi, I'm Puddles, the FootwearForce otter. I can help with fit, check on an order, explain your return window, set up an exchange or place an order, so just ask.",
     "examples": [
       "My Trail Runners are too tight",
+      "I'd like to order new trail runners",
       "Where is my latest order?",
-      "How long do I have to return something?"
+      "What do I get at my loyalty tier?"
     ],
     "placeholder": "Type your question",
     "send": "Send",
@@ -121,7 +122,101 @@
     "switchShopper": "Switch demo shopper",
     "name": "Puddles",
     "role": "Shopping assistant",
-    "followUps": "Suggested follow-up questions"
+    "followUps": "Suggested follow-up questions",
+    "poweredBy": "Powered by",
+    "poweredByDetail": "Agentforce and Data 360",
+    "steps": {
+      "title": "How Puddles worked this out",
+      "summary": "{n} Salesforce actions, {s} s",
+      "summaryOne": "1 Salesforce action, {s} s",
+      "summaryNone": "No Salesforce action, {s} s",
+      "none": "Puddles answered this from the conversation so far, without running an action in Salesforce.",
+      "intro": "Agentforce chose these steps. Each one ran as an Apex action inside Salesforce.",
+      "source": "Data from",
+      "took": "{s} s",
+      "failed": "Not done",
+      "total": "The whole reply took {s} s, including the time Agentforce spent choosing the steps and writing the answer.",
+      "labels": {
+        "get_order_status": "Looked up the order",
+        "get_fit_recommendation": "Worked out the size from purchase history",
+        "create_exchange": "Set up the exchange",
+        "open_support_case": "Opened a support case",
+        "get_customer_snapshot": "Read the customer profile",
+        "browse_products": "Listed what the store sells",
+        "review_order": "Checked the order before placing it",
+        "place_order": "Placed the order"
+      }
+    },
+    "cards": {
+      "size": "Size {size}",
+      "qty": "Qty {n}",
+      "sizes": {
+        "title": "Your size",
+        "current": "You have",
+        "recommended": "Recommended",
+        "fromHistory": "From your purchases online and in stores",
+        "general": "From general fit guidance",
+        "exchange": "Exchange for size {size}",
+        "order": "Order size {size}"
+      },
+      "order": {
+        "title": "Order {id}",
+        "delivered": "Delivered {date}",
+        "daysLeft": "{n} days left to return",
+        "closed": "Return window has closed",
+        "pending": "Not delivered yet"
+      },
+      "exchange": {
+        "title": "Exchange {number}",
+        "sizes": "Size {from} to size {to}",
+        "shipping": "{shipping} shipping",
+        "free": "Free for {tier} members",
+        "fee": "${fee} fee",
+        "case": "Case {number}",
+        "made": "Created in Salesforce",
+        "insights": "See it on Insights"
+      },
+      "products": {
+        "order": "Order"
+      },
+      "review": {
+        "title": "Review your order",
+        "total": "Total",
+        "fromHistory": "Your size, from your purchase history",
+        "note": "Demo order. Nothing is charged.",
+        "confirm": "Place order",
+        "cancel": "Cancel",
+        "otherSize": "Size {size} instead"
+      },
+      "placed": {
+        "title": "Order {id} placed",
+        "made": "Created in Salesforce",
+        "note": "Demo order. Nothing is charged.",
+        "insights": "See it on Insights"
+      },
+      "profile": {
+        "title": "{tier} member",
+        "points": "{n} points",
+        "window": "{n}-day returns",
+        "web": "{n} online orders",
+        "store": "{n} store purchases",
+        "returns": "{n} returns",
+        "spend": "${n} kept",
+        "source": "One profile from three systems"
+      },
+      "case": {
+        "title": "Case {number} opened",
+        "note": "The support team replies by email within one business day."
+      },
+      "say": {
+        "exchange": "Yes, exchange it for size {size}",
+        "orderSize": "I'd like to order the {name} in size {size}",
+        "orderProduct": "I'd like to order the {name}",
+        "confirm": "Yes, place the order",
+        "cancel": "No, don't order it",
+        "otherSize": "Make it size {size} instead"
+      }
+    }
   },
   "account": {
     "heading": "Your account",

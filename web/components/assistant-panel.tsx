@@ -1,16 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import copy from "@/content/copy.json";
 import { followUps } from "@/lib/suggest";
-import { speakReply, stopSpeech, unlock } from "@/lib/voice";
+import { speakInBrowserVoice, speakReply, stopAllSpeech, unlock } from "@/lib/voice";
+import type { Card, Step } from "@/lib/turn";
+import { Cards, offersNextStep, Steps } from "@/components/chat-cards";
+import { Puddles, useSpeaking, type Mood } from "@/components/puddles";
 import Image from "next/image";
 import { Close, Mic, Send, Speaker, SpeakerOff } from "@/components/icons";
 import { ShopperSelect } from "@/components/shopper-select";
 import { shopperByKey, type ShopperKey } from "@/lib/shoppers";
 import { actions, SIDE_DEFAULT, useStore } from "@/lib/store";
 
-type Message = { id: number; from: "shopper" | "assistant"; text: string };
+type Message = { id: number; from: "shopper" | "assistant"; text: string; cards?: Card[]; steps?: Step[]; ms?: number };
 type Problem = "error" | "not_connected" | "busy" | null;
 
 // The browser speech API is not in TypeScript's standard types everywhere, so describe the part used here.
@@ -49,7 +53,10 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
   const [lastQuestion, setLastQuestion] = useState("");
   const [listening, setListening] = useState(false);
   const [micNote, setMicNote] = useState(false);
+  const [greeting, setGreeting] = useState(true);
+  const [cheering, setCheering] = useState(false);
   const speak = useStore((s) => s.voice);
+  const speaking = useSpeaking();
 
   const nextId = useRef(1);
   const sessionId = useRef<string | null>(null);
@@ -62,14 +69,9 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
   const say = useCallback(
     (text: string, pass?: string) => {
       if (!speak) return;
-      const browserVoice = () => {
-        if (typeof speechSynthesis === "undefined") return;
-        speechSynthesis.cancel();
-        speechSynthesis.speak(new SpeechSynthesisUtterance(text));
-      };
-      if (!pass) return browserVoice();
+      if (!pass) return speakInBrowserVoice(text);
       void speakReply(text, pass).then((played) => {
-        if (!played) browserVoice();
+        if (!played) speakInBrowserVoice(text);
       });
     },
     [speak],
@@ -91,10 +93,13 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ message: text, shopper: shopperKey, sessionId: sessionId.current }),
         });
-        const data = (await res.json().catch(() => ({}))) as { reply?: string; sessionId?: string; speech?: string; code?: string };
+        const data = (await res.json().catch(() => ({}))) as { reply?: string; sessionId?: string; speech?: string; code?: string; cards?: Card[]; steps?: Step[]; ms?: number };
         if (res.ok && data.reply) {
           sessionId.current = data.sessionId ?? sessionId.current;
-          setMessages((m) => [...m, { id: nextId.current++, from: "assistant", text: data.reply! }]);
+          const cards = Array.isArray(data.cards) ? data.cards : [];
+          setMessages((m) => [...m, { id: nextId.current++, from: "assistant", text: data.reply!, cards, steps: Array.isArray(data.steps) ? data.steps : undefined, ms: data.ms }]);
+          // Something was just made in Salesforce: Puddles celebrates.
+          if (cards.some((card) => card.kind === "exchange" || card.kind === "placed")) setCheering(true);
           say(data.reply, data.speech);
         } else if (data.code === "not_connected") {
           setProblem("not_connected");
@@ -125,8 +130,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
   useEffect(() => {
     if (!open) {
       recognition.current?.stop();
-      stopSpeech();
-      if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+      stopAllSpeech();
       return;
     }
     input.current?.focus({ preventScroll: true });
@@ -138,6 +142,23 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
   useEffect(() => {
     scroller.current?.scrollTo({ top: scroller.current.scrollHeight });
   }, [messages, waiting, problem]);
+
+  // Puddles waves when the panel opens, and cheers for a moment after something is made.
+  useEffect(() => {
+    if (!open) return;
+    const start = setTimeout(() => setGreeting(true), 0);
+    const end = setTimeout(() => setGreeting(false), 1400);
+    return () => {
+      clearTimeout(start);
+      clearTimeout(end);
+    };
+  }, [open]);
+  useEffect(() => {
+    if (!cheering) return;
+    const timer = setTimeout(() => setCheering(false), 2000);
+    return () => clearTimeout(timer);
+  }, [cheering]);
+  const mood: Mood = cheering ? "cheer" : waiting ? "think" : speaking ? "talk" : greeting ? "wave" : "idle";
 
   const toggleMic = () => {
     if (listening) {
@@ -163,13 +184,13 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
     rec.start();
   };
 
-  // Drag or use the arrow keys on the left edge to change the panel's width.
+  // Drag or use the arrow keys on the right edge to change the panel's width.
   const onHandleDown = (e: React.PointerEvent<HTMLDivElement>) => {
     const handle = e.currentTarget;
     handle.setPointerCapture(e.pointerId);
-    const move = (ev: PointerEvent) => actions.setSideWidth(window.innerWidth - ev.clientX, false);
+    const move = (ev: PointerEvent) => actions.setSideWidth(ev.clientX, false);
     const up = (ev: PointerEvent) => {
-      actions.setSideWidth(window.innerWidth - ev.clientX);
+      actions.setSideWidth(ev.clientX);
       handle.removeEventListener("pointermove", move);
       handle.removeEventListener("pointerup", up);
     };
@@ -180,7 +201,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
     if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
       e.preventDefault();
       e.stopPropagation();
-      actions.setSideWidth(width + (e.key === "ArrowLeft" ? 24 : -24));
+      actions.setSideWidth(width + (e.key === "ArrowRight" ? 24 : -24));
     } else if (e.key === "Home") {
       e.preventDefault();
       actions.setSideWidth(SIDE_DEFAULT);
@@ -190,7 +211,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
   // Offered under the latest reply only, and not while a new answer is on its way.
   const last = messages[messages.length - 1];
   const suggestions =
-    last?.from === "assistant" && !waiting && !problem
+    last?.from === "assistant" && !waiting && !problem && !offersNextStep(last.cards)
       ? followUps(
           last.text,
           messages.filter((m) => m.from === "shopper").map((m) => m.text),
@@ -203,7 +224,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
     <aside
       aria-label={copy.assistant.title}
       hidden={!open}
-      className={`fixed inset-0 z-40 flex-col bg-paper lg:left-auto lg:w-[var(--side-open)] lg:border-l lg:border-line ${open ? "flex" : "hidden"}`}
+      className={`fixed inset-0 z-40 flex-col bg-paper lg:right-auto lg:w-[var(--side-open)] lg:border-r lg:border-line ${open ? "flex" : "hidden"}`}
     >
       <div
         role="separator"
@@ -213,23 +234,22 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
         onPointerDown={onHandleDown}
         onKeyDown={onHandleKey}
         onDoubleClick={() => actions.setSideWidth(SIDE_DEFAULT)}
-        className="group absolute -left-2 top-0 hidden h-full w-4 cursor-col-resize touch-none select-none items-center justify-center lg:flex"
+        className="group absolute -right-2 top-0 z-10 hidden h-full w-4 cursor-col-resize touch-none select-none items-center justify-center lg:flex"
       >
         <span className="h-14 w-1.5 rounded-full bg-line group-hover:bg-rain group-focus-visible:bg-rain" />
       </div>
 
-      <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-        <Image src="/images/logo.png" alt="" width={48} height={48} className="h-11 w-11 shrink-0 rounded-full bg-sunk" />
+      <div className="flex items-center gap-3 border-b border-line px-4 py-3">
+        <Puddles mood={mood} />
         <div className="mr-auto min-w-0">
-          <h2 className="text-base normal-case font-semibold leading-tight">{copy.assistant.name}</h2>
-          <p className="truncate text-[0.78rem] leading-tight text-ink-soft">{copy.assistant.role}</p>
+          <h2 className="text-xl normal-case font-semibold leading-tight">{copy.assistant.name}</h2>
+          <p className="truncate text-[0.85rem] leading-tight text-ink-soft">{copy.assistant.role}</p>
         </div>
         <button
           type="button"
           onClick={() => {
             if (speak) {
-              stopSpeech();
-              if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+              stopAllSpeech();
             } else {
               unlock(); // sound may only start from a tap
             }
@@ -275,9 +295,15 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
               <Image src={`/images/shopper-${shopperKey}.jpg`} alt={shopper.first_name} width={72} height={72} className="h-9 w-9 shrink-0 rounded-full object-cover" />
             </div>
           ) : (
-            <div key={m.id} className="rise flex items-end gap-2">
-              <Image src="/images/logo.png" alt={copy.assistant.name} width={72} height={72} className="h-9 w-9 shrink-0 rounded-full bg-sunk" />
-              <p className="max-w-[80%] whitespace-pre-wrap rounded-sm bg-sunk px-4 py-3">{m.text}</p>
+            <div key={m.id} className="space-y-2">
+              <div className="rise flex items-end gap-2">
+                <Image src="/images/logo.png" alt={copy.assistant.name} width={72} height={72} className="h-9 w-9 shrink-0 rounded-full bg-sunk" />
+                <p className="max-w-[80%] whitespace-pre-wrap rounded-sm bg-sunk px-4 py-3">{m.text}</p>
+              </div>
+              <div className="space-y-2 pl-11">
+                {m.cards && <Cards cards={m.cards} live={m.id === last?.id && !waiting} onAsk={(text) => void ask(text)} />}
+                {m.steps && typeof m.ms === "number" && <Steps steps={m.steps} ms={m.ms} />}
+              </div>
             </div>
           ),
         )}
@@ -354,6 +380,12 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
             <Send />
           </button>
         </div>
+        <Link href="/about" className="mt-2.5 flex items-center justify-center gap-1.5 text-[0.78rem] text-ink-soft hover:text-ink">
+          <span>{copy.assistant.poweredBy}</span>
+          <Image src="/images/brand/salesforce.svg" alt="Salesforce" width={92} height={64} unoptimized className="h-5 w-auto" />
+          <span className="font-semibold text-ink">Salesforce</span>
+          <span>· {copy.assistant.poweredByDetail}</span>
+        </Link>
       </form>
     </aside>
   );

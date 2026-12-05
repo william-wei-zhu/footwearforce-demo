@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { actions, applyTheme, useStore } from "@/lib/store";
 
 /**
- * Wraps the page. Loads saved choices once, and on wide screens makes room on the right for the
+ * Wraps the page. Loads saved choices once, and on wide screens makes room on the left for the
  * assistant panel. The panel and this padding both read the same --side-open variable, so they
  * can never disagree about the width.
  */
@@ -32,5 +32,5 @@ export function Shell({ children }: { children: React.ReactNode }) {
     document.documentElement.style.setProperty("--side-open", open ? `${width}px` : "0px");
   }, [open, width]);
 
-  return <div className="flex min-h-screen flex-col lg:pr-[var(--side-open)]">{children}</div>;
+  return <div className="flex min-h-screen flex-col lg:pl-[var(--side-open)]">{children}</div>;
 }
