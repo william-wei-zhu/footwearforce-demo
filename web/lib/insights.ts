@@ -19,6 +19,8 @@ export type Insights = {
   tiers: Record<string, { members: number; spend: number }>;
   people: Person[];
   exchanges: { count: number; recent: { number: string; who: string; product: string; fromSize: number; toSize: number; shipping: string; fee: number; at: string }[] };
+  /** Orders the assistant placed in the chat. Missing in copies saved before ordering existed. */
+  orders?: { count: number; recent: { number: string; who: string; product: string; size: number | string | null; quantity: number; total: number; at: string }[] };
 };
 
 const KEEP_MS = 15_000;

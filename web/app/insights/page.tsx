@@ -228,6 +228,7 @@ async function Dashboard() {
         <Source logo={LOGO.af}>{t.sourceAgent}</Source>
         <h2 className={h2}>{t.agentHeading}</h2>
         <p className="mb-4 mt-2 max-w-2xl">{t.agentFinding}</p>
+        <h3 className="kicker mb-2">{t.agentExchanges}</h3>
         {d.exchanges.recent.length === 0 ? (
           <p className="rounded-sm bg-sunk px-4 py-3">{t.agentEmpty}</p>
         ) : (
@@ -242,6 +243,26 @@ async function Dashboard() {
                   <span className="font-mono text-[0.82rem]">{e.number}</span>
                   <span className="font-medium">{`${e.who}: ${e.product}, size ${e.fromSize} to ${e.toSize}`}</span>
                   <span className="text-[0.85rem] text-ink-soft">{`${e.shipping === "Express" ? t.express : t.standard}, ${e.fee ? usd(e.fee) : t.free}`}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <h3 className="kicker mb-2 mt-5">{t.agentOrders}</h3>
+        {!d.orders || d.orders.recent.length === 0 ? (
+          <p className="rounded-sm bg-sunk px-4 py-3">{t.agentOrdersEmpty}</p>
+        ) : (
+          <div className="flex flex-wrap items-stretch gap-4">
+            <p className="flex flex-col justify-center rounded-sm bg-sunk px-5 py-3">
+              <span className="text-4xl font-semibold tabular-nums">{num(d.orders.count)}</span>
+              <span className="text-[0.85rem] text-ink-soft">{t.agentOrdersCount}</span>
+            </p>
+            <ul className="min-w-[16rem] flex-1 divide-y divide-line/25">
+              {d.orders.recent.map((o) => (
+                <li key={o.number} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-2">
+                  <span className="font-mono text-[0.82rem]">{o.number}</span>
+                  <span className="font-medium">{`${o.who}: ${o.quantity} × ${o.product}${o.size ? `, size ${o.size}` : ""}`}</span>
+                  <span className="text-[0.85rem] text-ink-soft">{usd(o.total)}</span>
                 </li>
               ))}
             </ul>
