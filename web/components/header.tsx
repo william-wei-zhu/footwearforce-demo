@@ -4,12 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import copy from "@/content/copy.json";
 import { Moon, Sun } from "@/components/icons";
-import { ShopperSelect } from "@/components/shopper-select";
+import { ShopperMenu } from "@/components/shopper-menu";
 import { actions, useStore } from "@/lib/store";
 
 const NAV = [
   { href: "/shop", label: "Shop" },
-  { href: "/account", label: "Account" },
   { href: "/insights", label: "Insights" },
   { href: "/about", label: "About" },
 ];
@@ -89,8 +88,8 @@ export function Header() {
                 <span className="sm:hidden">Ask</span>
               </button>
             )}
-            {/* Who is signed in sits at the far right, where a store's account menu goes. */}
-            <ShopperSelect compact />
+            {/* Who is signed in sits at the far right, where a store's account menu goes. It links to the account page and switches shopper. */}
+            <ShopperMenu />
           </div>
         </div>
       </div>

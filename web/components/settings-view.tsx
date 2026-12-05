@@ -1,7 +1,7 @@
 "use client";
 
 import copy from "@/content/copy.json";
-import { ShopperSelect } from "@/components/shopper-select";
+import { ShopperMenu } from "@/components/shopper-menu";
 import { actions, type ThemeChoice, useStore } from "@/lib/store";
 
 export function SettingsView() {
@@ -34,7 +34,7 @@ export function SettingsView() {
         <h2 className="text-xl">{copy.settings.shopperLabel}</h2>
         <p className="mt-2">{copy.settings.shopperHelp}</p>
         <div className="mt-3">
-          <ShopperSelect />
+          <ShopperMenu variant="page" />
         </div>
       </div>
     </section>

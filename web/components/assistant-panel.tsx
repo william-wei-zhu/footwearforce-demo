@@ -10,7 +10,7 @@ import { Cards, offersNextStep, Steps } from "@/components/chat-cards";
 import { Puddles, useSpeaking, type Mood } from "@/components/puddles";
 import Image from "next/image";
 import { Close, Mic, Send, Speaker, SpeakerOff } from "@/components/icons";
-import { ShopperSelect } from "@/components/shopper-select";
+import { ShopperMenu } from "@/components/shopper-menu";
 import { shopperByKey, type ShopperKey } from "@/lib/shoppers";
 import { actions, SIDE_DEFAULT, useStore } from "@/lib/store";
 
@@ -270,7 +270,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
           <h2 className="text-xl normal-case font-semibold leading-tight">{copy.assistant.name}</h2>
           <p className="truncate text-[0.85rem] leading-tight text-ink-soft">{copy.assistant.role}</p>
           <div className="mt-1.5 max-w-[23rem]">
-            <ShopperSelect small />
+            <ShopperMenu variant="panel" />
           </div>
         </div>
         <button

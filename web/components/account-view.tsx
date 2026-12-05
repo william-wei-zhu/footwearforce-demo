@@ -6,7 +6,6 @@ import type { ChatOrder } from "@/app/api/orders/route";
 import copy from "@/content/copy.json";
 import { Sparkle } from "@/components/icons";
 import { AskButton } from "@/components/ask-button";
-import { ShopperSelect } from "@/components/shopper-select";
 import { productBySku, usd } from "@/lib/products";
 import { formatDate, type OnlineOrder, RETURN_WINDOW_DAYS, shopperByKey } from "@/lib/shoppers";
 import { useStore } from "@/lib/store";
@@ -49,10 +48,9 @@ export function AccountView() {
         <div>
           <h1 className="text-4xl sm:text-5xl">{copy.account.heading}</h1>
           <p className="mt-2 text-lg">
-            {shopper.first_name} {shopper.last_name}, {shopper.city}, {shopper.state}
+            {shopper.first_name}, {shopper.city}, {shopper.state}
           </p>
         </div>
-        <ShopperSelect />
       </div>
 
       <dl className="mt-7 grid grid-cols-2 gap-4 lg:grid-cols-4">

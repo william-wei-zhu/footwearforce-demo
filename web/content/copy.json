@@ -119,6 +119,10 @@
     "busy": "The demo has reached its usage limit for today, so please come back tomorrow.",
     "signedInAs": "Signed in as",
     "switchShopper": "Switch demo shopper",
+    "switchTo": "Switch to {name}",
+    "accountDetails": "See account details",
+    "menuLabel": "Account menu, signed in as {name}",
+    "member": "{tier} member",
     "name": "Puddles",
     "role": "Shopping assistant",
     "followUps": "Suggested follow-up questions",
@@ -513,7 +517,7 @@
       "System"
     ],
     "shopperLabel": "Demo shopper",
-    "shopperHelp": "Choose Maya Chen, a Gold member in Seattle, or Jordan Reyes, a Bronze member in Boston, to see how Puddles answers each of them."
+    "shopperHelp": "Choose Maya, a Gold member in Seattle, or Jordan, a Bronze member in Boston, to see how Puddles answers each of them."
   },
   "footer": {
     "builtBy": "Built by William Zhu",
