@@ -150,7 +150,115 @@
         "body": "The shopping assistant reads that profile to answer questions about fit, orders and returns. It can also take action, such as setting up an exchange."
       }
     ],
-    "fictionalNote": "The FootwearForce brand, its stores, its customers and all of the data on this site are fictional."
+    "fictionalNote": "The FootwearForce brand, its stores, its customers and all of the data on this site are fictional.",
+    "architecture": {
+      "heading": "Technical architecture",
+      "intro": "A question travels from the browser to Salesforce and back in five steps. Salesforce does all of the reasoning and holds all of the customer data; the website only shows the result.",
+      "browser": {
+        "title": "Shopper's browser",
+        "items": [
+          "Storefront pages",
+          "Puddles chat panel",
+          "Microphone (browser speech recognition)",
+          "Voice player"
+        ]
+      },
+      "server": {
+        "title": "Website server on Vercel",
+        "items": [
+          "/api/agent: checks the message, limits usage, looks up the signed-in shopper's customer id",
+          "/api/say: turns a reply into speech"
+        ]
+      },
+      "voice": {
+        "title": "Google Gemini",
+        "items": [
+          "Text to speech for Puddles' voice"
+        ]
+      },
+      "salesforce": {
+        "title": "Salesforce org",
+        "agent": {
+          "title": "Agentforce agent (Puddles)",
+          "items": [
+            "Written in Agent Script",
+            "Topics: fit and exchanges, order status, loyalty",
+            "Knows the shopper only through a session variable the website sets"
+          ]
+        },
+        "actions": {
+          "title": "Apex actions",
+          "items": [
+            "Get customer snapshot",
+            "Get order status",
+            "Get fit recommendation",
+            "Create exchange",
+            "Open support case",
+            "Return policy is enforced here, not in the prompt"
+          ]
+        },
+        "data": {
+          "title": "Data 360",
+          "items": [
+            "Four data streams: loyalty members, web orders, store sales, returns",
+            "Identity resolution on email or phone",
+            "1,936 source records become 399 unified customers"
+          ]
+        },
+        "crm": {
+          "title": "CRM records",
+          "items": [
+            "Contact with loyalty tier",
+            "Exchange request",
+            "Case"
+          ]
+        }
+      },
+      "arrows": [
+        "1. Question and signed-in shopper",
+        "2. Agent API call, signed in with OAuth client credentials",
+        "3. The agent picks a topic and calls an action",
+        "4. The action asks Data 360 which records belong to this customer, then reads or writes CRM records",
+        "5. The reply returns as text, and Gemini reads it aloud"
+      ],
+      "stackHeading": "Tech stack",
+      "stack": [
+        {
+          "layer": "Customer data",
+          "tools": "Salesforce Data 360: data streams, data model mappings, identity resolution"
+        },
+        {
+          "layer": "AI agent",
+          "tools": "Salesforce Agentforce, built in Agent Script and reached through the Agent API"
+        },
+        {
+          "layer": "Business logic",
+          "tools": "Apex invocable actions with tests, custom objects, permission sets"
+        },
+        {
+          "layer": "Website",
+          "tools": "Next.js, React, TypeScript and Tailwind CSS, hosted on Vercel"
+        },
+        {
+          "layer": "Voice",
+          "tools": "Google Gemini text to speech for replies, the browser's speech recognition for the microphone"
+        },
+        {
+          "layer": "Delivery",
+          "tools": "Salesforce CLI and metadata in a public GitHub repository, deployed from source"
+        }
+      ],
+      "integrationHeading": "How Salesforce is integrated",
+      "integration": [
+        "The website server signs in to Salesforce as a dedicated agent user through an External Client App, using the OAuth client credentials flow. The keys live only in server settings and never reach the browser.",
+        "Each conversation is an Agent API session. The server passes the signed-in shopper's customer id as a session variable, so a shopper cannot ask about someone else's orders by typing a name.",
+        "The agent calls Apex actions. Each action asks Data 360 which web orders and store receipts were matched to the customer, which is how two store receipts with only a phone number are found for Maya.",
+        "Rules such as the return window are checked in Apex, so the agent cannot be talked into an exchange the policy does not allow.",
+        "Exchanges and cases the agent creates are ordinary Salesforce records that a service team would see on the customer's page."
+      ],
+      "repoLabel": "See the source code on GitHub",
+      "repoUrl": "https://github.com/william-wei-zhu/footwearforce-demo"
+    }
   },
   "privacy": {
     "heading": "Privacy",
