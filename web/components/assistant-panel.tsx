@@ -300,7 +300,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
                 <Image src="/images/logo.png" alt={copy.assistant.name} width={72} height={72} className="h-9 w-9 shrink-0 rounded-full bg-sunk" />
                 <p className="max-w-[80%] whitespace-pre-wrap rounded-sm bg-sunk px-4 py-3">{m.text}</p>
               </div>
-              <div className="space-y-2 pl-11">
+              <div className="space-y-2">
                 {m.cards && <Cards cards={m.cards} live={m.id === last?.id && !waiting} onAsk={(text) => void ask(text)} />}
                 {m.steps && typeof m.ms === "number" && <Steps steps={m.steps} ms={m.ms} />}
               </div>

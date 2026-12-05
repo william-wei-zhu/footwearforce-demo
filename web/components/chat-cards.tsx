@@ -254,7 +254,7 @@ export function Steps({ steps, ms }: { steps: Step[]; ms: number }) {
   const summary = steps.length === 0 ? s.summaryNone : steps.length === 1 ? s.summaryOne : s.summary;
   return (
     <details className="group text-[0.82rem]">
-      <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-sm py-1 text-ink-soft hover:text-ink [&::-webkit-details-marker]:hidden">
+      <summary className="flex w-fit cursor-pointer list-none flex-wrap items-center gap-x-1.5 rounded-sm py-1 text-ink-soft hover:text-ink [&::-webkit-details-marker]:hidden">
         <Arrow className="h-3 w-3 transition-transform group-open:rotate-90" />
         <span className="font-semibold underline decoration-dotted underline-offset-4">{s.title}</span>
         <span>· {fill(summary, { n: steps.length, s: total })}</span>
