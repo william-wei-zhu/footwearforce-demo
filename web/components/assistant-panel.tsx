@@ -244,7 +244,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
         <div className="min-w-0 flex-1">
           <h2 className="text-xl normal-case font-semibold leading-tight">{copy.assistant.name}</h2>
           <p className="truncate text-[0.85rem] leading-tight text-ink-soft">{copy.assistant.role}</p>
-          <div className="mt-1.5 max-w-[19rem]">
+          <div className="mt-1.5 max-w-[23rem]">
             <ShopperSelect small />
           </div>
         </div>
