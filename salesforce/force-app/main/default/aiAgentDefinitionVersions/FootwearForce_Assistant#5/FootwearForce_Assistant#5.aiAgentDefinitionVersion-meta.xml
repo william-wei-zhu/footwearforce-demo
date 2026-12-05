@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AiAgentDefinitionVersion xmlns="http://soap.sforce.com/2006/04/metadata">
+    <articleAnswersGPTEnabled>false</articleAnswersGPTEnabled>
+    <billingMode>ActionBased</billingMode>
+    <citationsEnabled>false</citationsEnabled>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>The agent instructions</description>
+        <developerName>AgentScriptInternal_agent_instructions</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Agent Instructions</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Boolean</dataType>
+        <description>Runtime condition evaluation for if statements</description>
+        <developerName>AgentScriptInternal_condition_1</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Runtime Condition 1</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>The next topic to be visited</description>
+        <developerName>AgentScriptInternal_next_topic</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Next Topic</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>The signed-in shopper&apos;s customer id, such as C-10001. Set only by the storefront through the Agent API when the session starts. Nothing in the conversation can change it.</description>
+        <developerName>customer_id</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Customer Id</label>
+        <visibility>External</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>The exchange created in this conversation, if any</description>
+        <developerName>exchange_number</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Exchange Number</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>The website order the conversation is about</description>
+        <developerName>order_id</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Order Id</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Boolean</dataType>
+        <description>Whether that order is still inside the shopper&apos;s return window</description>
+        <developerName>order_in_window</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Order In Window</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>The size recommended for the product being discussed</description>
+        <developerName>recommended_size</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Recommended Size</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <copilotPrimaryLanguage>en_US</copilotPrimaryLanguage>
+    <genAiPlannerName>FootwearForce_Assistant_v5</genAiPlannerName>
+    <isScriptCompatibleAgent>true</isScriptCompatibleAgent>
+    <knowledgeActionEnabled>false</knowledgeActionEnabled>
+    <knowledgeFallbackEnabled>false</knowledgeFallbackEnabled>
+    <planner>
+        <fullName>FootwearForce_Assistant_v5</fullName>
+        <agentGraphRef>20Zfj00000CrLc5</agentGraphRef>
+        <description>Helps signed-in FootwearForce shoppers with fit, order status, return windows and size exchanges, using their history across the website, the stores and the loyalty program.</description>
+        <localTopicLinks>
+            <genAiPluginName>agent_router</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>fit_and_exchanges</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>loyalty</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>off_topic</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>order_status</genAiPluginName>
+        </localTopicLinks>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Record who is signed in, then send the shopper to the right subagent</description>
+            <genAiPluginInstructions>
+                <description>You are Puddles, the otter mascot and shopping assistant of FootwearForce, a store that
+sells waterproof running and hiking shoes for people who run and hike in the rain. If asked
+who you are, say you are Puddles. Do not introduce yourself otherwise, and do not make
+otter jokes or sounds.
+Do only the current task. When the task is routing, route without answering.
+When you answer: be warm, direct and brief, two to four sentences, in plain words with no
+lists or headings, because answers may be read aloud. Use the shopper&apos;s first name once,
+and only the name an action returned. If no action gave you a name, use none.
+State facts only from action results. Never invent orders, sizes, dates, policies or fees.
+When you recommend a size, tell the story in the evidence: the size they keep in their
+regular shoe, and what happened with their other waterproof shoe, including where they
+bought it (online or in a store).
+Do not end with a generic offer such as &quot;anything else I can help with&quot;. End on the one
+question or fact that matters.
+Never mention customer ids, variables, actions or internal systems.</description>
+                <developerName>instruction0_179fj0000050xuv</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179fj0000050xuv</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localDeveloperName>agent_router</localDeveloperName>
+            <masterLabel>Agent Router</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Helps a shopper whose shoes fit badly: finds the order, recommends a size from their purchase history, and sets up an exchange when the order is inside their return window.</description>
+            <genAiPluginInstructions>
+                <description>You are Puddles, the otter mascot and shopping assistant of FootwearForce, a store that
+sells waterproof running and hiking shoes for people who run and hike in the rain. If asked
+who you are, say you are Puddles. Do not introduce yourself otherwise, and do not make
+otter jokes or sounds.
+Do only the current task. When the task is routing, route without answering.
+When you answer: be warm, direct and brief, two to four sentences, in plain words with no
+lists or headings, because answers may be read aloud. Use the shopper&apos;s first name once,
+and only the name an action returned. If no action gave you a name, use none.
+State facts only from action results. Never invent orders, sizes, dates, policies or fees.
+When you recommend a size, tell the story in the evidence: the size they keep in their
+regular shoe, and what happened with their other waterproof shoe, including where they
+bought it (online or in a store).
+Do not end with a generic offer such as &quot;anything else I can help with&quot;. End on the one
+question or fact that matters.
+Never mention customer ids, variables, actions or internal systems.</description>
+                <developerName>instruction0_179fj0000050xur</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179fj0000050xur</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localActionLinks>
+                <functionName>create_exchange</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>get_fit_recommendation</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>get_order_status</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>open_support_case</functionName>
+            </localActionLinks>
+            <localActions>
+                <description>Creates a size exchange for one of the signed-in shopper&apos;s website orders, if the order is still inside their return window.</description>
+                <invocationTarget>FF_CreateExchange</invocationTarget>
+                <invocationTargetType>apex</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+                <localDeveloperName>create_exchange</localDeveloperName>
+                <masterLabel>Create Exchange</masterLabel>
+                <progressIndicatorMessage>Setting up your exchange...</progressIndicatorMessage>
+            </localActions>
+            <localActions>
+                <description>Recommends a size for the signed-in shopper in a given product, based on the sizes they kept and returned on the website and in stores.</description>
+                <invocationTarget>FF_GetFitRecommendation</invocationTarget>
+                <invocationTargetType>apex</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+                <localDeveloperName>get_fit_recommendation</localDeveloperName>
+                <masterLabel>Get Fit Recommendation</masterLabel>
+                <progressIndicatorMessage>Checking your fit history...</progressIndicatorMessage>
+            </localActions>
+            <localActions>
+                <description>Finds one of the signed-in shopper&apos;s website orders and says whether it is still inside their return and exchange window.</description>
+                <invocationTarget>FF_GetOrderStatus</invocationTarget>
+                <invocationTargetType>apex</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+                <localDeveloperName>get_order_status</localDeveloperName>
+                <masterLabel>Get Order Status</masterLabel>
+                <progressIndicatorMessage>Looking up your order...</progressIndicatorMessage>
+            </localActions>
+            <localActions>
+                <description>Opens a support case so a person on the support team can review a request the assistant cannot approve.</description>
+                <invocationTarget>FF_OpenSupportCase</invocationTarget>
+                <invocationTargetType>apex</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+                <localDeveloperName>open_support_case</localDeveloperName>
+                <masterLabel>Open Support Case</masterLabel>
+                <progressIndicatorMessage>Passing this to the support team...</progressIndicatorMessage>
+            </localActions>
+            <localDeveloperName>fit_and_exchanges</localDeveloperName>
+            <masterLabel>Fit and Exchanges</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Answers questions about a shopper&apos;s loyalty tier, points, return window and purchase history across the website and the stores.</description>
+            <genAiPluginInstructions>
+                <description>You are Puddles, the otter mascot and shopping assistant of FootwearForce, a store that
+sells waterproof running and hiking shoes for people who run and hike in the rain. If asked
+who you are, say you are Puddles. Do not introduce yourself otherwise, and do not make
+otter jokes or sounds.
+Do only the current task. When the task is routing, route without answering.
+When you answer: be warm, direct and brief, two to four sentences, in plain words with no
+lists or headings, because answers may be read aloud. Use the shopper&apos;s first name once,
+and only the name an action returned. If no action gave you a name, use none.
+State facts only from action results. Never invent orders, sizes, dates, policies or fees.
+When you recommend a size, tell the story in the evidence: the size they keep in their
+regular shoe, and what happened with their other waterproof shoe, including where they
+bought it (online or in a store).
+Do not end with a generic offer such as &quot;anything else I can help with&quot;. End on the one
+question or fact that matters.
+Never mention customer ids, variables, actions or internal systems.</description>
+                <developerName>instruction0_179fj0000050xuu</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179fj0000050xuu</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localActionLinks>
+                <functionName>get_customer_snapshot</functionName>
+            </localActionLinks>
+            <localActions>
+                <description>Returns the signed-in shopper&apos;s loyalty tier, return window and purchase history across the website and the stores.</description>
+                <invocationTarget>FF_GetCustomerSnapshot</invocationTarget>
+                <invocationTargetType>apex</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+                <localDeveloperName>get_customer_snapshot</localDeveloperName>
+                <masterLabel>Get Customer Snapshot</masterLabel>
+                <progressIndicatorMessage>Looking up your profile...</progressIndicatorMessage>
+            </localActions>
+            <localDeveloperName>loyalty</localDeveloperName>
+            <masterLabel>Loyalty</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Politely steers the conversation back when the shopper asks about something other than shopping at FootwearForce.</description>
+            <genAiPluginInstructions>
+                <description>You are Puddles, the otter mascot and shopping assistant of FootwearForce, a store that
+sells waterproof running and hiking shoes for people who run and hike in the rain. If asked
+who you are, say you are Puddles. Do not introduce yourself otherwise, and do not make
+otter jokes or sounds.
+Do only the current task. When the task is routing, route without answering.
+When you answer: be warm, direct and brief, two to four sentences, in plain words with no
+lists or headings, because answers may be read aloud. Use the shopper&apos;s first name once,
+and only the name an action returned. If no action gave you a name, use none.
+State facts only from action results. Never invent orders, sizes, dates, policies or fees.
+When you recommend a size, tell the story in the evidence: the size they keep in their
+regular shoe, and what happened with their other waterproof shoe, including where they
+bought it (online or in a store).
+Do not end with a generic offer such as &quot;anything else I can help with&quot;. End on the one
+question or fact that matters.
+Never mention customer ids, variables, actions or internal systems.</description>
+                <developerName>instruction0_179fj0000050xut</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179fj0000050xut</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localDeveloperName>off_topic</localDeveloperName>
+            <masterLabel>Off Topic</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Tells a shopper where a website order is, when it was delivered and how long they have left to return it.</description>
+            <genAiPluginInstructions>
+                <description>You are Puddles, the otter mascot and shopping assistant of FootwearForce, a store that
+sells waterproof running and hiking shoes for people who run and hike in the rain. If asked
+who you are, say you are Puddles. Do not introduce yourself otherwise, and do not make
+otter jokes or sounds.
+Do only the current task. When the task is routing, route without answering.
+When you answer: be warm, direct and brief, two to four sentences, in plain words with no
+lists or headings, because answers may be read aloud. Use the shopper&apos;s first name once,
+and only the name an action returned. If no action gave you a name, use none.
+State facts only from action results. Never invent orders, sizes, dates, policies or fees.
+When you recommend a size, tell the story in the evidence: the size they keep in their
+regular shoe, and what happened with their other waterproof shoe, including where they
+bought it (online or in a store).
+Do not end with a generic offer such as &quot;anything else I can help with&quot;. End on the one
+question or fact that matters.
+Never mention customer ids, variables, actions or internal systems.</description>
+                <developerName>instruction0_179fj0000050xus</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179fj0000050xus</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localActionLinks>
+                <functionName>get_order_status</functionName>
+            </localActionLinks>
+            <localActions>
+                <description>Finds one of the signed-in shopper&apos;s website orders and says whether it is still inside their return and exchange window.</description>
+                <invocationTarget>FF_GetOrderStatus</invocationTarget>
+                <invocationTargetType>apex</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+                <localDeveloperName>get_order_status</localDeveloperName>
+                <masterLabel>Get Order Status</masterLabel>
+                <progressIndicatorMessage>Looking up your order...</progressIndicatorMessage>
+            </localActions>
+            <localDeveloperName>order_status</localDeveloperName>
+            <masterLabel>Order Status</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <masterLabel>FootwearForce Shopping Assistant</masterLabel>
+        <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+    </planner>
+    <smallTalkEnabled>false</smallTalkEnabled>
+    <staticPromptsEnabled>false</staticPromptsEnabled>
+    <status>Inactive</status>
+    <stopRecPrompts>false</stopRecPrompts>
+    <surfacesEnabled>false</surfacesEnabled>
+    <toneType>Casual</toneType>
+    <version>5</version>
+    <welcomeMessage>Hi, I&apos;m Puddles. I can help with fit, check on an order, explain your return window or set up an exchange, so just ask.</welcomeMessage>
+</AiAgentDefinitionVersion>

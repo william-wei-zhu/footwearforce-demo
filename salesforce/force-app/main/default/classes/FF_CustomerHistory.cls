@@ -22,24 +22,30 @@ public without sharing class FF_CustomerHistory {
         public String line;
         public Boolean waterproof;
         public Boolean sized;
-        Product(String sku, String name, String line, Boolean waterproof, Boolean sized) {
+        public Decimal price;
+        Product(String sku, String name, String line, Boolean waterproof, Boolean sized, Decimal price) {
             this.sku = sku;
             this.name = name;
             this.line = line;
             this.waterproof = waterproof;
             this.sized = sized;
+            this.price = price;
         }
     }
 
     public static final Map<String, Product> CATALOG = new Map<String, Product>{
-        'FF-RR' => new Product('FF-RR', 'Rainline Road', 'Road Running', false, true),
-        'FF-TT' => new Product('FF-TT', 'Tidewater Trail', 'Trail Running', true, true),
-        'FF-CH' => new Product('FF-CH', 'Cedar Mid Hiker', 'Hiking', true, true),
-        'FF-SJ' => new Product('FF-SJ', 'Stormshell Run Jacket', 'Apparel', true, false),
-        'FF-MS' => new Product('FF-MS', 'Merino Trail Socks 3-Pack', 'Accessories', false, false)
+        'FF-RR' => new Product('FF-RR', 'Rainline Road', 'Road Running', false, true, 150),
+        'FF-TT' => new Product('FF-TT', 'Tidewater Trail', 'Trail Running', true, true, 165),
+        'FF-CH' => new Product('FF-CH', 'Cedar Mid Hiker', 'Hiking', true, true, 185),
+        'FF-SJ' => new Product('FF-SJ', 'Stormshell Run Jacket', 'Apparel', true, false, 140),
+        'FF-MS' => new Product('FF-MS', 'Merino Trail Socks 3-Pack', 'Accessories', false, false, 36)
     };
 
+    /** Shoe sizes the store sells: 6 to 12 in half sizes, and 13. */
+    public static final List<String> SIZES = new List<String>{ '6', '6.5', '7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11', '11.5', '12', '13' };
+
     public static final String SOURCE_DATA360 = 'Data 360 unified profile (identity resolution on email and phone)';
+    public static final String SOURCE_NEW_ORDERS = ', plus orders just placed with the assistant, which Data 360 has not matched yet';
     public static final String SOURCE_CRM = 'Salesforce records joined in Apex on email and phone (Data 360 was not available for this request)';
     // Lets tests stand in for Data 360, which cannot be queried from a test.
     @TestVisible
@@ -53,7 +59,8 @@ public without sharing class FF_CustomerHistory {
         public String sku;
         public String productName;
         public String size;
-        public Decimal price;
+        public Decimal price; // what was paid for the line: unit price times quantity
+        public Integer quantity = 1;
         public String status;
         public String storeCity;
         public Boolean returned = false;
@@ -108,18 +115,32 @@ public without sharing class FF_CustomerHistory {
             Set<Id> orderIds = linked.get('Web_Order__c');
             Set<Id> saleIds = linked.get('Store_Sale__c');
             orders = [
-                SELECT Order_Id__c, Order_Date__c, Delivered_Date__c, SKU__c, Product_Name__c, Size__c, Unit_Price__c, Status__c
+                SELECT Order_Id__c, Order_Date__c, Delivered_Date__c, SKU__c, Product_Name__c, Size__c, Unit_Price__c, Quantity__c, Status__c
                 FROM Web_Order__c
                 WHERE Id IN :orderIds
             ];
             sales = [SELECT Txn_Id__c, Txn_Date__c, Store_City__c, SKU__c, Product_Name__c, Size__c, Unit_Price__c FROM Store_Sale__c WHERE Id IN :saleIds];
+            // An order the assistant placed a moment ago is in Salesforce but not yet in Data 360, which
+            // picks up new records on its next refresh and matching run. Those are read directly, by the
+            // email the order was placed with, and the source line says so.
+            if (String.isNotBlank(p.contact.Email)) {
+                List<Web_Order__c> justPlaced = [
+                    SELECT Order_Id__c, Order_Date__c, Delivered_Date__c, SKU__c, Product_Name__c, Size__c, Unit_Price__c, Quantity__c, Status__c
+                    FROM Web_Order__c
+                    WHERE Created_By_Agent__c = TRUE AND Email__c = :p.contact.Email AND Id NOT IN :orderIds
+                ];
+                if (!justPlaced.isEmpty()) {
+                    orders.addAll(justPlaced);
+                    p.source += SOURCE_NEW_ORDERS;
+                }
+            }
         } else {
             p.source = SOURCE_CRM;
             // A blank phone or email must never match the many rows that also have none.
             String phoneKey = String.isBlank(p.contact.Phone) ? '\u0000' : p.contact.Phone;
             String emailKey = String.isBlank(p.contact.Email) ? '\u0000' : p.contact.Email;
             orders = [
-                SELECT Order_Id__c, Order_Date__c, Delivered_Date__c, SKU__c, Product_Name__c, Size__c, Unit_Price__c, Status__c
+                SELECT Order_Id__c, Order_Date__c, Delivered_Date__c, SKU__c, Product_Name__c, Size__c, Unit_Price__c, Quantity__c, Status__c
                 FROM Web_Order__c
                 WHERE Email__c = :emailKey
             ];
@@ -138,7 +159,8 @@ public without sharing class FF_CustomerHistory {
             x.sku = o.SKU__c;
             x.productName = o.Product_Name__c;
             x.size = o.Size__c;
-            x.price = o.Unit_Price__c;
+            x.quantity = o.Quantity__c == null || o.Quantity__c < 1 ? 1 : o.Quantity__c.intValue();
+            x.price = o.Unit_Price__c == null ? null : o.Unit_Price__c * x.quantity;
             x.status = o.Status__c;
             byId.put(x.id, x);
             p.webCount++;
@@ -219,7 +241,7 @@ public without sharing class FF_CustomerHistory {
         return sorted;
     }
 
-    /** The website order the shopper most likely means: an exact order id, else the best match on product words, else the newest. */
+    /** The website order the shopper most likely means: an exact order id, else the best match on product words (delivered orders first), else the newest. */
     public static Purchase findWebOrder(Profile p, String orderOrProduct) {
         String q = String.isBlank(orderOrProduct) ? '' : orderOrProduct.trim().toLowerCase();
         Purchase best;
@@ -231,7 +253,9 @@ public without sharing class FF_CustomerHistory {
             if (q != '' && x.id.toLowerCase() == q) {
                 return x;
             }
-            Integer score = matchScore(q, x.sku);
+            // When the shopper describes a product, an order they already have in hand beats one that
+            // is still on its way: nobody finds a shoe too tight before it arrives.
+            Integer score = matchScore(q, x.sku) * 2 + (q != '' && x.deliveredDate != null ? 1 : 0);
             if (score > bestScore) {
                 best = x;
                 bestScore = score;

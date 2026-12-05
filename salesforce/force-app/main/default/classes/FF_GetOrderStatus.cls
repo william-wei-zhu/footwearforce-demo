@@ -4,6 +4,7 @@ public without sharing class FF_GetOrderStatus {
     public static List<Response> run(List<Request> requests) {
         List<Response> out = new List<Response>();
         for (Request req : requests) {
+            Long startedAt = System.currentTimeMillis();
             Response r = new Response();
             r.found = false;
             try {
@@ -25,11 +26,12 @@ public without sharing class FF_GetOrderStatus {
                     r.returnWindowDays = FF_CustomerHistory.returnWindowDays(p.tier());
                     r.daysSinceDelivery = o.deliveredDate == null ? 0 : o.deliveredDate.daysBetween(Date.today());
                     r.daysLeftInWindow = Math.max(0, r.returnWindowDays - r.daysSinceDelivery);
-                    r.withinReturnWindow = !o.returned && r.daysSinceDelivery <= r.returnWindowDays;
+                    r.withinReturnWindow = !o.returned && o.deliveredDate != null && r.daysSinceDelivery <= r.returnWindowDays;
                     r.summary = 'Order ' + o.id + ': ' + o.productName + (String.isBlank(o.size) ? '' : ' size ' + o.size) + ', ' + o.status +
                         (o.deliveredDate == null ? '' : ' on ' + r.deliveredDate + ' (' + r.daysSinceDelivery + ' days ago)') + '. ' +
                         p.tier() + ' members have ' + r.returnWindowDays + ' days from delivery. ' +
-                        (o.returned ? 'This order was already returned.' : r.withinReturnWindow
+                        (o.returned ? 'This order was already returned.' : o.deliveredDate == null
+                            ? 'It has not been delivered yet, so the return window has not started.' : r.withinReturnWindow
                             ? 'Inside the window, with ' + r.daysLeftInWindow + ' days left.'
                             : 'Outside the window by ' + (r.daysSinceDelivery - r.returnWindowDays) + ' days.');
                     r.dataSource = p.source;
@@ -37,6 +39,7 @@ public without sharing class FF_GetOrderStatus {
             } catch (FF_CustomerHistory.FFException e) {
                 r.summary = e.getMessage();
             }
+            FF_Turn.log(req.turnKey, 'get_order_status', startedAt, r);
             out.add(r);
         }
         return out;
@@ -45,6 +48,8 @@ public without sharing class FF_GetOrderStatus {
     public class Request {
         @InvocableVariable(required=true description='The signed-in customer id, for example C-10001.')
         public String customerId;
+        @InvocableVariable(description='A one-time key the storefront sets for each message, used to record what this action did. Never taken from the conversation.')
+        public String turnKey;
         @InvocableVariable(description='An order id such as WEB-50010, or the shopper\'s own words for the product such as "trail runners". Leave empty for the most recent order.')
         public String orderOrProduct;
     }

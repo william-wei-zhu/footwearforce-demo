@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <AiAgentDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
     <agentDSLEnabled>true</agentDSLEnabled>
-    <agentDescription>Helps signed-in FootwearForce shoppers with fit, order status, return windows and size exchanges, using their history across the website, the stores and the loyalty program.</agentDescription>
+    <agentDescription>Helps signed-in FootwearForce shoppers with fit, order status, return windows, size exchanges and placing orders, using their history across the website, the stores and the loyalty program.</agentDescription>
     <agentType>EinsteinServiceAgent</agentType>
     <botUser>agent.user.6b7d86900ed4@agentforce.com</botUser>
     <logPrivateConversationData>false</logPrivateConversationData>

@@ -4,6 +4,7 @@ public without sharing class FF_OpenSupportCase {
     public static List<Response> run(List<Request> requests) {
         List<Response> out = new List<Response>();
         for (Request req : requests) {
+            Long startedAt = System.currentTimeMillis();
             Response r = new Response();
             r.created = false;
             try {
@@ -22,6 +23,7 @@ public without sharing class FF_OpenSupportCase {
             } catch (FF_CustomerHistory.FFException e) {
                 r.message = e.getMessage();
             }
+            FF_Turn.log(req.turnKey, 'open_support_case', startedAt, r);
             out.add(r);
         }
         return out;
@@ -30,6 +32,8 @@ public without sharing class FF_OpenSupportCase {
     public class Request {
         @InvocableVariable(required=true description='The signed-in customer id, for example C-10001.')
         public String customerId;
+        @InvocableVariable(description='A one-time key the storefront sets for each message, used to record what this action did. Never taken from the conversation.')
+        public String turnKey;
         @InvocableVariable(required=true description='A short subject line for the case.')
         public String subject;
         @InvocableVariable(description='What the shopper asked for and why the assistant could not settle it.')

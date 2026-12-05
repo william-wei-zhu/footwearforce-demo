@@ -44,8 +44,8 @@ global without sharing class FF_Insights {
 
     public static Map<String, Object> build(List<String> personaIds) {
         Map<String, Object> out = new Map<String, Object>{ 'generatedAt' => Datetime.now() };
-        List<Contact> contacts = [SELECT Id, FirstName, LastName, Customer_Id__c, Loyalty_Tier__c, Loyalty_Points__c, MailingCity FROM Contact WHERE Customer_Id__c != NULL];
-        List<Web_Order__c> web = [SELECT Id, Order_Id__c, Product_Name__c, Size__c, Unit_Price__c, Order_Date__c FROM Web_Order__c];
+        List<Contact> contacts = [SELECT Id, FirstName, LastName, Email, Customer_Id__c, Loyalty_Tier__c, Loyalty_Points__c, MailingCity FROM Contact WHERE Customer_Id__c != NULL];
+        List<Web_Order__c> web = [SELECT Id, Order_Id__c, Product_Name__c, Size__c, Unit_Price__c, Quantity__c, Order_Date__c, Email__c, First_Name__c, Created_By_Agent__c, CreatedDate FROM Web_Order__c];
         List<Store_Sale__c> store = [SELECT Id, Txn_Id__c, Product_Name__c, Size__c, Unit_Price__c, Txn_Date__c, Store_City__c FROM Store_Sale__c];
         Map<String, String> returnReason = new Map<String, String>();
         for (Return__c r : [SELECT Original_Id__c, Reason__c FROM Return__c]) {
@@ -87,6 +87,23 @@ global without sharing class FF_Insights {
                 }
             }
         }
+        // Orders the assistant placed are not in Data 360 until its next refresh and matching run, so
+        // they are given to their loyalty member by the email they were placed with.
+        Map<String, Id> contactByEmail = new Map<String, Id>();
+        for (Contact c : contacts) {
+            if (String.isNotBlank(c.Email)) {
+                contactByEmail.put(c.Email.toLowerCase(), c.Id);
+            }
+        }
+        List<Web_Order__c> placed = new List<Web_Order__c>();
+        for (Web_Order__c o : web) {
+            if (o.Created_By_Agent__c) {
+                placed.add(o);
+                if (!ownerOf.containsKey(o.Id) && String.isNotBlank(o.Email__c) && contactByEmail.containsKey(o.Email__c.toLowerCase())) {
+                    ownerOf.put(o.Id, contactByEmail.get(o.Email__c.toLowerCase()));
+                }
+            }
+        }
         out.put('unified', sourcesOf.size());
         out.put('overlap', overlap);
 
@@ -104,7 +121,8 @@ global without sharing class FF_Insights {
             String sourceId = (String) rec.get(isWeb ? 'Order_Id__c' : 'Txn_Id__c');
             String product = (String) rec.get('Product_Name__c');
             Decimal price = (Decimal) rec.get('Unit_Price__c');
-            price = price == null ? 0 : price;
+            Decimal quantity = isWeb ? (Decimal) rec.get('Quantity__c') : null;
+            price = (price == null ? 0 : price) * (quantity == null || quantity < 1 ? 1 : quantity);
             String reason = returnReason.get(sourceId);
             if (d != null) {
                 String quarter = d.year() + ' Q' + ((d.month() - 1) / 3 + 1);
@@ -184,6 +202,20 @@ global without sharing class FF_Insights {
             });
         }
         out.put('exchanges', new Map<String, Object>{ 'count' => [SELECT COUNT() FROM Exchange_Request__c WHERE Created_By_Agent__c = TRUE], 'recent' => recent });
+
+        // And the orders it placed, newest first.
+        List<Object> orders = new List<Object>();
+        for (Web_Order__c o : [
+            SELECT Order_Id__c, First_Name__c, Product_Name__c, Size__c, Quantity__c, Unit_Price__c, CreatedDate
+            FROM Web_Order__c WHERE Created_By_Agent__c = TRUE ORDER BY CreatedDate DESC, Order_Id__c DESC LIMIT 5
+        ]) {
+            Decimal quantity = o.Quantity__c == null || o.Quantity__c < 1 ? 1 : o.Quantity__c;
+            orders.add(new Map<String, Object>{
+                'number' => o.Order_Id__c, 'who' => o.First_Name__c, 'product' => o.Product_Name__c, 'size' => o.Size__c,
+                'quantity' => quantity, 'total' => (o.Unit_Price__c == null ? 0 : o.Unit_Price__c) * quantity, 'at' => o.CreatedDate
+            });
+        }
+        out.put('orders', new Map<String, Object>{ 'count' => placed.size(), 'recent' => orders });
         return out;
     }
 

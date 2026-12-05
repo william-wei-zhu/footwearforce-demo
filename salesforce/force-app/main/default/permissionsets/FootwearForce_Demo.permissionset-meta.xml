@@ -45,6 +45,9 @@
     <fieldPermissions><editable>true</editable><field>Store_Sale__c.Txn_Date__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Store_Sale__c.Txn_Id__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Store_Sale__c.Unit_Price__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Agent_Turn__c.Key__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Agent_Turn__c.Steps__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Web_Order__c.Created_By_Agent__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Web_Order__c.Delivered_Date__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Web_Order__c.Email__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Web_Order__c.First_Name__c</field><readable>true</readable></fieldPermissions>
@@ -59,6 +62,7 @@
     <fieldPermissions><editable>true</editable><field>Web_Order__c.Size__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Web_Order__c.Status__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Web_Order__c.Unit_Price__c</field><readable>true</readable></fieldPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>true</modifyAllRecords><object>Agent_Turn__c</object><viewAllRecords>true</viewAllRecords></objectPermissions>
     <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>true</modifyAllRecords><object>Exchange_Request__c</object><viewAllRecords>true</viewAllRecords></objectPermissions>
     <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>true</modifyAllRecords><object>Return__c</object><viewAllRecords>true</viewAllRecords></objectPermissions>
     <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>true</modifyAllRecords><object>Store_Sale__c</object><viewAllRecords>true</viewAllRecords></objectPermissions>

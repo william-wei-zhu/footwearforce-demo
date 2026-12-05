@@ -4,6 +4,7 @@ public without sharing class FF_GetFitRecommendation {
     public static List<Response> run(List<Request> requests) {
         List<Response> out = new List<Response>();
         for (Request req : requests) {
+            Long startedAt = System.currentTimeMillis();
             Response r = new Response();
             try {
                 FF_CustomerHistory.Profile p = FF_CustomerHistory.load(req.customerId);
@@ -15,6 +16,8 @@ public without sharing class FF_GetFitRecommendation {
                 } else {
                     FF_FitAdvisor.Advice a = FF_FitAdvisor.recommend(p, target, req.currentSize);
                     r.productName = target.name;
+                    r.sku = target.sku;
+                    r.currentSize = String.isBlank(req.currentSize) ? null : req.currentSize.trim();
                     r.recommendedSize = a.recommendedSize;
                     r.basis = a.basis;
                     r.evidence = a.evidence;
@@ -25,6 +28,7 @@ public without sharing class FF_GetFitRecommendation {
                 r.basis = 'general';
                 r.evidence = e.getMessage();
             }
+            FF_Turn.log(req.turnKey, 'get_fit_recommendation', startedAt, r);
             out.add(r);
         }
         return out;
@@ -33,6 +37,8 @@ public without sharing class FF_GetFitRecommendation {
     public class Request {
         @InvocableVariable(required=true description='The signed-in customer id, for example C-10001.')
         public String customerId;
+        @InvocableVariable(description='A one-time key the storefront sets for each message, used to record what this action did. Never taken from the conversation.')
+        public String turnKey;
         @InvocableVariable(required=true description='The product name, SKU, or the shopper\'s own words for it such as "trail runners".')
         public String product;
         @InvocableVariable(description='The size the shopper has now in this product, if known, for example 9.')
@@ -41,6 +47,10 @@ public without sharing class FF_GetFitRecommendation {
     public class Response {
         @InvocableVariable(description='The product the advice is for.')
         public String productName;
+        @InvocableVariable(description='Product SKU.')
+        public String sku;
+        @InvocableVariable(description='The size the shopper has now, when known.')
+        public String currentSize;
         @InvocableVariable(description='The recommended size, for example 9.5. Empty when there is nothing to go on.')
         public String recommendedSize;
         @InvocableVariable(description='"history" when the shopper\'s own purchases decide the size, "general" when it is only general fit guidance.')
