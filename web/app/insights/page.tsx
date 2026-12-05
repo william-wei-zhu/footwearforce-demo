@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import copy from "@/content/copy.json";
 import { Freshness, InsightsCustomer } from "@/components/insights-customer";
 import { connection } from "next/server";
@@ -13,8 +14,8 @@ import { loadInsights } from "@/lib/insights";
 export const metadata: Metadata = { title: copy.insights.heading };
 
 const t = copy.insights;
-const LOGO = { sf: "/images/brand/salesforce.svg", d360: "/images/brand/data-cloud.svg", af: "/images/brand/agentforce.svg", apex: "/images/brand/platform.svg" };
-const SRC = { loyalty: "var(--c1)", web: "var(--c2)", store: "var(--c3)" } as const;
+const LOGO = { sf: "/images/brand/salesforce.svg", d360: "/images/brand/data-cloud.svg", af: "/images/brand/agentforce.svg" };
+const SRC = { web: "var(--c2)", store: "var(--c3)" } as const;
 const OVERLAP_ORDER = ["cws", "cw", "cs", "s", "ws", "w", "c"];
 const TIER_ORDER = ["Gold", "Silver", "Bronze"];
 const WATERPROOF = new Set(["Cedar Mid Hiker", "Tidewater Trail"]);
@@ -59,21 +60,12 @@ export default function InsightsPage() {
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       <p className="kicker">{t.kicker}</p>
       <h1 className="mt-2 text-4xl sm:text-6xl">{t.heading}</h1>
-      <p className="mt-5 max-w-2xl text-lg">{t.intro}</p>
-      <ul className="mt-5 flex flex-wrap items-center gap-2">
-        <li className="kicker mr-1">{t.builtOn}</li>
-        {[
-          [LOGO.sf, "Salesforce"],
-          [LOGO.d360, "Data 360"],
-          [LOGO.af, "Agentforce"],
-          [LOGO.apex, "Apex"],
-        ].map(([src, label]) => (
-          <li key={label} className="flex items-center gap-2 rounded-full border-[1.5px] border-line/40 py-1 pl-1.5 pr-3 text-[0.88rem] font-medium">
-            <Logo src={src} className="h-[26px] w-[26px]" />
-            {label}
-          </li>
-        ))}
-      </ul>
+      <p className="mt-5 max-w-2xl text-lg">
+        {t.intro}{" "}
+        <Link href="/about" className="underline underline-offset-4">
+          {t.aboutLink}
+        </Link>
+      </p>
       <Suspense fallback={<p className="card mt-8 px-5 py-8 text-ink-soft">{t.loading}</p>}>
         <Dashboard />
       </Suspense>
@@ -87,7 +79,6 @@ export default function InsightsPage() {
 async function Dashboard() {
   await connection();
   const { data: d, live } = await loadInsights();
-  const records = d.totals.loyalty + d.totals.web + d.totals.store;
   const overlap = OVERLAP_ORDER.filter((k) => d.overlap[k]).map((k) => ({ key: k, n: d.overlap[k] }));
   const noLoyalty = (d.overlap.s ?? 0) + (d.overlap.w ?? 0) + (d.overlap.ws ?? 0);
   const webTotal = d.quarters.reduce((n, q) => n + q.web, 0);
@@ -95,17 +86,13 @@ async function Dashboard() {
   const top = Math.max(8000, Math.ceil(Math.max(...d.quarters.map((q) => q.web + q.store)) / 8000) * 8000);
   const grid = [top / 3, (top * 2) / 3, top];
   const tiers = TIER_ORDER.filter((k) => d.tiers[k]?.members).map((k) => ({ name: k, ...d.tiers[k], per: d.tiers[k].spend / d.tiers[k].members }));
+  // Only what the About page does not already say: findings from the matched data, and live activity.
   const stats = [
-    { value: num(records), label: t.stats.records },
-    { value: num(d.unified), label: t.stats.unified },
     { value: `${Math.round(((d.overlap.cws ?? 0) / d.unified) * 100)}%`, label: t.stats.allThree },
+    { value: num(noLoyalty), label: t.stats.noLoyalty },
     { value: `${Math.round((d.totals.tooSmall / d.totals.returns) * 100)}%`, label: t.stats.tooSmall },
+    { value: num(d.exchanges.count + (d.orders?.count ?? 0)), label: t.stats.made },
   ];
-  const sources = [
-    { key: "loyalty", n: d.totals.loyalty },
-    { key: "web", n: d.totals.web },
-    { key: "store", n: d.totals.store },
-  ] as const;
   const h2 = "text-xl sm:text-2xl";
 
   return (
@@ -122,41 +109,39 @@ async function Dashboard() {
         ))}
       </dl>
 
-      <div className="mt-6 grid gap-5 lg:grid-cols-2">
-        <section className="card min-w-0 px-5 py-5">
+      <section className="card mt-6 grid gap-x-10 gap-y-4 px-5 py-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center">
+        <div>
           <Source logo={LOGO.d360}>{t.sourceData360}</Source>
           <h2 className={h2}>{t.overlapHeading}</h2>
-          <p className="mb-4 mt-2">{fill(t.overlapFinding, { n: num(noLoyalty) })}</p>
-          <Bars max={Math.max(...overlap.map((o) => o.n))} rows={overlap.map((o) => ({ label: (t.overlap as Record<string, string>)[o.key], value: o.n, text: num(o.n), sub: `${Math.round((o.n / d.unified) * 100)}%` }))} />
+          <p className="mt-2">{fill(t.overlapFinding, { n: num(noLoyalty) })}</p>
           <p className="mt-3 text-[0.82rem] text-ink-soft">{fill(t.overlapNote, { n: num(d.unified) })}</p>
+        </div>
+        <Bars max={Math.max(...overlap.map((o) => o.n))} rows={overlap.map((o) => ({ label: (t.overlap as Record<string, string>)[o.key], value: o.n, text: num(o.n), sub: `${Math.round((o.n / d.unified) * 100)}%` }))} />
+      </section>
+
+      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+        <section className="card min-w-0 px-5 py-5">
+          <Source logo={LOGO.sf}>{t.sourceCrm}</Source>
+          <h2 className={h2}>{t.smallHeading}</h2>
+          <p className="mb-4 mt-2">{t.smallFinding}</p>
+          <Bars
+            max={Math.max(20, ...d.small.map((s) => (s.small / s.units) * 100))}
+            rows={d.small.map((s) => ({
+              label: WATERPROOF.has(s.name) ? `${s.name} (${t.waterproof})` : s.name,
+              value: (s.small / s.units) * 100,
+              text: `${Math.round((s.small / s.units) * 100)}%`,
+              sub: `${s.small} of ${s.units}`,
+            }))}
+          />
+          <p className="mt-3 text-[0.82rem] text-ink-soft">{t.smallNote}</p>
         </section>
 
         <section className="card min-w-0 px-5 py-5">
-          <Source logo={LOGO.d360}>{t.sourceData360}</Source>
-          <h2 className={h2}>{t.beforeHeading}</h2>
-          <p className="mb-3 mt-2">{fill(t.beforeFinding, { records: num(records), unified: num(d.unified) })}</p>
-          <ul className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-[0.85rem]">
-            {sources.map((s) => (
-              <li key={s.key} className="flex items-center gap-1.5">
-                <span className="h-[11px] w-[11px] rounded-[2px]" style={{ background: SRC[s.key] }} />
-                {t.sources[s.key]}
-              </li>
-            ))}
-          </ul>
-          <div className="grid grid-cols-[max-content_1fr_max-content] items-center gap-x-3 gap-y-2 text-[0.92rem]">
-            <span>{t.sourceRecords}</span>
-            <span className="flex h-[22px] gap-[2px]">
-              {sources.map((s) => (
-                <span key={s.key} title={`${t.sources[s.key]}: ${num(s.n)}`} className="block h-full last:rounded-r-[4px] hover:opacity-85" style={{ flex: s.n, background: SRC[s.key] }} />
-              ))}
-            </span>
-            <span className="text-right font-semibold tabular-nums">{num(records)}</span>
-            <span>{t.unifiedCustomers}</span>
-            <span className="h-[22px]">
-              <span title={`${t.unifiedCustomers}: ${num(d.unified)}`} className="block h-full rounded-r-[4px] bg-ink" style={{ width: `${(d.unified / records) * 100}%` }} />
-            </span>
-            <span className="text-right font-semibold tabular-nums">{num(d.unified)}</span>
-          </div>
+          <Source logo={LOGO.sf}>{t.sourceCrm}</Source>
+          <h2 className={h2}>{t.tierHeading}</h2>
+          <p className="mb-4 mt-2">{t.tierFinding}</p>
+          <Bars max={Math.max(...tiers.map((x) => x.per))} rows={tiers.map((x) => ({ label: x.name, value: x.per, text: usd(x.per), sub: `${num(x.members)} ${t.members}`, tip: `${x.name}: ${usd(x.spend)} from ${num(x.members)} ${t.members}` }))} />
+          <p className="mt-3 text-[0.82rem] text-ink-soft">{t.tierNote}</p>
         </section>
       </div>
 
@@ -197,32 +182,6 @@ async function Dashboard() {
         </div>
         <p className="mt-3 text-[0.82rem] text-ink-soft">{t.salesNote}</p>
       </section>
-
-      <div className="mt-5 grid gap-5 lg:grid-cols-2">
-        <section className="card min-w-0 px-5 py-5">
-          <Source logo={LOGO.sf}>{t.sourceCrm}</Source>
-          <h2 className={h2}>{t.smallHeading}</h2>
-          <p className="mb-4 mt-2">{t.smallFinding}</p>
-          <Bars
-            max={Math.max(20, ...d.small.map((s) => (s.small / s.units) * 100))}
-            rows={d.small.map((s) => ({
-              label: WATERPROOF.has(s.name) ? `${s.name} (${t.waterproof})` : s.name,
-              value: (s.small / s.units) * 100,
-              text: `${Math.round((s.small / s.units) * 100)}%`,
-              sub: `${s.small} of ${s.units}`,
-            }))}
-          />
-          <p className="mt-3 text-[0.82rem] text-ink-soft">{t.smallNote}</p>
-        </section>
-
-        <section className="card min-w-0 px-5 py-5">
-          <Source logo={LOGO.sf}>{t.sourceCrm}</Source>
-          <h2 className={h2}>{t.tierHeading}</h2>
-          <p className="mb-4 mt-2">{t.tierFinding}</p>
-          <Bars max={Math.max(...tiers.map((x) => x.per))} rows={tiers.map((x) => ({ label: x.name, value: x.per, text: usd(x.per), sub: `${num(x.members)} ${t.members}`, tip: `${x.name}: ${usd(x.spend)} from ${num(x.members)} ${t.members}` }))} />
-          <p className="mt-3 text-[0.82rem] text-ink-soft">{t.tierNote}</p>
-        </section>
-      </div>
 
       <section className="card mt-5 px-5 py-5">
         <Source logo={LOGO.af}>{t.sourceAgent}</Source>

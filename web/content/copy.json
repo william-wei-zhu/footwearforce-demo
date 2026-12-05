@@ -522,17 +522,17 @@
   "insights": {
     "kicker": "Salesforce Data 360 + Agentforce",
     "heading": "Customer insights",
-    "intro": "Loyalty records, web orders and store receipts live in three systems. Salesforce Data 360 matches them on email or phone, so one shopper becomes one customer.",
-    "builtOn": "Built on",
+    "intro": "Live figures from Salesforce: what the matched customer data shows about how people shop, and every exchange and order Puddles has made.",
+    "aboutLink": "How the matching works is on the About page.",
     "live": "Live from Salesforce",
     "saved": "Saved copy",
     "savedNote": "Salesforce could not be reached just now, so this is the last saved copy.",
     "updated": "updated",
     "stats": {
-      "records": "source records in three systems",
-      "unified": "unified customers after matching",
       "allThree": "of customers appear in all three systems",
-      "tooSmall": "of returns say the shoe was too small"
+      "noLoyalty": "shoppers with no loyalty record",
+      "tooSmall": "of returns say the shoe was too small",
+      "made": "exchanges and orders made by Puddles"
     },
     "sourceData360": "Salesforce Data 360, identity resolution",
     "sourceCrm": "Salesforce CRM records, linked by Data 360",
@@ -549,12 +549,7 @@
       "ws": "Web and store, no loyalty record",
       "c": "Loyalty only"
     },
-    "beforeHeading": "Records before and after matching",
-    "beforeFinding": "Three lists of {records} rows collapse into {unified} people.",
-    "sourceRecords": "Source records",
-    "unifiedCustomers": "Unified customers",
     "sources": {
-      "loyalty": "Loyalty members",
       "web": "Web orders",
       "store": "Store sales"
     },
