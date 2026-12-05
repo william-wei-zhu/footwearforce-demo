@@ -32,6 +32,12 @@ test("a fit question inside the return window gives one size card that offers th
   assert.equal(card.image, "/images/tidewater-trail.jpg");
 });
 
+test("the current size comes from the order when the fit action was not told it", () => {
+  const bare = step("get_fit_recommendation", { sku: "FF-TT", currentSize: "", recommendedSize: "9.5", basis: "history" });
+  const card = readTurn({ steps: [order(), bare] }, catalog).cards[0];
+  assert.ok(card.kind === "sizes" && card.current === "9" && card.canExchange);
+});
+
 test("outside the return window the size card does not offer an exchange", () => {
   const card = readTurn({ steps: [order({ withinReturnWindow: false }), fit] }, catalog).cards[0];
   assert.ok(card.kind === "sizes" && !card.canExchange);

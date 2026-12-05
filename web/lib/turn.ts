@@ -73,7 +73,10 @@ export function readTurn(raw: unknown, catalog: Catalog): Turn {
   const recommended = fit ? size(fit.recommendedSize) : "";
 
   if (fit && fitItem && recommended) {
-    const current = size(fit.currentSize);
+    // The agent does not always tell the fit action which size the shopper has now, so the order
+    // just looked up fills it in when it is the same shoe.
+    const sameShoe = !!order && order.found !== false && text(order.sku, 10) === fitItem.sku;
+    const current = size(fit.currentSize) || (sameShoe ? size(order.size) : "");
     cards.push({
       kind: "sizes",
       ...fitItem,
@@ -82,7 +85,7 @@ export function readTurn(raw: unknown, catalog: Catalog): Turn {
       fromHistory: fit.basis === "history",
       evidence: text(fit.evidence, 500),
       // An exchange is offered only for the order just looked up, when it is the same shoe and still inside the window.
-      canExchange: !!order && order.withinReturnWindow === true && text(order.sku, 10) === fitItem.sku && current !== "" && current !== recommended,
+      canExchange: sameShoe && order.withinReturnWindow === true && current !== "" && current !== recommended,
     });
   } else if (order && order.found === true) {
     const orderItem = item(order.sku);
