@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import copy from "@/content/copy.json";
+import { AboutSteps, StepMark } from "@/components/about-steps";
 import { AskButton } from "@/components/ask-button";
 import { Arrow, Bolt, Cart, Code, Database, Globe, Lock, Medal, Shield, Speaker, Sparkle, Store, User } from "@/components/icons";
 
@@ -12,6 +13,8 @@ const SOURCE: Record<string, { icon: IconType; color: string }> = {
   web: { icon: Cart, color: "var(--c2)" },
   store: { icon: Store, color: "var(--c3)" },
 };
+const IN_SALESFORCE = new Set(["agent", "apex", "data", "crm"]);
+const STACK_LOGO: Record<string, string> = { data: "/images/brand/data-cloud.svg", agent: "/images/brand/agentforce.svg", apex: "/images/brand/platform.svg" };
 const ICON: Record<string, IconType> = { data: Database, agent: Sparkle, apex: Bolt, site: Globe, voice: Speaker, code: Code, lock: Lock, user: User, shield: Shield, shopper: User };
 
 const h2 = "text-2xl sm:text-3xl";
@@ -57,7 +60,7 @@ export default function About() {
           </ul>
           <Join />
           <div className="card flex flex-col items-center justify-center gap-2 bg-pine px-5 py-6 text-center text-pine-contrast">
-            <Database className="h-10 w-10" />
+            <Image src="/images/brand/data-cloud.svg" alt="" width={64} height={64} unoptimized className="h-14 w-14" />
             <p className="text-xl font-semibold">Data 360</p>
             <p className="text-[0.85rem]">{a.matchRule}</p>
           </div>
@@ -121,40 +124,28 @@ export default function About() {
         </figure>
       </section>
 
-      {/* The path of one question. */}
+      {/* The path of one question: an overview strip, then each step in detail. */}
       <section className={block}>
-        <h2 className={h2}>{a.flowHeading}</h2>
-        <ol className="mt-6 grid gap-3 lg:grid-cols-5 lg:gap-0">
-          {a.flow.map((step, i) => {
-            const Icon = ICON[step.key];
-            const inSalesforce = i >= 2;
-            return (
-              <li key={step.key} className="relative flex items-center gap-4 lg:flex-col lg:items-stretch lg:gap-0 lg:pr-6 lg:last:pr-0">
-                <div className={`card flex w-full items-center gap-3 px-4 py-4 lg:h-full lg:flex-col lg:items-start ${inSalesforce ? "border-pine" : ""}`}>
-                  <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-sm ${inSalesforce ? "bg-pine text-pine-contrast" : "bg-sunk"}`}>
-                    {step.key === "agent" ? <Image src="/images/logo.png" alt="" width={56} height={56} className="h-8 w-8 rounded-full bg-paper" /> : <Icon className="h-6 w-6" />}
-                  </span>
-                  <div>
-                    <p className="kicker">{`0${i + 1}`}</p>
-                    <h3 className="text-lg font-semibold">{step.title}</h3>
-                    <p className="mt-1 text-[0.9rem] leading-snug text-ink-soft">{step.note}</p>
-                  </div>
-                </div>
-                {i < a.flow.length - 1 && <Arrow className="absolute right-0.5 top-1/2 hidden h-5 w-5 -translate-y-1/2 lg:block" />}
-              </li>
-            );
-          })}
+        <h2 className={h2}>{a.overviewHeading}</h2>
+        <ol className="mt-6 flex flex-wrap items-stretch gap-y-3">
+          {a.flow.map((step, i) => (
+            <li key={step.key} className="flex items-center">
+              <div className={`flex h-full w-[7.2rem] flex-col items-center gap-2 rounded-sm border px-2 py-3 text-center ${IN_SALESFORCE.has(step.key) ? "border-pine" : "border-line"}`}>
+                <StepMark stepKey={step.key} />
+                <span className="text-[0.78rem] font-medium leading-tight">{step.where}</span>
+              </div>
+              {i < a.flow.length - 1 && <Arrow className="mx-1 h-4 w-4 shrink-0" />}
+            </li>
+          ))}
         </ol>
-        <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.9rem]">
-          <span className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-[2px] bg-pine" />
-            Inside Salesforce
-          </span>
-          <span className="flex items-center gap-2">
-            <Speaker className="h-4 w-4" />
-            {a.voiceNote}
-          </span>
-        </div>
+        <p className="mt-3 flex items-center gap-2 text-[0.9rem]">
+          <Image src="/images/brand/salesforce.svg" alt="Salesforce" width={92} height={64} unoptimized className="h-6 w-auto" />
+          <span className="h-3 w-3 rounded-[2px] border-[1.5px] border-pine" />
+          {a.insideSalesforce}
+        </p>
+
+        <h3 className="kicker mt-10">{a.stepsHeading}</h3>
+        <AboutSteps />
       </section>
 
       {/* Stack and safeguards as icon tiles. */}
@@ -165,7 +156,7 @@ export default function About() {
             const Icon = ICON[s.key];
             return (
               <li key={s.layer} className="border-b border-r border-line px-5 py-5">
-                <Icon className="h-7 w-7 text-pine" />
+                {STACK_LOGO[s.key] ? <Image src={STACK_LOGO[s.key]} alt="" width={64} height={64} unoptimized className="h-9 w-9" /> : <Icon className="h-9 w-9 p-1 text-pine" />}
                 <p className="kicker mt-3">{s.layer}</p>
                 <p className="mt-1 font-medium leading-snug">{s.tools}</p>
               </li>
@@ -200,6 +191,7 @@ export default function About() {
         </a>
       </div>
       <p className="mt-8 text-[0.9rem] text-ink-soft">{a.fictionalNote}</p>
+      <p className="mt-2 text-[0.8rem] text-ink-soft">{a.trademark}</p>
     </div>
   );
 }

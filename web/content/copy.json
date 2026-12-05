@@ -196,31 +196,47 @@
     "flow": [
       {
         "key": "shopper",
-        "title": "Shopper",
-        "note": "Asks Puddles by text or voice"
+        "title": "Shopper asks Puddles",
+        "where": "Browser",
+        "body": "The shopper types or speaks a question to Puddles, such as \"My Trail Runners are too tight.\" Spoken questions are turned into text by the browser's built-in speech recognition. The browser then sends only the message and which demo shopper is signed in, and it holds no Salesforce keys."
       },
       {
         "key": "site",
-        "title": "Website",
-        "note": "Next.js on Vercel adds who is signed in"
+        "title": "Server checks and signs in",
+        "where": "Vercel server",
+        "body": "The Next.js server checks the message, applies a per-visitor rate limit and daily cap, and looks up the customer id itself (Maya is C-10001), so the browser cannot name an arbitrary customer. It signs in through an External Client App with OAuth client credentials as a narrowly permissioned agent user, then opens an Agent API session holding the customer id."
       },
       {
         "key": "agent",
-        "title": "Agentforce",
-        "note": "Picks a topic and an action"
+        "title": "Agent routes the question",
+        "where": "Agentforce",
+        "body": "Written in Agent Script, the agent's router hands each question to one of three topics: fit and exchanges, order status, or loyalty, and politely turns away anything else. The customer id comes only from the session variable, so nothing typed in chat can change it and a shopper cannot see someone else's orders."
       },
       {
         "key": "apex",
-        "title": "Apex actions",
-        "note": "Apply the return policy"
+        "title": "Apex enforces the policy",
+        "where": "Apex",
+        "body": "Topics call Apex actions that read the customer snapshot, order status and fit recommendation, create exchanges and open support cases. The return policy is enforced in this code, not the prompt (30 days for Bronze, 45 for Silver, 90 for Gold with free express exchanges), so the agent cannot be talked past it. The actions have automated tests."
       },
       {
         "key": "data",
-        "title": "Data 360 + CRM",
-        "note": "Unified history in, exchange and case out"
+        "title": "Data 360 unifies records",
+        "where": "Data 360",
+        "body": "Each action asks Data 360, in about a tenth of a second, which records belong to this customer. An identity resolution rule matches four streams (loyalty members, web orders, store sales, returns) on email or phone, turning 1,936 source records into 399 unified customers. For Maya it links 1 loyalty record, 10 web orders and 2 phone-only store receipts."
+      },
+      {
+        "key": "crm",
+        "title": "Fit advice and exchange",
+        "where": "CRM",
+        "body": "With the history in hand, the fit action sees Maya keeps size 9 in the regular road shoe but swapped the waterproof hiker from 9 to 9.5 in a store, so it recommends 9.5. When she says yes, the action creates an exchange request and a case on her contact record, ordinary Salesforce records the service team sees."
+      },
+      {
+        "key": "voice",
+        "title": "Puddles answers aloud",
+        "where": "Back in the browser",
+        "body": "The answer comes back as text in about 5 to 8 seconds. Google Gemini text to speech reads it aloud in Puddles' voice, and the site offers two or three follow-up questions. If the voice service fails, the browser's built-in voice is used instead, so the reply is still spoken."
       }
     ],
-    "voiceNote": "Replies are read aloud by Google Gemini text to speech.",
     "stackHeading": "Tech stack",
     "stack": [
       {
@@ -274,7 +290,88 @@
     ],
     "repoLabel": "Source code on GitHub",
     "repoUrl": "https://github.com/william-wei-zhu/footwearforce-demo",
-    "fictionalNote": "The FootwearForce brand, its stores, its customers and all of the data on this site are fictional."
+    "fictionalNote": "The FootwearForce brand, its stores, its customers and all of the data on this site are fictional.",
+    "overviewHeading": "How a question is answered",
+    "stepsHeading": "Step by step",
+    "insideSalesforce": "Inside Salesforce",
+    "visuals": {
+      "question": "My Trail Runners are too tight",
+      "voiceInput": "Typed or spoken",
+      "request": [
+        "POST /api/agent",
+        "shopper: maya  →  customer_id: C-10001",
+        "OAuth client credentials  →  Agent API session"
+      ],
+      "topics": [
+        "Fit and exchanges",
+        "Order status",
+        "Loyalty"
+      ],
+      "offTopic": "Anything else is turned away",
+      "actions": [
+        "Get customer snapshot",
+        "Get order status",
+        "Get fit recommendation",
+        "Create exchange",
+        "Open support case"
+      ],
+      "windowTitle": "Return window by tier, in days",
+      "windows": [
+        {
+          "tier": "Bronze",
+          "days": 30
+        },
+        {
+          "tier": "Silver",
+          "days": 45
+        },
+        {
+          "tier": "Gold",
+          "days": 90
+        }
+      ],
+      "linked": [
+        {
+          "key": "loyalty",
+          "value": 1,
+          "label": "loyalty record"
+        },
+        {
+          "key": "web",
+          "value": 10,
+          "label": "web orders"
+        },
+        {
+          "key": "store",
+          "value": 2,
+          "label": "store receipts"
+        }
+      ],
+      "linkedResult": "1 unified profile, in about 0.1 s",
+      "records": [
+        {
+          "type": "Exchange request",
+          "lines": [
+            "Tidewater Trail, size 9 to 9.5",
+            "Express shipping, no fee"
+          ]
+        },
+        {
+          "type": "Case",
+          "lines": [
+            "Size exchange for Maya Chen",
+            "Visible to the service team"
+          ]
+        }
+      ],
+      "reply": "I recommend size 9.5, since you kept 9.5 in the Cedar Mid Hiker.",
+      "followUps": [
+        "Yes, please set it up",
+        "What will the exchange cost me?"
+      ],
+      "voiceBy": "Read aloud by Google Gemini"
+    },
+    "trademark": "Salesforce, Agentforce and Data 360 are trademarks of Salesforce, Inc., and their logos are used here only to name the products this demo is built on. This site is not affiliated with or endorsed by Salesforce."
   },
   "privacy": {
     "heading": "Privacy",
