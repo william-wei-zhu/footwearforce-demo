@@ -137,3 +137,35 @@ export function placeCard(hole: Box | null, card: Size, screen: Size): { left: n
   if (hole.top - GAP - card.height - EDGE >= 0) return { left: along, top: hole.top - GAP - card.height };
   return { left: maxLeft, top: maxTop };
 }
+
+/** A step's wording: its usual title and body, and the ones shown once the visitor has done what it asks. */
+export type StepWords = { title: string; body: string; flippedTitle?: string; flippedBody?: string; doneTitle?: string; doneBody?: string };
+export type WordsKind = "" | "flipped" | "done";
+
+/** Which of a step's wordings shows in a phase. While Puddles is answering, the card keeps the words it had. */
+export function wordsKind(phase: TourPhase, chat: ChatSignal, words: StepWords): WordsKind {
+  if (phase === "done" && words.doneTitle) return "done";
+  if ((phase === "flipped" || (phase === "waiting" && !chat.unified)) && words.flippedTitle) return "flipped";
+  return "";
+}
+
+export function wordsFor(words: StepWords, kind: WordsKind): { title: string; body: string } {
+  if (kind === "done") return { title: words.doneTitle ?? words.title, body: words.doneBody ?? words.body };
+  if (kind === "flipped") return { title: words.flippedTitle ?? words.title, body: words.flippedBody ?? words.body };
+  return { title: words.title, body: words.body };
+}
+
+/** The name of a card's recording, and the words it speaks: the title, then the body. */
+export const clipId = (id: string, kind: WordsKind) => (kind ? `${id}-${kind}` : id);
+export const narration = (card: { title: string; body: string }) => `${card.title}. ${card.body}`;
+
+/** Every card the tour can show, for scripts/tour-audio.mjs to record. */
+export function tourClips(steps: Record<string, StepWords>): { id: string; text: string }[] {
+  const out: { id: string; text: string }[] = [];
+  for (const [id, words] of Object.entries(steps)) {
+    out.push({ id: clipId(id, ""), text: narration(wordsFor(words, "")) });
+    if (words.flippedTitle) out.push({ id: clipId(id, "flipped"), text: narration(wordsFor(words, "flipped")) });
+    if (words.doneTitle) out.push({ id: clipId(id, "done"), text: narration(wordsFor(words, "done")) });
+  }
+  return out;
+}

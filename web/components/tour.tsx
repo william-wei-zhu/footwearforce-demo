@@ -4,12 +4,15 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import copy from "@/content/copy.json";
-import { Close } from "@/components/icons";
-import { Puddles, type Mood } from "@/components/puddles";
+import { Close, Speaker, SpeakerOff } from "@/components/icons";
+import { Puddles, useSpeaking, type Mood } from "@/components/puddles";
 import { actions, getState, useStore } from "@/lib/store";
-import { type Box, canUse, holeFor, phaseOf, placeCard, stepsFor, targetOf, type TourProduct } from "@/lib/tour";
+import { type Box, canUse, clipId, holeFor, narration, phaseOf, placeCard, stepsFor, type StepWords, targetOf, type TourProduct, wordsFor, wordsKind } from "@/lib/tour";
+import recordings from "@/lib/tour-audio.json";
+import { playClip, stopSpeech, unlock } from "@/lib/voice";
 
 const t = copy.tour;
+const CLIPS: Record<string, { file: string; text: string }> = recordings.clips;
 const LOGO: Record<TourProduct, string> = {
   salesforce: "/images/brand/salesforce.svg",
   agentforce: "/images/brand/agentforce.svg",
@@ -137,10 +140,27 @@ function Running() {
     return () => clearTimeout(timer);
   }, [index]);
 
-  const words = t.steps[step.id] as { title: string; body: string; flippedTitle?: string; flippedBody?: string; doneTitle?: string; doneBody?: string };
-  const title = (phase === "done" && words.doneTitle) || (phase === "flipped" && words.flippedTitle) || (phase === "waiting" && !chat.unified && words.flippedTitle) || words.title;
-  const body = (phase === "done" && words.doneBody) || (phase === "flipped" && words.flippedBody) || (phase === "waiting" && !chat.unified && words.flippedBody) || words.body;
-  const mood: Mood = first ? "wave" : phase === "waiting" ? "think" : phase === "done" || last ? "cheer" : "idle";
+  const words: StepWords = t.steps[step.id];
+  const kind = wordsKind(phase, chat, words);
+  const { title, body } = wordsFor(words, kind);
+
+  // Each card is read aloud from a recording made ahead of time (scripts/tour-audio.mjs), while
+  // read-aloud is on. A card whose words changed after it was recorded stays silent.
+  const voice = useStore((s) => s.voice);
+  const speaking = useSpeaking();
+  const clip = CLIPS[clipId(step.id, kind)];
+  const sound = voice && clip && clip.text === narration({ title, body }) ? `/audio/tour/${clip.file}` : null;
+  useEffect(() => {
+    if (!sound) return;
+    // A short pause, so the card is on screen before its first word.
+    const timer = setTimeout(() => playClip(sound), 350);
+    return () => {
+      clearTimeout(timer);
+      stopSpeech();
+    };
+  }, [sound]);
+
+  const mood: Mood = speaking ? "talk" : first ? "wave" : phase === "waiting" ? "think" : phase === "done" || last ? "cheer" : "idle";
 
   const hole = layout?.hole ?? null;
   const dim = "fixed z-[60] bg-[#08110c]/65";
@@ -180,6 +200,21 @@ function Running() {
             </p>
             <h2 className="mt-1 text-xl normal-case font-semibold leading-tight">{title}</h2>
           </div>
+          {clip && (
+            <button
+              type="button"
+              onClick={() => {
+                if (!voice) unlock();
+                actions.setVoice(!voice);
+              }}
+              aria-pressed={voice}
+              aria-label={voice ? t.soundOff : t.soundOn}
+              title={voice ? t.soundOff : t.soundOn}
+              className={`btn !min-h-9 !w-9 shrink-0 !px-0 ${voice ? "btn-primary" : "btn-secondary"}`}
+            >
+              {voice ? <Speaker className="h-4 w-4" /> : <SpeakerOff className="h-4 w-4" />}
+            </button>
+          )}
           <button type="button" onClick={end} aria-label={t.end} title={t.end} className="btn btn-secondary !min-h-9 !w-9 shrink-0 !px-0">
             <Close className="h-4 w-4" />
           </button>

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { canUse, holeFor, phaseOf, placeCard, QUIET_CHAT, stepsFor, targetOf } from "./tour.ts";
+import { readFileSync } from "node:fs";
+import { canUse, clipId, holeFor, narration, phaseOf, placeCard, QUIET_CHAT, stepsFor, targetOf, tourClips, wordsFor, wordsKind } from "./tour.ts";
 
 const screen = { width: 1440, height: 900 };
 const card = { width: 430, height: 300 };
@@ -69,4 +70,30 @@ test("with no room on any side the card takes the bottom right corner and stays 
   const small = { width: 360, height: 640 };
   const spot = placeCard({ left: 0, top: 0, width: 360, height: 640 }, { width: 336, height: 280 }, small);
   assert.ok(spot.left >= 12 && spot.left + 336 <= small.width - 12);
+});
+
+const copy = JSON.parse(readFileSync(new URL("../content/copy.json", import.meta.url), "utf8"));
+
+test("every step has wording, and every card has a recording name", () => {
+  for (const compact of [false, true]) for (const step of stepsFor(compact)) assert.ok(copy.tour.steps[step.id]?.title, step.id);
+  assert.deepEqual(
+    tourClips(copy.tour.steps).map((c) => c.id),
+    ["welcome", "chat", "ask", "ask-done", "switch", "switch-flipped", "switch-done", "profiles", "account", "insights", "about", "phoneChat"],
+  );
+});
+
+test("the card keeps the second question's words while Puddles answers it", () => {
+  const words = copy.tour.steps.switch;
+  const off = { ...QUIET_CHAT, answers: 1, unified: false };
+  assert.equal(wordsKind("flipped", off, words), "flipped");
+  assert.equal(wordsKind("waiting", { ...off, waiting: true }, words), "flipped");
+  assert.equal(wordsKind("waiting", { ...QUIET_CHAT, waiting: true }, copy.tour.steps.ask), "");
+  assert.equal(clipId("switch", "done"), "switch-done");
+  assert.equal(narration(wordsFor(words, "done")), `${words.doneTitle}. ${words.doneBody}`);
+});
+
+test("a recording is only used for the exact words it speaks", () => {
+  const list = JSON.parse(readFileSync(new URL("./tour-audio.json", import.meta.url), "utf8"));
+  const now = new Map(tourClips(copy.tour.steps).map((c) => [c.id, c.text]));
+  for (const id of Object.keys(list.clips)) assert.ok(now.has(id), `${id} is no longer a card`);
 });

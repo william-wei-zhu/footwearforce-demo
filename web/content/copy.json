@@ -628,6 +628,8 @@
   "tour": {
     "start": "Take the tour",
     "startShort": "Tour",
+    "soundOn": "Read the tour aloud",
+    "soundOff": "Stop reading the tour aloud",
     "begin": "Start the tour",
     "skip": "Not now",
     "back": "Back",

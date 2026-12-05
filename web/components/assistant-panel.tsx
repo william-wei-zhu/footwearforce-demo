@@ -72,7 +72,8 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
   // browser's own voice when it did not or when the generated voice fails.
   const say = useCallback(
     (text: string, pass?: string) => {
-      if (!speak) return;
+      // During the guided tour its own narration speaks, so the reply is shown without being read over it.
+      if (!speak || getState().tour.active) return;
       if (!pass) return speakInBrowserVoice(text);
       void speakReply(text, pass).then((played) => {
         if (!played) speakInBrowserVoice(text);

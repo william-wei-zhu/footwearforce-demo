@@ -61,6 +61,32 @@ export function stopSpeech() {
   setSpeaking(false);
 }
 
+/**
+ * Plays a saved recording, such as a card of the guided tour. Anything already being said stops
+ * first. Browsers refuse sound before the visitor's first tap or key press; then this stays silent.
+ */
+export function playClip(url: string) {
+  stopSpeech();
+  if (typeof Audio === "undefined") return;
+  const audio = new Audio(url);
+  const mine = {
+    stop: () => {
+      audio.pause();
+      audio.removeAttribute("src");
+    },
+  };
+  const over = () => {
+    if (current !== mine) return;
+    current = null;
+    setSpeaking(false);
+  };
+  audio.onplaying = () => current === mine && setSpeaking(true);
+  audio.onended = over;
+  audio.onerror = over;
+  current = mine;
+  audio.play().catch(over);
+}
+
 /** Speaks a reply. A newer one cuts this one off. Resolves true if any sound was played. */
 export async function speakReply(text: string, pass: string): Promise<boolean> {
   stopSpeech();

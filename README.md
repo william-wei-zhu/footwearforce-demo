@@ -40,7 +40,7 @@ Shoppers can also order in the chat, for example with "I'd like to order new tra
 
 ## What to look at on the live site
 
-A guided tour starts on a first visit and walks through the points below in about a minute: it highlights the chat, has you ask Maya's question with the unified profile on and then off, and then visits the Account, Insights and About pages. It can be restarted from the "Take the tour" button in the header or footer, or by opening https://footwearforce.space/?tour=1, which is a convenient link to share.
+A guided tour starts on a first visit and walks through the points below in about a minute: it highlights the chat, has you ask Maya's question with the unified profile on and then off, and then visits the Account, Insights and About pages. It can be restarted from the "Take the tour" button in the header or footer, or by opening https://footwearforce.space/?tour=1, which is a convenient link to share. Each card is read aloud from a recording made ahead of time in the same Gemini voice Puddles uses, so the narration costs nothing per visitor; a speaker button on the card turns it off.
 
 | Page | What it shows |
 | --- | --- |
@@ -119,7 +119,7 @@ All of the Salesforce calls use the same OAuth client credentials token.
 | --- | --- |
 | `salesforce/` | Salesforce DX project: the agent, Apex classes and tests, custom objects and fields, permission sets, org settings and the External Client App metadata. See `salesforce/README.md`. |
 | `data/` | `generate.mjs`, a seeded generator for the fictional source data, and its output in `data/out/`. |
-| `scripts/` | `load-crm.mjs` and `load-history.mjs`, which load the generated CSV files into a Salesforce org; `demo-reset.mjs`, which lists the records the assistant created during test chats and deletes them with `--apply` (`--org <alias>` picks the org, default `ff`); and `agent-evals.mjs`, the end-to-end agent checks described above. |
+| `scripts/` | `load-crm.mjs` and `load-history.mjs`, which load the generated CSV files into a Salesforce org; `demo-reset.mjs`, which lists the records the assistant created during test chats and deletes them with `--apply` (`--org <alias>` picks the org, default `ff`); and `agent-evals.mjs`, the end-to-end agent checks described above. `tour-audio.mjs` records the guided tour's narration with Gemini text to speech into `web/public/audio/tour/` (run it with `GEMINI_API_KEY` set after changing the tour's wording, and commit the files). |
 | `web/` | The storefront: Next.js 16, React 19 and Tailwind 4, deployed on Vercel. See `web/README.md`. |
 
 The files most worth reading:
