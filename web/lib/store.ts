@@ -15,6 +15,8 @@ type State = {
   assistantOpen: boolean;
   pendingQuestion: string | null;
   sideWidth: number;
+  /** Read Puddles' replies aloud. On unless the visitor turned it off. */
+  voice: boolean;
 };
 
 export const SIDE_DEFAULT = 440;
@@ -28,6 +30,7 @@ const initial: State = {
   assistantOpen: false,
   pendingQuestion: null,
   sideWidth: SIDE_DEFAULT,
+  voice: true,
 };
 
 let state = initial;
@@ -77,7 +80,9 @@ export const actions = {
     let sideWidth = state.sideWidth;
     // On wide screens the assistant starts open, unless the visitor closed it on an earlier visit.
     let assistantOpen = state.assistantOpen;
+    let voice = state.voice;
     try {
+      voice = localStorage.getItem("ff-voice") !== "off";
       assistantOpen = assistantOpen || (window.innerWidth >= 1024 && localStorage.getItem("ff-assistant") !== "closed");
       const s = localStorage.getItem("ff-shopper");
       if (isShopperKey(s)) shopper = s;
@@ -88,7 +93,7 @@ export const actions = {
     } catch {
       // Keep the defaults.
     }
-    set({ hydrated: true, shopper, theme, sideWidth, assistantOpen });
+    set({ hydrated: true, shopper, theme, sideWidth, assistantOpen, voice });
   },
   setShopper(shopper: ShopperKey) {
     save("ff-shopper", shopper);
@@ -111,6 +116,10 @@ export const actions = {
     const q = state.pendingQuestion;
     if (q) set({ pendingQuestion: null });
     return q;
+  },
+  setVoice(voice: boolean) {
+    save("ff-voice", voice ? "on" : "off");
+    set({ voice });
   },
   setSideWidth(w: number, persist = true) {
     const sideWidth = clampSide(w);

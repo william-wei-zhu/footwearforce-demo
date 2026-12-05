@@ -103,8 +103,7 @@
     "examples": [
       "My Trail Runners are too tight",
       "Where is my latest order?",
-      "How long do I have to return something?",
-      "Can I exchange my shoes for a bigger size?"
+      "How long do I have to return something?"
     ],
     "placeholder": "Type your question",
     "send": "Send",
@@ -121,7 +120,8 @@
     "signedInAs": "Signed in as",
     "switchShopper": "Switch demo shopper",
     "name": "Puddles",
-    "role": "Shopping assistant"
+    "role": "Shopping assistant",
+    "followUps": "Suggested follow-up questions"
   },
   "account": {
     "heading": "Your account",

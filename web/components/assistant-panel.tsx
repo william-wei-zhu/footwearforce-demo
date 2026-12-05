@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import copy from "@/content/copy.json";
+import { followUps } from "@/lib/suggest";
 import { speakReply, stopSpeech, unlock } from "@/lib/voice";
 import Image from "next/image";
 import { Close, Mic, Send, Speaker, SpeakerOff } from "@/components/icons";
@@ -48,7 +49,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
   const [lastQuestion, setLastQuestion] = useState("");
   const [listening, setListening] = useState(false);
   const [micNote, setMicNote] = useState(false);
-  const [speak, setSpeak] = useState(false);
+  const speak = useStore((s) => s.voice);
 
   const nextId = useRef(1);
   const sessionId = useRef<string | null>(null);
@@ -78,6 +79,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
     async (raw: string) => {
       const text = raw.replace(/\s+/g, " ").trim();
       if (!text || waiting) return;
+      if (speak) unlock(); // sound may only start from a tap or key press, and asking is one
       setProblem(null);
       setLastQuestion(text);
       setDraft("");
@@ -107,7 +109,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
         setWaiting(false);
       }
     },
-    [say, shopperKey, waiting],
+    [say, speak, shopperKey, waiting],
   );
 
   // Opened from a button that carries a question: send it.
@@ -185,6 +187,16 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
     }
   };
 
+  // Offered under the latest reply only, and not while a new answer is on its way.
+  const last = messages[messages.length - 1];
+  const suggestions =
+    last?.from === "assistant" && !waiting && !problem
+      ? followUps(
+          last.text,
+          messages.filter((m) => m.from === "shopper").map((m) => m.text),
+        )
+      : [];
+
   const problemText = problem === "not_connected" ? copy.assistant.notConnected : problem === "busy" ? copy.assistant.busy : copy.assistant.error;
 
   return (
@@ -221,7 +233,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
             } else {
               unlock(); // sound may only start from a tap
             }
-            setSpeak(!speak);
+            actions.setVoice(!speak);
           }}
           aria-pressed={speak}
           aria-label={speak ? copy.assistant.speakOff : copy.assistant.speakOn}
@@ -256,14 +268,31 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
           </ul>
         )}
 
-        {messages.map((m) => (
-          <p
-            key={m.id}
-            className={`rise max-w-[88%] whitespace-pre-wrap rounded-sm px-4 py-3 ${m.from === "shopper" ? "ml-auto bg-pine text-pine-contrast" : "bg-sunk"}`}
-          >
-            {m.text}
-          </p>
-        ))}
+        {messages.map((m) =>
+          m.from === "shopper" ? (
+            <div key={m.id} className="rise flex items-end justify-end gap-2">
+              <p className="max-w-[80%] whitespace-pre-wrap rounded-sm bg-pine px-4 py-3 text-pine-contrast">{m.text}</p>
+              <Image src={`/images/shopper-${shopperKey}.jpg`} alt={shopper.first_name} width={72} height={72} className="h-9 w-9 shrink-0 rounded-full object-cover" />
+            </div>
+          ) : (
+            <div key={m.id} className="rise flex items-end gap-2">
+              <Image src="/images/logo.png" alt={copy.assistant.name} width={72} height={72} className="h-9 w-9 shrink-0 rounded-full bg-sunk" />
+              <p className="max-w-[80%] whitespace-pre-wrap rounded-sm bg-sunk px-4 py-3">{m.text}</p>
+            </div>
+          ),
+        )}
+
+        {suggestions.length > 0 && (
+          <ul className="flex flex-wrap gap-2 pl-11" aria-label={copy.assistant.followUps}>
+            {suggestions.map((q) => (
+              <li key={q}>
+                <button type="button" onClick={() => void ask(q)} className="cursor-pointer rounded-sm border border-line px-3 py-1.5 text-left text-[0.9rem] hover:border-ink">
+                  {q}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
 
         {waiting && (
           <p role="status" className="flex w-fit items-center gap-2 rounded-sm bg-sunk px-4 py-3">

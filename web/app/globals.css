@@ -10,7 +10,7 @@
   --sunk: #f3f4f0;
   --ink: #101814;
   --ink-soft: #47524b;
-  --line: #dcdfd7;
+  --line: #2b3630;
   --pine: #0e4a33;
   --pine-contrast: #ffffff;
   --sun: #ffd21f;
@@ -26,7 +26,7 @@
   --sunk: #18261e;
   --ink: #f3f5ef;
   --ink-soft: #bccabf;
-  --line: #2e4136;
+  --line: #8ea596;
   --pine: #ffd21f;
   --pine-contrast: #101814;
   --sun: #ffd21f;
@@ -88,7 +88,7 @@
 /* One card style and two button styles for the whole site: flat, square, hairline. */
 @utility card {
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--line);
   border-radius: 0.25rem;
 }
 
@@ -100,7 +100,7 @@
   min-height: 2.75rem;
   padding: 0.55rem 1.4rem;
   border-radius: 0.2rem;
-  border: 1px solid var(--ink);
+  border: 1.5px solid var(--ink);
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.08em;
