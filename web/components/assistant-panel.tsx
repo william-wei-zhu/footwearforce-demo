@@ -244,6 +244,9 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
         <div className="mr-auto min-w-0">
           <h2 className="text-xl normal-case font-semibold leading-tight">{copy.assistant.name}</h2>
           <p className="truncate text-[0.85rem] leading-tight text-ink-soft">{copy.assistant.role}</p>
+          <div className="mt-1.5">
+            <ShopperSelect small />
+          </div>
         </div>
         <button
           type="button"
@@ -265,10 +268,6 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
         <button type="button" onClick={() => actions.closeAssistant()} aria-label={`Close ${copy.assistant.name}`} className="btn btn-secondary !min-h-11 !w-11 !px-0">
           <Close />
         </button>
-      </div>
-
-      <div className="border-b border-line bg-sunk px-4 py-2">
-        <ShopperSelect />
       </div>
 
       <div ref={scroller} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
