@@ -38,11 +38,12 @@ type Row = { label: string; value: number; text: string; sub?: string; color?: s
 /** Horizontal bars on one scale, each labelled with its value. */
 function Bars({ rows, max }: { rows: Row[]; max: number }) {
   return (
-    <div className="grid grid-cols-[minmax(6.5rem,max-content)_1fr_max-content] items-center gap-x-3 gap-y-2 text-[0.92rem]">
+    <div className="grid gap-x-3 gap-y-3 text-[0.92rem] sm:grid-cols-[minmax(6.5rem,max-content)_1fr_max-content] sm:items-center sm:gap-y-2">
       {rows.map((r) => (
-        <div key={r.label} className="contents">
+        // On a phone the label and its value share a line and the bar runs the full width under them.
+        <div key={r.label} className="grid grid-cols-[1fr_max-content] items-baseline gap-x-3 gap-y-1 sm:contents">
           <span>{r.label}</span>
-          <span className="h-[22px]">
+          <span className="col-span-2 row-start-2 h-[18px] sm:col-span-1 sm:row-start-auto sm:h-[22px]">
             <span title={r.tip ?? `${r.label}: ${r.text}`} className="block h-full min-w-[2px] rounded-r-[4px] hover:opacity-85" style={{ width: `${(r.value / max) * 100}%`, background: r.color ?? "var(--pine)" }} />
           </span>
           <span className="text-right font-semibold tabular-nums">
@@ -158,8 +159,8 @@ async function Dashboard() {
           ))}
         </ul>
         <div className="overflow-x-auto">
-          <div className="min-w-[35rem] pt-2">
-            <div className="relative ml-10 grid h-[220px] auto-cols-fr grid-flow-col items-end gap-1.5 border-b-[1.5px] border-line">
+          <div className="pt-2 sm:min-w-[35rem]">
+            <div className="relative ml-10 grid h-[220px] auto-cols-fr grid-flow-col items-end gap-[3px] sm:gap-1.5 border-b-[1.5px] border-line">
               {grid.map((g) => (
                 <div key={g} className="pointer-events-none absolute -left-10 right-0 border-t border-line/20 text-[0.72rem] leading-none text-ink-soft" style={{ bottom: `${(g / top) * 100}%` }}>
                   <span className="absolute left-0 -top-[0.45em] bg-surface pr-1">{`$${Math.round(g / 1000)}k`}</span>
@@ -173,9 +174,13 @@ async function Dashboard() {
                 </div>
               ))}
             </div>
-            <div className="ml-10 mt-1.5 grid auto-cols-fr grid-flow-col gap-1.5 text-center text-[0.72rem] text-ink-soft">
+            <div className="ml-10 mt-1.5 grid auto-cols-fr grid-flow-col gap-[3px] text-center text-[0.72rem] text-ink-soft sm:gap-1.5">
               {d.quarters.map((q, i) => (
-                <span key={q.q}>{i === 0 || q.q.endsWith("Q1") ? q.q : q.q.slice(5)}</span>
+                // A phone has room for the year only, under each first quarter.
+                <span key={q.q} className="whitespace-nowrap">
+                  <span className="hidden sm:inline">{i === 0 || q.q.endsWith("Q1") ? q.q : q.q.slice(5)}</span>
+                  <span className="sm:hidden">{q.q.endsWith("Q1") ? q.q.slice(0, 4) : ""}</span>
+                </span>
               ))}
             </div>
           </div>
