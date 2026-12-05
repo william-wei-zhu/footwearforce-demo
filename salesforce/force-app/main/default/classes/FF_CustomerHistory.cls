@@ -1,11 +1,15 @@
 /**
  * One shopper's full history: the loyalty record, website orders, store purchases and returns.
  *
- * This is the only class that knows where the history comes from. Today it joins the records in
- * Apex: website orders by email, store purchases by phone (the stores know Maya only as "M. Chen"
- * plus a phone number). Once Data 360 has unified the same sources, load() switches to reading the
- * unified profile and nothing else in the agent has to change. Every answer carries `source`, so a
- * presenter can always say truthfully where the data came from.
+ * This is the only class that knows where the history comes from. Data 360 decides which records
+ * belong to the shopper: its identity resolution ruleset (match on email or phone) links the loyalty
+ * record, the website orders and the store receipts into one unified profile. That is how the two
+ * store receipts for "M. Chen", which carry only a phone number, are found for Maya. load() asks
+ * Data 360 for the linked source records, then reads their details.
+ *
+ * If Data 360 cannot be reached, or has not linked the shopper yet, load() falls back to joining
+ * the same records in Apex on email and phone. Every answer carries `source`, which says which of
+ * the two happened, so a presenter can always say truthfully where the data came from.
  *
  * Runs without sharing because the agent's own user has no access to these records.
  */
@@ -35,7 +39,11 @@ public without sharing class FF_CustomerHistory {
         'FF-MS' => new Product('FF-MS', 'Merino Trail Socks 3-Pack', 'Accessories', false, false)
     };
 
-    public static final String SOURCE_CRM = 'Salesforce records joined in Apex on email and phone (Data 360 unified profile not connected yet)';
+    public static final String SOURCE_DATA360 = 'Data 360 unified profile (identity resolution on email and phone)';
+    public static final String SOURCE_CRM = 'Salesforce records joined in Apex on email and phone (Data 360 was not available for this request)';
+    // Lets tests stand in for Data 360, which cannot be queried from a test.
+    @TestVisible
+    private static Map<String, Set<Id>> testLinks;
 
     public class Purchase {
         public String id;
@@ -91,39 +99,51 @@ public without sharing class FF_CustomerHistory {
         }
         Profile p = new Profile();
         p.contact = found[0];
-        p.source = SOURCE_CRM;
-        String email = p.contact.Email;
-        String phone = p.contact.Phone;
-
         Map<String, Purchase> byId = new Map<String, Purchase>();
-        if (String.isNotBlank(email)) {
-            for (Web_Order__c o : [
+        Map<String, Set<Id>> linked = unifiedLinks(p.contact.Id);
+        List<Web_Order__c> orders;
+        List<Store_Sale__c> sales;
+        if (linked != null) {
+            p.source = SOURCE_DATA360;
+            Set<Id> orderIds = linked.get('Web_Order__c');
+            Set<Id> saleIds = linked.get('Store_Sale__c');
+            orders = [
                 SELECT Order_Id__c, Order_Date__c, Delivered_Date__c, SKU__c, Product_Name__c, Size__c, Unit_Price__c, Status__c
                 FROM Web_Order__c
-                WHERE Email__c = :email
-            ]) {
-                Purchase x = new Purchase();
-                x.id = o.Order_Id__c;
-                x.channel = 'Website';
-                x.purchaseDate = o.Order_Date__c;
-                x.deliveredDate = o.Delivered_Date__c;
-                x.sku = o.SKU__c;
-                x.productName = o.Product_Name__c;
-                x.size = o.Size__c;
-                x.price = o.Unit_Price__c;
-                x.status = o.Status__c;
-                byId.put(x.id, x);
-                p.webCount++;
-            }
+                WHERE Id IN :orderIds
+            ];
+            sales = [SELECT Txn_Id__c, Txn_Date__c, Store_City__c, SKU__c, Product_Name__c, Size__c, Unit_Price__c FROM Store_Sale__c WHERE Id IN :saleIds];
+        } else {
+            p.source = SOURCE_CRM;
+            // A blank phone or email must never match the many rows that also have none.
+            String phoneKey = String.isBlank(p.contact.Phone) ? '\u0000' : p.contact.Phone;
+            String emailKey = String.isBlank(p.contact.Email) ? '\u0000' : p.contact.Email;
+            orders = [
+                SELECT Order_Id__c, Order_Date__c, Delivered_Date__c, SKU__c, Product_Name__c, Size__c, Unit_Price__c, Status__c
+                FROM Web_Order__c
+                WHERE Email__c = :emailKey
+            ];
+            sales = [
+                SELECT Txn_Id__c, Txn_Date__c, Store_City__c, SKU__c, Product_Name__c, Size__c, Unit_Price__c
+                FROM Store_Sale__c
+                WHERE Phone__c = :phoneKey OR Email__c = :emailKey
+            ];
         }
-        // A blank phone or email must never match the many store rows that also have none.
-        String phoneKey = String.isBlank(phone) ? '\u0000' : phone;
-        String emailKey = String.isBlank(email) ? '\u0000' : email;
-        for (Store_Sale__c s : [
-            SELECT Txn_Id__c, Txn_Date__c, Store_City__c, SKU__c, Product_Name__c, Size__c, Unit_Price__c
-            FROM Store_Sale__c
-            WHERE Phone__c = :phoneKey OR Email__c = :emailKey
-        ]) {
+        for (Web_Order__c o : orders) {
+            Purchase x = new Purchase();
+            x.id = o.Order_Id__c;
+            x.channel = 'Website';
+            x.purchaseDate = o.Order_Date__c;
+            x.deliveredDate = o.Delivered_Date__c;
+            x.sku = o.SKU__c;
+            x.productName = o.Product_Name__c;
+            x.size = o.Size__c;
+            x.price = o.Unit_Price__c;
+            x.status = o.Status__c;
+            byId.put(x.id, x);
+            p.webCount++;
+        }
+        for (Store_Sale__c s : sales) {
             Purchase x = new Purchase();
             x.id = s.Txn_Id__c;
             x.channel = 'Store';
@@ -150,6 +170,38 @@ public without sharing class FF_CustomerHistory {
         }
         p.purchases = newestFirst(byId.values());
         return p;
+    }
+
+    /**
+     * The source records Data 360 has linked to this contact's unified profile, grouped by source
+     * object. Null when Data 360 cannot answer or has not linked the contact.
+     */
+    private static Map<String, Set<Id>> unifiedLinks(Id contactId) {
+        if (Test.isRunningTest()) {
+            return testLinks;
+        }
+        try {
+            ConnectApi.QuerySqlInput q = new ConnectApi.QuerySqlInput();
+            q.sql =
+                'SELECT l2.SourceRecordId__c, l2.ssot__DataSourceObjectId__c ' +
+                'FROM UnifiedLinkssotIndividualFf__dlm l1 ' +
+                'JOIN UnifiedLinkssotIndividualFf__dlm l2 ON l1.UnifiedRecordId__c = l2.UnifiedRecordId__c ' +
+                'WHERE l1.SourceRecordId__c = \'' + String.escapeSingleQuotes(String.valueOf(contactId)) + '\'';
+            ConnectApi.QuerySqlOutput out = ConnectApi.CdpQuery.querySql(q, 'default');
+            Map<String, Set<Id>> links = new Map<String, Set<Id>>{ 'Web_Order__c' => new Set<Id>(), 'Store_Sale__c' => new Set<Id>() };
+            Boolean sawContact = false;
+            for (ConnectApi.QuerySqlRow r : out.dataRows) {
+                String sourceObject = String.valueOf(r.row[1]);
+                sawContact = sawContact || sourceObject == 'Contact';
+                if (links.containsKey(sourceObject)) {
+                    links.get(sourceObject).add((Id) String.valueOf(r.row[0]));
+                }
+            }
+            return sawContact ? links : null;
+        } catch (Exception e) {
+            System.debug(LoggingLevel.WARN, 'Data 360 lookup failed, using the Apex join: ' + e.getMessage());
+            return null;
+        }
     }
 
     private static List<Purchase> newestFirst(List<Purchase> items) {

@@ -54,6 +54,22 @@ private class FF_AgentActionsTest {
     }
 
     @IsTest
+    static void usesTheRecordsData360Linked() {
+        // Data 360 says only one web order and one store receipt belong to Maya.
+        FF_CustomerHistory.testLinks = new Map<String, Set<Id>>{
+            'Web_Order__c' => new Map<Id, Web_Order__c>([SELECT Id FROM Web_Order__c WHERE Order_Id__c = 'W-3']).keySet(),
+            'Store_Sale__c' => new Map<Id, Store_Sale__c>([SELECT Id FROM Store_Sale__c WHERE Txn_Id__c = 'P-2']).keySet()
+        };
+        FF_CustomerHistory.Profile p = FF_CustomerHistory.load('C-1');
+        Assert.areEqual(FF_CustomerHistory.SOURCE_DATA360, p.source);
+        Assert.areEqual(1, p.webCount);
+        Assert.areEqual(1, p.storeCount);
+
+        FF_CustomerHistory.testLinks = null;
+        Assert.areEqual(FF_CustomerHistory.SOURCE_CRM, FF_CustomerHistory.load('C-1').source, 'falls back to the Apex join when Data 360 has no answer');
+    }
+
+    @IsTest
     static void fitUsesTheOtherWaterproofShoe() {
         FF_GetFitRecommendation.Request req = new FF_GetFitRecommendation.Request();
         req.customerId = 'C-1';
