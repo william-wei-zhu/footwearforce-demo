@@ -8,7 +8,7 @@ public without sharing class FF_GetOrderStatus {
             Response r = new Response();
             r.found = false;
             try {
-                FF_CustomerHistory.Profile p = FF_CustomerHistory.load(req.customerId);
+                FF_CustomerHistory.Profile p = FF_CustomerHistory.load(req.customerId, req.profileMode);
                 r.firstName = p.firstName();
                 FF_CustomerHistory.Purchase o = FF_CustomerHistory.findWebOrder(p, req.orderOrProduct);
                 if (o == null) {
@@ -50,6 +50,8 @@ public without sharing class FF_GetOrderStatus {
         public String customerId;
         @InvocableVariable(description='A one-time key the storefront sets for each message, used to record what this action did. Never taken from the conversation.')
         public String turnKey;
+        @InvocableVariable(description='Which data the shopper\'s history is read from: unified (the default) or web_only. Set by the storefront, never taken from the conversation.')
+        public String profileMode;
         @InvocableVariable(description='An order id such as WEB-50010, or the shopper\'s own words for the product such as "trail runners". Leave empty for the most recent order.')
         public String orderOrProduct;
     }

@@ -7,7 +7,7 @@ public without sharing class FF_GetFitRecommendation {
             Long startedAt = System.currentTimeMillis();
             Response r = new Response();
             try {
-                FF_CustomerHistory.Profile p = FF_CustomerHistory.load(req.customerId);
+                FF_CustomerHistory.Profile p = FF_CustomerHistory.load(req.customerId, req.profileMode);
                 FF_CustomerHistory.Product target = FF_CustomerHistory.findProduct(req.product);
                 if (target == null || !target.sized) {
                     r.recommendedSize = '';
@@ -39,6 +39,8 @@ public without sharing class FF_GetFitRecommendation {
         public String customerId;
         @InvocableVariable(description='A one-time key the storefront sets for each message, used to record what this action did. Never taken from the conversation.')
         public String turnKey;
+        @InvocableVariable(description='Which data the shopper\'s history is read from: unified (the default) or web_only. Set by the storefront, never taken from the conversation.')
+        public String profileMode;
         @InvocableVariable(required=true description='The product name, SKU, or the shopper\'s own words for it such as "trail runners".')
         public String product;
         @InvocableVariable(description='The size the shopper has now in this product, if known, for example 9.')

@@ -19,7 +19,7 @@ A demo exploring Salesforce Data 360 and Agentforce. Fictional brand: FootwearFo
 ## The story the demo must tell
 
 1. Three sources (CRM loyalty members, web orders, store sales) become one profile in Data 360. Maya Chen is "M. Chen" with only a phone number in store data.
-2. Maya (Gold) says her Tidewater Trail in size 9 is too tight. The agent sees she keeps a 9 in the Rainline Road but exchanged the waterproof Cedar Mid Hiker from 9 to 9.5, recommends 9.5 and creates a free exchange.
+2. Maya (Gold) says her Tidewater Trail in size 9 is too tight. The agent sees she keeps a 9 in the Rainline Road but in a store returned the waterproof Cedar Mid Hiker in 9.5 as too small and kept a 10, recommends 10 and creates a free exchange. With the chat panel's "Data 360 unified profile" switch off, the actions read website orders only and the advice is 9.5 by rule of thumb.
 3. Jordan (Bronze, order 47 days old) says the same thing and gets the out-of-window answer.
 4. The exchange and case appear on Maya's record in Salesforce.
 
@@ -77,3 +77,4 @@ A demo exploring Salesforce Data 360 and Agentforce. Fictional brand: FootwearFo
 - Apex is case-insensitive: a parameter `key` shadowed a constant `KEY`. Name them apart.
 - Vercel preview deployments have no Salesforce keys (production only) and sit behind Vercel sign-in, so the chat answers "not connected" there.
 - The Vercel MCP returns 403 for this team; use the Vercel CLI with `--scope` and `--project footwearforce`.
+- 2026-12-05: "Data 360 unified profile" switch in the chat panel. Agent v10 has an External variable `profile_mode` (`unified` or `web_only`), set by the storefront at session start and passed to the seven actions that read history; `FF_CustomerHistory.load(customerId, mode)` reads only the contact's website orders in `web_only`. Flipping the switch starts a new session and keeps earlier answers on screen. Maya's two Seattle store receipts were changed (org, `data/generate.mjs`, CSVs) to "returned 9.5, kept 10" so the two modes give different sizes: 10 unified, 9.5 from website orders alone. Agent variable descriptions are limited to 255 characters; longer ones fail at publish.

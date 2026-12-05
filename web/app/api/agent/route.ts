@@ -30,7 +30,7 @@ export async function POST(request: Request) {
   } catch {
     return json(400, { code: "invalid" });
   }
-  const { message, shopper, sessionId } = (body ?? {}) as { message?: unknown; shopper?: unknown; sessionId?: unknown };
+  const { message, shopper, sessionId, profile } = (body ?? {}) as { message?: unknown; shopper?: unknown; sessionId?: unknown; profile?: unknown };
   const text = cleanMessage(message);
   if (!text || !isShopperKey(shopper)) return json(400, { code: "invalid" });
 
@@ -44,9 +44,12 @@ export async function POST(request: Request) {
   // The shopper's customer id comes from the server's own list, keyed by the persona, so the browser
   // cannot name an arbitrary customer.
   const customerId = shopperByKey(shopper).customer_id;
+  // The demo's switch: with the unified profile off, the actions read website orders only. It is
+  // fixed when a session starts, so the panel starts a new session whenever it is flipped.
+  const profileMode = profile === "web_only" ? "web_only" : "unified";
   const known = typeof sessionId === "string" && SESSION_ID.test(sessionId) ? sessionId : null;
   try {
-    let session = known ?? (await startSession(config, customerId));
+    let session = known ?? (await startSession(config, customerId, profileMode));
     // A fresh key for this message. The agent's actions note what they did under it, and it never
     // leaves the server.
     const turnKey = crypto.randomUUID();
@@ -57,7 +60,7 @@ export async function POST(request: Request) {
     } catch (e) {
       // A session the agent no longer knows (it timed out) is replaced once with a new one.
       if (!known || !(e instanceof AgentError) || e.status < 400 || e.status >= 500) throw e;
-      session = await startSession(config, customerId);
+      session = await startSession(config, customerId, profileMode);
       reply = await sendMessage(config, session, text, turnKey);
     }
     const ms = Date.now() - started;

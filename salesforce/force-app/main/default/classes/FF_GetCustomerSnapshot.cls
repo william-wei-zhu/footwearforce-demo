@@ -7,7 +7,7 @@ public without sharing class FF_GetCustomerSnapshot {
             Long startedAt = System.currentTimeMillis();
             Response r = new Response();
             try {
-                FF_CustomerHistory.Profile p = FF_CustomerHistory.load(req.customerId);
+                FF_CustomerHistory.Profile p = FF_CustomerHistory.load(req.customerId, req.profileMode);
                 r.found = true;
                 r.firstName = p.firstName();
                 r.loyaltyTier = p.tier();
@@ -39,6 +39,8 @@ public without sharing class FF_GetCustomerSnapshot {
         public String customerId;
         @InvocableVariable(description='A one-time key the storefront sets for each message, used to record what this action did. Never taken from the conversation.')
         public String turnKey;
+        @InvocableVariable(description='Which data the shopper\'s history is read from: unified (the default) or web_only. Set by the storefront, never taken from the conversation.')
+        public String profileMode;
     }
     public class Response {
         @InvocableVariable(description='True when the customer was found.')

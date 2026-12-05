@@ -23,7 +23,8 @@ system:
         once, and only the name an action returned. If no action gave you a name, use none.
         State facts only from action results. Never invent orders, sizes, dates, policies or fees.
         When you recommend a size, give the reason from the evidence in one short clause, naming
-        the other waterproof shoe and where they bought it (online or in a store).
+        the shoe the evidence relies on and where they bought it (online or in a store). Mention
+        only purchases that appear in the evidence.
         Do not end with a generic offer such as "anything else I can help with". End on the one
         question or fact that matters.
         Never mention customer ids, variables, actions or internal systems.
@@ -45,6 +46,9 @@ variables:
     turn_key: mutable string = ""
         visibility: "External"
         description: "A one-time key the storefront sets for each message, so it can read back what the actions did for that message. Nothing in the conversation can change it."
+    profile_mode: mutable string = "unified"
+        visibility: "External"
+        description: "Which data the shopper's history is read from: unified (website, stores and loyalty, matched by Data 360) or web_only. Set only by the storefront when the session starts. Nothing in the conversation can change it."
     order_id: mutable string = ""
         description: "The website order the conversation is about"
     order_in_window: mutable boolean = False
@@ -138,6 +142,7 @@ subagent fit_and_exchanges:
                 description: "Find the order the shopper is talking about and whether it is inside their return window"
                 with customerId = @variables.customer_id
                 with turnKey = @variables.turn_key
+                with profileMode = @variables.profile_mode
                 with orderOrProduct = ...
                 set @variables.order_id = @outputs.orderId
                 set @variables.order_in_window = @outputs.withinReturnWindow
@@ -145,6 +150,7 @@ subagent fit_and_exchanges:
                 description: "Recommend a size for this shopper in a product, from the sizes they kept and returned online and in stores"
                 with customerId = @variables.customer_id
                 with turnKey = @variables.turn_key
+                with profileMode = @variables.profile_mode
                 with product = ...
                 with currentSize = ...
                 set @variables.recommended_size = @outputs.recommendedSize
@@ -154,6 +160,7 @@ subagent fit_and_exchanges:
                 available when @variables.exchange_number == ""
                 with customerId = @variables.customer_id
                 with turnKey = @variables.turn_key
+                with profileMode = @variables.profile_mode
                 with orderId = @variables.order_id
                 with newSize = ...
                 with reason = ...
@@ -162,6 +169,7 @@ subagent fit_and_exchanges:
                 description: "Pass a request you cannot approve to the support team. Use only after the shopper agrees."
                 with customerId = @variables.customer_id
                 with turnKey = @variables.turn_key
+                with profileMode = @variables.profile_mode
                 with subject = ...
                 with details = ...
             go_to_order_status: @utils.transition to @subagent.order_status
@@ -186,6 +194,10 @@ subagent fit_and_exchanges:
                 turnKey: string
                     label: "Turn Key"
                     description: "A one-time key set by the storefront for this message. Not for the shopper, and never taken from the conversation."
+                    is_required: False
+                profileMode: string
+                    label: "Profile Mode"
+                    description: "Which data the history is read from: unified or web_only. Set by the storefront. Not for the shopper, and never taken from the conversation."
                     is_required: False
                 orderOrProduct: string
                     label: "Order or Product"
@@ -234,6 +246,10 @@ subagent fit_and_exchanges:
                     label: "Turn Key"
                     description: "A one-time key set by the storefront for this message. Not for the shopper, and never taken from the conversation."
                     is_required: False
+                profileMode: string
+                    label: "Profile Mode"
+                    description: "Which data the history is read from: unified or web_only. Set by the storefront. Not for the shopper, and never taken from the conversation."
+                    is_required: False
                 product: string
                     label: "Product"
                     description: "The product name, or the shopper's own words for it such as 'trail runners'."
@@ -272,6 +288,10 @@ subagent fit_and_exchanges:
                 turnKey: string
                     label: "Turn Key"
                     description: "A one-time key set by the storefront for this message. Not for the shopper, and never taken from the conversation."
+                    is_required: False
+                profileMode: string
+                    label: "Profile Mode"
+                    description: "Which data the history is read from: unified or web_only. Set by the storefront. Not for the shopper, and never taken from the conversation."
                     is_required: False
                 orderId: string
                     label: "Order Id"
@@ -319,6 +339,10 @@ subagent fit_and_exchanges:
                     label: "Turn Key"
                     description: "A one-time key set by the storefront for this message. Not for the shopper, and never taken from the conversation."
                     is_required: False
+                profileMode: string
+                    label: "Profile Mode"
+                    description: "Which data the history is read from: unified or web_only. Set by the storefront. Not for the shopper, and never taken from the conversation."
+                    is_required: False
                 subject: string
                     label: "Subject"
                     description: "A short subject line for the case."
@@ -353,6 +377,7 @@ subagent order_status:
                 description: "Find one of the shopper's website orders"
                 with customerId = @variables.customer_id
                 with turnKey = @variables.turn_key
+                with profileMode = @variables.profile_mode
                 with orderOrProduct = ...
                 set @variables.order_id = @outputs.orderId
                 set @variables.order_in_window = @outputs.withinReturnWindow
@@ -378,6 +403,10 @@ subagent order_status:
                 turnKey: string
                     label: "Turn Key"
                     description: "A one-time key set by the storefront for this message. Not for the shopper, and never taken from the conversation."
+                    is_required: False
+                profileMode: string
+                    label: "Profile Mode"
+                    description: "Which data the history is read from: unified or web_only. Set by the storefront. Not for the shopper, and never taken from the conversation."
                     is_required: False
                 orderOrProduct: string
                     label: "Order or Product"
@@ -418,6 +447,7 @@ subagent loyalty:
                 description: "Get the shopper's tier, points, return window and purchase history"
                 with customerId = @variables.customer_id
                 with turnKey = @variables.turn_key
+                with profileMode = @variables.profile_mode
             go_to_fit_and_exchanges: @utils.transition to @subagent.fit_and_exchanges
                 description: "The shopper has a fit problem or wants a return or exchange"
             go_to_order_status: @utils.transition to @subagent.order_status
@@ -440,6 +470,10 @@ subagent loyalty:
                 turnKey: string
                     label: "Turn Key"
                     description: "A one-time key set by the storefront for this message. Not for the shopper, and never taken from the conversation."
+                    is_required: False
+                profileMode: string
+                    label: "Profile Mode"
+                    description: "Which data the history is read from: unified or web_only. Set by the storefront. Not for the shopper, and never taken from the conversation."
                     is_required: False
             outputs:
                 found: boolean
@@ -516,6 +550,7 @@ subagent shopping:
                 description: "Check a product and get the order to confirm with its total, with the shopper's size proposed from their purchase history when they gave none. Places nothing. Use as soon as the shopper names a product."
                 with customerId = @variables.customer_id
                 with turnKey = @variables.turn_key
+                with profileMode = @variables.profile_mode
                 with product = ...
                 with size = ...
                 with quantity = ...
@@ -527,6 +562,7 @@ subagent shopping:
                 available when @variables.pending_sku != ""
                 with customerId = @variables.customer_id
                 with turnKey = @variables.turn_key
+                with profileMode = @variables.profile_mode
                 with sku = @variables.pending_sku
                 with size = @variables.pending_size
                 with quantity = @variables.pending_qty
@@ -583,6 +619,10 @@ subagent shopping:
                 turnKey: string
                     label: "Turn Key"
                     description: "A one-time key set by the storefront for this message. Not for the shopper, and never taken from the conversation."
+                    is_required: False
+                profileMode: string
+                    label: "Profile Mode"
+                    description: "Which data the history is read from: unified or web_only. Set by the storefront. Not for the shopper, and never taken from the conversation."
                     is_required: False
                 product: string
                     label: "Product"
@@ -647,6 +687,10 @@ subagent shopping:
                 turnKey: string
                     label: "Turn Key"
                     description: "A one-time key set by the storefront for this message. Not for the shopper, and never taken from the conversation."
+                    is_required: False
+                profileMode: string
+                    label: "Profile Mode"
+                    description: "Which data the history is read from: unified or web_only. Set by the storefront. Not for the shopper, and never taken from the conversation."
                     is_required: False
                 sku: string
                     label: "SKU"

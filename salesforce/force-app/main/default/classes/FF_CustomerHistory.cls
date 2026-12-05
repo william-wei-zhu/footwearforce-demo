@@ -11,6 +11,10 @@
  * the same records in Apex on email and phone. Every answer carries `source`, which says which of
  * the two happened, so a presenter can always say truthfully where the data came from.
  *
+ * The storefront can also ask for the "web_only" mode, which reads only what the website itself
+ * knows (the shopper's account and website orders) and leaves the stores out. It exists to show,
+ * side by side, what the unified profile adds.
+ *
  * Runs without sharing because the agent's own user has no access to these records.
  */
 public without sharing class FF_CustomerHistory {
@@ -47,6 +51,8 @@ public without sharing class FF_CustomerHistory {
     public static final String SOURCE_DATA360 = 'Data 360 unified profile (identity resolution on email and phone)';
     public static final String SOURCE_NEW_ORDERS = ', plus orders just placed with the assistant, which Data 360 has not matched yet';
     public static final String SOURCE_CRM = 'Salesforce records joined in Apex on email and phone (Data 360 was not available for this request)';
+    public static final String SOURCE_WEB_ONLY = 'Website orders only (the unified profile is switched off, so store purchases are not included)';
+    public static final String MODE_WEB_ONLY = 'web_only';
     // Lets tests stand in for Data 360, which cannot be queried from a test.
     @TestVisible
     private static Map<String, Set<Id>> testLinks;
@@ -92,6 +98,11 @@ public without sharing class FF_CustomerHistory {
     }
 
     public static Profile load(String customerId) {
+        return load(customerId, null);
+    }
+
+    /** `mode` is MODE_WEB_ONLY to leave the stores out; anything else reads the unified profile. */
+    public static Profile load(String customerId, String mode) {
         if (String.isBlank(customerId)) {
             throw new FFException('No signed-in customer.');
         }
@@ -107,10 +118,21 @@ public without sharing class FF_CustomerHistory {
         Profile p = new Profile();
         p.contact = found[0];
         Map<String, Purchase> byId = new Map<String, Purchase>();
-        Map<String, Set<Id>> linked = unifiedLinks(p.contact.Id);
+        Boolean webOnly = mode != null && mode.trim().toLowerCase() == MODE_WEB_ONLY;
+        Map<String, Set<Id>> linked = webOnly ? null : unifiedLinks(p.contact.Id);
         List<Web_Order__c> orders;
         List<Store_Sale__c> sales;
-        if (linked != null) {
+        if (webOnly) {
+            // What the website knows by itself: the orders placed with this account's email.
+            p.source = SOURCE_WEB_ONLY;
+            String emailKey = String.isBlank(p.contact.Email) ? '\u0000' : p.contact.Email;
+            orders = [
+                SELECT Order_Id__c, Order_Date__c, Delivered_Date__c, SKU__c, Product_Name__c, Size__c, Unit_Price__c, Quantity__c, Status__c
+                FROM Web_Order__c
+                WHERE Email__c = :emailKey
+            ];
+            sales = new List<Store_Sale__c>();
+        } else if (linked != null) {
             p.source = SOURCE_DATA360;
             Set<Id> orderIds = linked.get('Web_Order__c');
             Set<Id> saleIds = linked.get('Store_Sale__c');

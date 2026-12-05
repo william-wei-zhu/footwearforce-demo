@@ -17,7 +17,7 @@ public without sharing class FF_PlaceOrder {
             r.placed = false;
             r.pendingSku = '';
             try {
-                FF_CustomerHistory.Profile p = FF_CustomerHistory.load(req.customerId);
+                FF_CustomerHistory.Profile p = FF_CustomerHistory.load(req.customerId, req.profileMode);
                 FF_Shop.Line line = FF_Shop.check(p, req.sku, req.size, req.quantity);
                 if (String.isBlank(req.sku) || line.product == null || line.product.sku != req.sku.trim()) {
                     r.message = 'No order has been reviewed yet, so nothing was placed.';
@@ -88,6 +88,8 @@ public without sharing class FF_PlaceOrder {
         public String customerId;
         @InvocableVariable(description='A one-time key the storefront sets for each message, used to record what this action did. Never taken from the conversation.')
         public String turnKey;
+        @InvocableVariable(description='Which data the shopper\'s history is read from: unified (the default) or web_only. Set by the storefront, never taken from the conversation.')
+        public String profileMode;
         @InvocableVariable(required=true description='The SKU from Review Order.')
         public String sku;
         @InvocableVariable(description='The size from Review Order. Empty for products without sizes.')

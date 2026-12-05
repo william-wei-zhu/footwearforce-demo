@@ -16,7 +16,7 @@ public without sharing class FF_ReviewOrder {
             r.size = '';
             r.quantity = '';
             try {
-                FF_CustomerHistory.Profile p = FF_CustomerHistory.load(req.customerId);
+                FF_CustomerHistory.Profile p = FF_CustomerHistory.load(req.customerId, req.profileMode);
                 r.firstName = p.firstName();
                 r.dataSource = p.source;
                 FF_Shop.Line line = FF_Shop.check(p, req.product, req.size, req.quantity);
@@ -53,6 +53,8 @@ public without sharing class FF_ReviewOrder {
         public String customerId;
         @InvocableVariable(description='A one-time key the storefront sets for each message, used to record what this action did. Never taken from the conversation.')
         public String turnKey;
+        @InvocableVariable(description='Which data the shopper\'s history is read from: unified (the default) or web_only. Set by the storefront, never taken from the conversation.')
+        public String profileMode;
         @InvocableVariable(required=true description='The product name, SKU, or the shopper\'s own words for it such as "trail runners".')
         public String product;
         @InvocableVariable(description='The size the shopper asked for, for example 9.5. Leave empty to have their size proposed from their purchase history.')

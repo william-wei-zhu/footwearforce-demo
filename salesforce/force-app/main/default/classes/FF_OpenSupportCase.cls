@@ -8,7 +8,7 @@ public without sharing class FF_OpenSupportCase {
             Response r = new Response();
             r.created = false;
             try {
-                FF_CustomerHistory.Profile p = FF_CustomerHistory.load(req.customerId);
+                FF_CustomerHistory.Profile p = FF_CustomerHistory.load(req.customerId, req.profileMode);
                 Case c = new Case(
                     ContactId = p.contact.Id,
                     Origin = 'Web',
@@ -34,6 +34,8 @@ public without sharing class FF_OpenSupportCase {
         public String customerId;
         @InvocableVariable(description='A one-time key the storefront sets for each message, used to record what this action did. Never taken from the conversation.')
         public String turnKey;
+        @InvocableVariable(description='Which data the shopper\'s history is read from: unified (the default) or web_only. Set by the storefront, never taken from the conversation.')
+        public String profileMode;
         @InvocableVariable(required=true description='A short subject line for the case.')
         public String subject;
         @InvocableVariable(description='What the shopper asked for and why the assistant could not settle it.')

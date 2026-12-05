@@ -16,7 +16,7 @@ public without sharing class FF_CreateExchange {
             Response r = new Response();
             r.created = false;
             try {
-                FF_CustomerHistory.Profile p = FF_CustomerHistory.load(req.customerId);
+                FF_CustomerHistory.Profile p = FF_CustomerHistory.load(req.customerId, req.profileMode);
                 FF_CustomerHistory.Purchase o = FF_CustomerHistory.findWebOrder(p, req.orderId);
                 if (o == null || o.id != req.orderId.trim()) {
                     r.message = 'Order ' + req.orderId + ' does not belong to this shopper.';
@@ -108,6 +108,8 @@ public without sharing class FF_CreateExchange {
         public String customerId;
         @InvocableVariable(description='A one-time key the storefront sets for each message, used to record what this action did. Never taken from the conversation.')
         public String turnKey;
+        @InvocableVariable(description='Which data the shopper\'s history is read from: unified (the default) or web_only. Set by the storefront, never taken from the conversation.')
+        public String profileMode;
         @InvocableVariable(required=true description='The exact website order id from Get Order Status, for example WEB-50010.')
         public String orderId;
         @InvocableVariable(required=true description='The size to exchange to, for example 9.5.')

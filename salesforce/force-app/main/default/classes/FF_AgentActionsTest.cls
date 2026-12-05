@@ -84,6 +84,34 @@ private class FF_AgentActionsTest {
     }
 
     @IsTest
+    static void theWebsiteAloneMissesWhatTheStoreKnows() {
+        // The demo's contrast: in the store Maya found half a size up still too small and kept a 10.
+        update new List<Store_Sale__c>{
+            new Store_Sale__c(Id = [SELECT Id FROM Store_Sale__c WHERE Txn_Id__c = 'P-1'].Id, Size__c = '9.5'),
+            new Store_Sale__c(Id = [SELECT Id FROM Store_Sale__c WHERE Txn_Id__c = 'P-2'].Id, Size__c = '10')
+        };
+        FF_GetFitRecommendation.Request req = new FF_GetFitRecommendation.Request();
+        req.customerId = 'C-1';
+        req.product = 'my trail runners';
+        req.currentSize = '9';
+        FF_GetFitRecommendation.Response unified = FF_GetFitRecommendation.run(new List<FF_GetFitRecommendation.Request>{ req })[0];
+        Assert.areEqual('10', unified.recommendedSize, 'the size she kept in the other waterproof shoe');
+        Assert.isTrue(unified.evidence.contains('returned size 9.5 (too small)'), unified.evidence);
+
+        req.profileMode = 'web_only';
+        FF_GetFitRecommendation.Response web = FF_GetFitRecommendation.run(new List<FF_GetFitRecommendation.Request>{ req })[0];
+        Assert.areEqual('9.5', web.recommendedSize, 'only the rule of thumb from her road shoes');
+        Assert.isFalse(web.evidence.contains('Cedar Mid Hiker'), web.evidence);
+        Assert.areEqual(FF_CustomerHistory.SOURCE_WEB_ONLY, web.dataSource);
+
+        FF_CustomerHistory.Profile p = FF_CustomerHistory.load('C-1', ' Web_Only ');
+        Assert.areEqual(3, p.webCount);
+        Assert.areEqual(0, p.storeCount);
+        Assert.areEqual(0, p.returnCount, 'a store return is not visible either');
+        Assert.areEqual(2, FF_CustomerHistory.load('C-1', 'anything else').storeCount, 'any other value means the unified profile');
+    }
+
+    @IsTest
     static void fitFallsBackToGeneralGuidance() {
         FF_GetFitRecommendation.Request req = new FF_GetFitRecommendation.Request();
         req.customerId = 'C-2';

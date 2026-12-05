@@ -119,6 +119,15 @@
     "busy": "The demo has reached its usage limit for today, so please come back tomorrow.",
     "signedInAs": "Signed in as",
     "switchShopper": "Switch demo shopper",
+    "profile": {
+      "label": "Data 360 unified profile",
+      "on": "On: website, stores and loyalty as one customer",
+      "off": "Off: Puddles sees website orders only",
+      "switchedOff": "Unified profile off. Puddles now sees website orders only.",
+      "switchedOn": "Unified profile on. Puddles sees the website, the stores and loyalty.",
+      "usedUnified": "Used the unified profile: website, stores and loyalty",
+      "usedWeb": "Used website orders only"
+    },
     "switchTo": "Switch to {name}",
     "accountDetails": "See account details",
     "menuLabel": "Account menu, signed in as {name}",
@@ -330,7 +339,7 @@
         "key": "crm",
         "title": "Fit advice and exchange",
         "where": "CRM",
-        "body": "With the history in hand, the fit action sees Maya keeps size 9 in the regular road shoe but swapped the waterproof hiker from 9 to 9.5 in a store, so it recommends 9.5. When she says yes, the action creates an exchange request and a case on her contact record, ordinary Salesforce records the service team sees."
+        "body": "With the history in hand, the fit action sees Maya keeps size 9 in the regular road shoe but, in a store, returned the waterproof hiker in 9.5 as too small and kept a 10, so it recommends 10. The website's own orders would have suggested only 9.5, which is what the switch in Puddles' panel shows. When she says yes, the action creates an exchange request and a case on her contact record, ordinary Salesforce records the service team sees."
       },
       {
         "key": "voice",
@@ -458,7 +467,7 @@
         {
           "type": "Exchange request",
           "lines": [
-            "Tidewater Trail, size 9 to 9.5",
+            "Tidewater Trail, size 9 to 10",
             "Express shipping, no fee"
           ]
         },
@@ -470,7 +479,7 @@
           ]
         }
       ],
-      "reply": "I recommend size 9.5, since you kept 9.5 in the Cedar Mid Hiker.",
+      "reply": "I recommend size 10, since you kept a 10 in the Cedar Mid Hiker from our Seattle store.",
       "followUps": [
         "Yes, please set it up",
         "What will the exchange cost me?"
@@ -589,7 +598,7 @@
     "points": "points",
     "verdictLabel": "What the Agentforce assistant tells them",
     "verdicts": {
-      "C-10001": "She keeps size 9 in the Rainline Road, but swapped the waterproof Cedar Mid Hiker from 9 to 9.5 in a Seattle store. Her new Tidewater Trail in 9 is waterproof too, so the advice is 9.5, and as a Gold member her exchange is free with express shipping.",
+      "C-10001": "She keeps size 9 in the Rainline Road, but in a Seattle store she returned the waterproof Cedar Mid Hiker in 9.5 as too small and kept a 10. Her new Tidewater Trail in 9 is waterproof too, so the advice is 10, and as a Gold member her exchange is free with express shipping.",
       "C-10002": "One web order and no other history, so size advice falls back to the general guide. As a Bronze member the return window is 30 days, and this order is past it, so the assistant opens a support case instead of promising an exchange."
     },
     "table": {

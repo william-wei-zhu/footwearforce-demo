@@ -11,7 +11,7 @@ Two signed-in shoppers send the assistant, an otter called Puddles, the same mes
 
 | Shopper | What the agent finds | What it does |
 | --- | --- | --- |
-| Maya Chen, Gold | She keeps size 9 in the Rainline Road road shoe, but a store receipt (matched only by phone number) shows she swapped the waterproof Cedar Mid Hiker from 9 to 9.5. | Recommends 9.5 for the waterproof Tidewater Trail and, when she says yes, creates a free exchange with express shipping plus a case on her record. |
+| Maya Chen, Gold | She keeps size 9 in the Rainline Road road shoe, but a store receipt (matched only by phone number) shows she returned the waterproof Cedar Mid Hiker in 9.5 as too small and kept a 10. | Recommends 10 for the waterproof Tidewater Trail (website orders alone would suggest 9.5, which the "Data 360 unified profile" switch in the chat panel shows) and, when she says yes, creates a free exchange with express shipping plus a case on her record. |
 | Jordan Reyes, Bronze | One web order with no other history, delivered more than 30 days ago. | Explains that the order is outside the 30-day Bronze window and offers to open a support case instead of promising an exchange. |
 
 The return policy behind this is 30 days from delivery for Bronze, 45 for Silver and 90 for Gold, with free express exchanges for Gold.

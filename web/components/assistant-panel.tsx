@@ -9,12 +9,13 @@ import type { Card, Step } from "@/lib/turn";
 import { Cards, offersNextStep, Steps } from "@/components/chat-cards";
 import { Puddles, useSpeaking, type Mood } from "@/components/puddles";
 import Image from "next/image";
-import { Close, Mic, Send, Speaker, SpeakerOff } from "@/components/icons";
+import { Close, Database, Mic, Send, Speaker, SpeakerOff } from "@/components/icons";
 import { ShopperMenu } from "@/components/shopper-menu";
 import { shopperByKey, type ShopperKey } from "@/lib/shoppers";
 import { actions, SIDE_DEFAULT, useStore } from "@/lib/store";
 
-type Message = { id: number; from: "shopper" | "assistant"; text: string; cards?: Card[]; steps?: Step[]; ms?: number };
+// A "note" is a line the panel adds itself, such as the unified profile being switched on or off.
+type Message = { id: number; from: "shopper" | "assistant" | "note"; text: string; cards?: Card[]; steps?: Step[]; ms?: number; webOnly?: boolean };
 type Problem = "error" | "not_connected" | "busy" | null;
 
 // The browser speech API is not in TypeScript's standard types everywhere, so describe the part used here.
@@ -55,6 +56,8 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
   const [micNote, setMicNote] = useState(false);
   const [greeting, setGreeting] = useState(true);
   const [cheering, setCheering] = useState(false);
+  // The demo's switch. Off, Puddles' actions read website orders only, as if the stores were a separate system.
+  const [unified, setUnified] = useState(true);
   const speak = useStore((s) => s.voice);
   const speaking = useSpeaking();
 
@@ -91,13 +94,13 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
         const res = await fetch("/api/agent", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ message: text, shopper: shopperKey, sessionId: sessionId.current }),
+          body: JSON.stringify({ message: text, shopper: shopperKey, sessionId: sessionId.current, profile: unified ? "unified" : "web_only" }),
         });
         const data = (await res.json().catch(() => ({}))) as { reply?: string; sessionId?: string; speech?: string; code?: string; cards?: Card[]; steps?: Step[]; ms?: number };
         if (res.ok && data.reply) {
           sessionId.current = data.sessionId ?? sessionId.current;
           const cards = Array.isArray(data.cards) ? data.cards : [];
-          setMessages((m) => [...m, { id: nextId.current++, from: "assistant", text: data.reply!, cards, steps: Array.isArray(data.steps) ? data.steps : undefined, ms: data.ms }]);
+          setMessages((m) => [...m, { id: nextId.current++, from: "assistant", text: data.reply!, cards, steps: Array.isArray(data.steps) ? data.steps : undefined, ms: data.ms, webOnly: !unified }]);
           // Something was just made in Salesforce: Puddles celebrates.
           if (cards.some((card) => card.kind === "exchange" || card.kind === "placed")) setCheering(true);
           // A new order goes straight onto the account page.
@@ -132,7 +135,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
         setWaiting(false);
       }
     },
-    [say, speak, shopperKey, waiting],
+    [say, speak, shopperKey, waiting, unified],
   );
 
   // Opened from a button that carries a question: send it.
@@ -295,25 +298,44 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
         </button>
       </div>
 
+      <div className={`flex items-center gap-3 border-b border-line px-4 py-2 ${unified ? "bg-surface" : "bg-sunk"}`}>
+        <Database className={`h-5 w-5 shrink-0 ${unified ? "text-pine" : "text-ink-soft"}`} />
+        <p className="min-w-0 flex-1 leading-tight">
+          <span className="block text-[0.85rem] font-semibold">{copy.assistant.profile.label}</span>
+          <span className="block text-[0.78rem] text-ink-soft">{unified ? copy.assistant.profile.on : copy.assistant.profile.off}</span>
+        </p>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={unified}
+          aria-label={copy.assistant.profile.label}
+          disabled={waiting}
+          onClick={() => {
+            // The mode is fixed when a session starts, so flipping it starts a new one. The earlier
+            // answers stay on screen so the two can be compared.
+            sessionId.current = null;
+            stopAllSpeech();
+            setProblem(null);
+            setMessages((m) => [...m, { id: nextId.current++, from: "note", text: unified ? copy.assistant.profile.switchedOff : copy.assistant.profile.switchedOn }]);
+            setUnified(!unified);
+          }}
+          className={`relative h-8 w-14 shrink-0 cursor-pointer rounded-full border-[1.5px] border-line transition-colors disabled:cursor-default disabled:opacity-60 ${unified ? "bg-pine" : "bg-paper"}`}
+        >
+          <span className={`absolute top-1/2 h-5.5 w-5.5 -translate-y-1/2 rounded-full transition-[left] ${unified ? "left-[1.85rem] bg-sun" : "left-1 bg-ink-soft"}`} />
+        </button>
+      </div>
+
       <div ref={scroller} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
         <p className="max-w-[88%] rounded-sm bg-sunk px-4 py-3">
           {copy.assistant.intro.replace(/^Hi,/, `Hi ${shopper.first_name},`)}
         </p>
 
-        {messages.length === 0 && !problem && (
-          <ul className="space-y-2">
-            {copy.assistant.examples.map((q) => (
-              <li key={q}>
-                <button type="button" onClick={() => void ask(q)} className="w-full cursor-pointer rounded-sm border border-line px-4 py-2.5 text-left hover:border-ink">
-                  {q}
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-
         {messages.map((m) =>
-          m.from === "shopper" ? (
+          m.from === "note" ? (
+            <p key={m.id} className="rise flex items-center gap-2 text-[0.8rem] font-medium text-ink-soft before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line">
+              <span className="max-w-[80%] text-center">{m.text}</span>
+            </p>
+          ) : m.from === "shopper" ? (
             <div key={m.id} className="rise flex items-end justify-end gap-2">
               <p className="max-w-[80%] whitespace-pre-wrap rounded-sm bg-pine px-4 py-3 text-pine-contrast">{m.text}</p>
               <Image src={`/images/shopper-${shopperKey}.jpg`} alt={shopper.first_name} width={72} height={72} className="h-9 w-9 shrink-0 rounded-full object-cover" />
@@ -326,10 +348,29 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
               </div>
               <div className="space-y-2">
                 {m.cards && <Cards cards={m.cards} live={m.id === last?.id && !waiting} onAsk={(text) => void ask(text)} />}
+                {m.steps?.some((step) => step.source) && (
+                  <p className={`ml-11 flex w-fit items-center gap-1.5 rounded-sm border-[1.5px] border-line px-2 py-1 text-[0.78rem] font-medium ${m.webOnly ? "bg-sunk text-ink-soft" : "bg-sun text-sun-ink"}`}>
+                    <Database className="h-3.5 w-3.5 shrink-0" />
+                    {m.webOnly ? copy.assistant.profile.usedWeb : copy.assistant.profile.usedUnified}
+                  </p>
+                )}
                 {m.steps && typeof m.ms === "number" && <Steps steps={m.steps} ms={m.ms} />}
               </div>
             </div>
           ),
+        )}
+
+        {/* Starter questions: at the start, and again after the profile switch is flipped, so the same question can be asked both ways. */}
+        {(messages.length === 0 || last?.from === "note") && !problem && !waiting && (
+          <ul className="space-y-2">
+            {copy.assistant.examples.map((q) => (
+              <li key={q}>
+                <button type="button" onClick={() => void ask(q)} className="w-full cursor-pointer rounded-sm border border-line px-4 py-2.5 text-left hover:border-ink">
+                  {q}
+                </button>
+              </li>
+            ))}
+          </ul>
         )}
 
         {suggestions.length > 0 && (

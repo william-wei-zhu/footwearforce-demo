@@ -51,13 +51,19 @@ async function call(config: AgentConfig, path: string, body: unknown): Promise<{
   throw new AgentError(401, "unauthorized");
 }
 
-export async function startSession(config: AgentConfig, customerId: string): Promise<string> {
+/** Which data the agent's actions read: the unified profile, or only what the website itself knows. */
+export type ProfileMode = "unified" | "web_only";
+
+export async function startSession(config: AgentConfig, customerId: string, profileMode: ProfileMode = "unified"): Promise<string> {
   const data = await call(config, `/agents/${config.agentId}/sessions`, {
     externalSessionKey: crypto.randomUUID(),
     instanceConfig: { endpoint: config.instanceUrl },
     streamingCapabilities: { chunkTypes: ["Text"] },
     bypassUser: true,
-    variables: [{ name: "customer_id", type: "Text", value: customerId }],
+    variables: [
+      { name: "customer_id", type: "Text", value: customerId },
+      { name: "profile_mode", type: "Text", value: profileMode },
+    ],
   });
   if (!data.sessionId) throw new AgentError(502, "no session id");
   return data.sessionId;

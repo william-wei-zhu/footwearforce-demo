@@ -158,11 +158,12 @@ const maya = makeCustomer(10001, "Maya", "Chen", CITIES[0], {
 for (const d of [1100, 870, 640, 410, 150]) addWebOrder(maya, "FF-RR", 9, d);
 addWebOrder(maya, "FF-SJ", null, 620);
 for (const d of [860, 500, 140]) addWebOrder(maya, "FF-MS", null, d);
-// In a store, as "M. Chen" with a phone number and no email: the waterproof boot in a 9 was too
-// small, so she swapped it for a 9.5 and kept that one.
-const mayaBoot9 = addStoreSale(maya, "FF-CH", 9, 430, { withEmail: false });
-addReturn(maya, "Store", mayaBoot9, "FF-CH", 9, 424, "Too small");
-addStoreSale(maya, "FF-CH", 9.5, 424, { withEmail: false });
+// In a store, as "M. Chen" with a phone number and no email: she tried the waterproof boot half a
+// size up from her road shoe, in a 9.5, and it was still too small, so she swapped it for a 10 and
+// kept that one. The website, which only has her 9s, cannot know she needs a full size up.
+const mayaBoot95 = addStoreSale(maya, "FF-CH", 9.5, 430, { withEmail: false });
+addReturn(maya, "Store", mayaBoot95, "FF-CH", 9.5, 424, "Too small");
+addStoreSale(maya, "FF-CH", 10, 424, { withEmail: false });
 // Twelve days ago she ordered her first waterproof trail shoe online in her usual 9.
 const mayaTrailOrder = addWebOrder(maya, "FF-TT", 9, 12);
 
