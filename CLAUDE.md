@@ -38,3 +38,4 @@ A demo exploring Salesforce Data 360 and Agentforce. Fictional brand: FootwearFo
 - `web/lib/shoppers.generated.json` is written by `data/generate.mjs`; rerun the generator and redeploy to refresh order dates.
 - 2026-12-04: Home intro shrunk to one slim row with the best sellers directly under it (William: real shoe sites open on the shoes, big words at the top are redundant). The rain photo moved below the shoes. The otter stays as the logo.
 - 2026-12-04: Home intro row removed entirely (William: not that important). The page opens on Best sellers, and the label "Waterproof running footwear" moved to the footer. The sentence "Shoes and gear for running and hiking in the rain" is no longer shown anywhere.
+- 2026-12-04: Rain photo banner removed from the home page (William asked), along with its component and image. The assistant section took its place, right under Best sellers. Home order is now: Best sellers, assistant, fit, loyalty tiers.

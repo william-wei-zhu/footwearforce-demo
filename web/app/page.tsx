@@ -3,7 +3,6 @@ import Link from "next/link";
 import copy from "@/content/copy.json";
 import { AskButton } from "@/components/ask-button";
 import { Box, Calendar, Drop, Medal, Ruler, Swap } from "@/components/icons";
-import { RainHero } from "@/components/rain-hero";
 import { productBySku, usd } from "@/lib/products";
 
 const section = "mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16";
@@ -49,11 +48,25 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 sm:pt-16">
-        <RainHero />
+      <section className={section}>
+        <div className="card grid items-center gap-8 px-6 py-8 sm:px-10 sm:py-10 lg:grid-cols-[1.1fr_1fr]">
+          <div>
+            <h2 className="text-3xl sm:text-4xl">{home.assistantHeading}</h2>
+            <p className="mt-4 text-lg">{home.assistantBody}</p>
+            <AskButton label={home.assistantCta} className="mt-6" />
+          </div>
+          <ul className="grid grid-cols-2 gap-3">
+            {HELP.map(({ icon: Icon, label }) => (
+              <li key={label} className="flex flex-col items-center gap-2 rounded-2xl border-2 border-line bg-sunk px-3 py-5 text-center">
+                <Icon className="h-9 w-9 text-pine" />
+                <span className="font-bold">{label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      <section className={`${section} grid items-center gap-8 lg:grid-cols-2`}>
+      <section className={`${section} grid items-center gap-8 !pt-0 lg:grid-cols-2`}>
         <div>
           <h2 className="text-3xl sm:text-4xl">{home.fitHeading}</h2>
           <p className="mt-4 text-lg">{home.fitBody}</p>
@@ -61,7 +74,7 @@ export default function Home() {
         <FitPicture />
       </section>
 
-      <section className="border-y-2 border-line bg-sunk">
+      <section className="border-t-2 border-line bg-sunk">
         <div className={section}>
           <h2 className="text-3xl sm:text-4xl">{home.loyaltyHeading}</h2>
           <ul className="mt-7 grid gap-5 md:grid-cols-3">
@@ -80,23 +93,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={section}>
-        <div className="card grid items-center gap-8 px-6 py-8 sm:px-10 sm:py-10 lg:grid-cols-[1.1fr_1fr]">
-          <div>
-            <h2 className="text-3xl sm:text-4xl">{home.assistantHeading}</h2>
-            <p className="mt-4 text-lg">{home.assistantBody}</p>
-            <AskButton label={home.assistantCta} className="mt-6" />
-          </div>
-          <ul className="grid grid-cols-2 gap-3">
-            {HELP.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex flex-col items-center gap-2 rounded-2xl border-2 border-line bg-sunk px-3 py-5 text-center">
-                <Icon className="h-9 w-9 text-pine" />
-                <span className="font-bold">{label}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
     </>
   );
 }
