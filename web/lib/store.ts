@@ -21,7 +21,8 @@ type State = {
   /** Orders placed in the chat during this visit, newest first: the account page shows them at once and then reads Salesforce. */
   placed: PlacedOrder[];
   /** The guided tour: whether it is running, which step it is on, and whether it is the short one for small screens. */
-  tour: { active: boolean; index: number; compact: boolean };
+  /** `welcome` is the start card shown before the first one, when the tour opened without a click. */
+  tour: { active: boolean; index: number; compact: boolean; welcome: boolean };
   /** What the tour needs to know about the conversation, reported by the panel. */
   chat: ChatSignal;
   /** Raised to start the conversation afresh, which the tour does so its first question is always on screen. */
@@ -43,7 +44,7 @@ const initial: State = {
   sideWidth: SIDE_DEFAULT,
   voice: true,
   placed: [],
-  tour: { active: false, index: 0, compact: false },
+  tour: { active: false, index: 0, compact: false, welcome: false },
   chat: QUIET_CHAT,
   chatEpoch: 0,
 };
@@ -153,21 +154,29 @@ export const actions = {
   },
   /**
    * Starts the tour from its first card. The tour's story is Maya's, so it signs her in, and it
-   * begins a new conversation so that her first question is there to be asked.
+   * begins a new conversation so that her first question is there to be asked. When the tour opens
+   * by itself, it starts on a welcome card: browsers only play sound after a click, so the visitor's
+   * click on Start is what lets the first card be read aloud.
    */
-  startTour() {
+  startTour(welcome = false) {
     save("ff-shopper", DEFAULT_SHOPPER);
     set({
       shopper: DEFAULT_SHOPPER,
       chat: QUIET_CHAT,
       chatEpoch: state.chatEpoch + 1,
       pendingQuestion: null,
-      tour: { active: true, index: 0, compact: window.innerWidth < 1024 },
+      tour: { active: true, index: 0, compact: window.innerWidth < 1024, welcome },
     });
+  },
+  /** Leaves the welcome card for the first card, with read-aloud on or off as the visitor chose. */
+  beginTour(sound: boolean) {
+    if (!state.tour.active) return;
+    actions.setVoice(sound);
+    set({ tour: { ...state.tour, welcome: false } });
   },
   /** Moves the tour on or back by one card. Past the last card, the tour ends. */
   moveTour(by: 1 | -1) {
-    if (!state.tour.active) return;
+    if (!state.tour.active || state.tour.welcome) return;
     const steps = stepsFor(state.tour.compact);
     const index = state.tour.index + by;
     if (index >= steps.length) return actions.endTour();
@@ -180,7 +189,7 @@ export const actions = {
   /** Ends the tour, finished or not, and remembers that this visitor has had it. */
   endTour() {
     save("ff-tour", "done");
-    set({ tour: { ...state.tour, active: false } });
+    set({ tour: { ...state.tour, active: false, welcome: false } });
   },
   setSideWidth(w: number, persist = true) {
     const sideWidth = clampSide(w);

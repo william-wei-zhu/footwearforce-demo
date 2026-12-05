@@ -644,6 +644,12 @@
       "agentforce": "Agentforce",
       "data360": "Data 360"
     },
+    "welcome": {
+      "title": "Welcome to FootwearForce",
+      "body": "This is a demo shoe store built on Salesforce. Puddles, the store's otter, will show you around in a few minutes and can read the tour aloud.",
+      "start": "Start with sound",
+      "silent": "Start without sound"
+    },
     "steps": {
       "problem": {
         "title": "Three systems that never talk",

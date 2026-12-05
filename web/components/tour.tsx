@@ -39,7 +39,8 @@ export function Tour() {
     }
     if (!wanted) return;
     // A moment for the page to settle, so the tour does not open over a half-drawn screen.
-    const timer = setTimeout(() => actions.startTour(), 700);
+    // Nobody has clicked yet, so the browser would keep the first card silent: open on the welcome card.
+    const timer = setTimeout(() => actions.startTour(!navigator.userActivation?.hasBeenActive), 700);
     return () => clearTimeout(timer);
   }, [hydrated]);
 
@@ -49,7 +50,7 @@ export function Tour() {
 type Layout = { hole: Box | null; spot: { left: number; top: number } };
 
 function Running() {
-  const { index, compact } = useStore((s) => s.tour);
+  const { index, compact, welcome } = useStore((s) => s.tour);
   const chat = useStore((s) => s.chat);
   const router = useRouter();
   const card = useRef<HTMLDivElement>(null);
@@ -82,7 +83,11 @@ function Running() {
     [router, compact],
   );
   const close = useCallback(() => end(false), [end]);
-  const next = useCallback(() => (last ? end(true) : actions.moveTour(1)), [last, end]);
+  const begin = useCallback((sound: boolean) => {
+    if (sound) unlock();
+    actions.beginTour(sound);
+  }, []);
+  const next = useCallback(() => (welcome ? begin(true) : last ? end(true) : actions.moveTour(1)), [welcome, begin, last, end]);
 
   // A step on another page goes there.
   useEffect(() => {
@@ -153,7 +158,7 @@ function Running() {
   useEffect(() => {
     const timer = setTimeout(() => card.current?.focus({ preventScroll: true }), 60);
     return () => clearTimeout(timer);
-  }, [index]);
+  }, [index, welcome]);
 
   const words: StepWords = t.steps[step.id];
   const kind = wordsKind(phase, chat, words);
@@ -164,7 +169,7 @@ function Running() {
   const voice = useStore((s) => s.voice);
   const speaking = useSpeaking();
   const clip = CLIPS[clipId(step.id, kind)];
-  const sound = voice && clip && clip.text === narration({ title, body }) ? `/audio/tour/${clip.file}` : null;
+  const sound = !welcome && voice && clip && clip.text === narration({ title, body }) ? `/audio/tour/${clip.file}` : null;
   useEffect(() => {
     if (!sound) return;
     // A short pause, so the card is on screen before its first word.
@@ -218,6 +223,36 @@ function Running() {
       {t.back}
     </button>
   );
+
+  if (welcome) {
+    return (
+      <>
+        <div className={`${dim} inset-0`} />
+        <div
+          ref={card}
+          role="dialog"
+          aria-label={t.dialogLabel}
+          tabIndex={-1}
+          style={{ outline: "none" }}
+          className={`card fixed z-[62] flex flex-col items-center gap-4 text-center shadow-[6px_6px_0_var(--line)] ${compact ? "inset-0 justify-center rounded-none border-0 px-5 py-6" : "left-1/2 top-1/2 w-[30rem] max-w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 px-8 py-8"}`}
+        >
+          <div className="absolute right-3 top-3">{closeButton}</div>
+          <Puddles mood="wave" className="h-28 w-28" />
+          <h2 className="text-2xl normal-case font-semibold leading-tight">{t.welcome.title}</h2>
+          <p className="max-w-[26rem] leading-relaxed">{t.welcome.body}</p>
+          <div className="flex w-full max-w-[22rem] flex-col gap-2">
+            <button type="button" onClick={() => begin(true)} className="btn btn-primary w-full">
+              <Speaker className="h-5 w-5" />
+              {t.welcome.start}
+            </button>
+            <button type="button" onClick={() => begin(false)} className="btn btn-secondary w-full">
+              {t.welcome.silent}
+            </button>
+          </div>
+        </div>
+      </>
+    );
+  }
 
   if (step.story) {
     return (
