@@ -1,0 +1,141 @@
+{
+  "as_of": "2026-12-05",
+  "shoppers": [
+    {
+      "key": "maya",
+      "customer_id": "C-10001",
+      "first_name": "Maya",
+      "last_name": "Chen",
+      "city": "Seattle",
+      "state": "WA",
+      "loyalty_tier": "Gold",
+      "loyalty_points": 1348,
+      "member_since": "2023-11-11",
+      "online_orders": [
+        {
+          "order_id": "WEB-50010",
+          "order_date": "2026-11-23",
+          "delivered_date": "2026-11-27",
+          "sku": "FF-TT",
+          "product_name": "Tidewater Trail",
+          "size": 9,
+          "unit_price": 165,
+          "status": "Delivered"
+        },
+        {
+          "order_id": "WEB-50009",
+          "order_date": "2026-07-18",
+          "delivered_date": "2026-07-21",
+          "sku": "FF-MS",
+          "product_name": "Merino Trail Socks 3-Pack",
+          "size": "",
+          "unit_price": 36,
+          "status": "Delivered"
+        },
+        {
+          "order_id": "WEB-50005",
+          "order_date": "2026-07-08",
+          "delivered_date": "2026-07-12",
+          "sku": "FF-RR",
+          "product_name": "Rainline Road",
+          "size": 9,
+          "unit_price": 150,
+          "status": "Delivered"
+        },
+        {
+          "order_id": "WEB-50004",
+          "order_date": "2025-10-21",
+          "delivered_date": "2025-10-24",
+          "sku": "FF-RR",
+          "product_name": "Rainline Road",
+          "size": 9,
+          "unit_price": 150,
+          "status": "Delivered"
+        },
+        {
+          "order_id": "WEB-50008",
+          "order_date": "2025-07-23",
+          "delivered_date": "2025-07-26",
+          "sku": "FF-MS",
+          "product_name": "Merino Trail Socks 3-Pack",
+          "size": "",
+          "unit_price": 36,
+          "status": "Delivered"
+        },
+        {
+          "order_id": "WEB-50006",
+          "order_date": "2025-03-25",
+          "delivered_date": "2025-03-28",
+          "sku": "FF-SJ",
+          "product_name": "Stormshell Run Jacket",
+          "size": "",
+          "unit_price": 140,
+          "status": "Delivered"
+        },
+        {
+          "order_id": "WEB-50003",
+          "order_date": "2025-03-05",
+          "delivered_date": "2025-03-10",
+          "sku": "FF-RR",
+          "product_name": "Rainline Road",
+          "size": 9,
+          "unit_price": 150,
+          "status": "Delivered"
+        },
+        {
+          "order_id": "WEB-50007",
+          "order_date": "2024-07-28",
+          "delivered_date": "2024-08-01",
+          "sku": "FF-MS",
+          "product_name": "Merino Trail Socks 3-Pack",
+          "size": "",
+          "unit_price": 36,
+          "status": "Delivered"
+        },
+        {
+          "order_id": "WEB-50002",
+          "order_date": "2024-07-18",
+          "delivered_date": "2024-07-22",
+          "sku": "FF-RR",
+          "product_name": "Rainline Road",
+          "size": 9,
+          "unit_price": 150,
+          "status": "Delivered"
+        },
+        {
+          "order_id": "WEB-50001",
+          "order_date": "2023-12-01",
+          "delivered_date": "2023-12-05",
+          "sku": "FF-RR",
+          "product_name": "Rainline Road",
+          "size": 9,
+          "unit_price": 150,
+          "status": "Delivered"
+        }
+      ]
+    },
+    {
+      "key": "jordan",
+      "customer_id": "C-10002",
+      "first_name": "Jordan",
+      "last_name": "Reyes",
+      "city": "Boston",
+      "state": "MA",
+      "loyalty_tier": "Bronze",
+      "loyalty_points": 165,
+      "member_since": "2026-10-19",
+      "online_orders": [
+        {
+          "order_id": "WEB-50011",
+          "order_date": "2026-10-19",
+          "delivered_date": "2026-10-24",
+          "sku": "FF-TT",
+          "product_name": "Tidewater Trail",
+          "size": 10,
+          "unit_price": 165,
+          "status": "Delivered"
+        }
+      ]
+    }
+  ]
+}

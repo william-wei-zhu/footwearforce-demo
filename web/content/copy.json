@@ -1,0 +1,192 @@
+{
+  "tagline": "Run through the rain.",
+  "mission": "FootwearForce makes waterproof running and outdoor footwear for people who keep running and hiking all year in rainy places.",
+  "home": {
+    "heroLabel": "Waterproof running footwear",
+    "h1": "Shoes and gear for running and hiking in the rain",
+    "primaryCta": "Shop the collection",
+    "secondaryCta": "Ask the shopping assistant",
+    "linesHeading": "Three shoes for wet roads and trails",
+    "lines": [
+      {
+        "sku": "FF-RR",
+        "short": "Everyday road miles in drizzle"
+      },
+      {
+        "sku": "FF-TT",
+        "short": "Fully waterproof trail runner"
+      },
+      {
+        "sku": "FF-CH",
+        "short": "Waterproof mid boot for hiking"
+      }
+    ],
+    "fitHeading": "Why waterproof shoes fit snug",
+    "fitBody": "The sealed membrane that keeps water out also takes up a little room inside the shoe, so the Tidewater Trail and the Cedar Mid Hiker fit snugger than a regular shoe. Many runners go half a size up in those two, while the Rainline Road has a roomier fit and runs true to size.",
+    "loyaltyHeading": "Loyalty tiers and return windows",
+    "tiers": [
+      {
+        "name": "Bronze",
+        "line": "Returns within 30 days of delivery"
+      },
+      {
+        "name": "Silver",
+        "line": "Returns within 45 days of delivery"
+      },
+      {
+        "name": "Gold",
+        "line": "90-day returns plus free exchanges with express shipping"
+      }
+    ],
+    "assistantHeading": "A shopping assistant that knows your history",
+    "assistantBody": "The assistant answers each shopper using their full history across the website, the stores and the loyalty program. It can help with fit, check on an order, explain your return window and set up an exchange.",
+    "assistantCta": "Open the shopping assistant",
+    "headerCta": "Ask the assistant"
+  },
+  "products": {
+    "FF-RR": {
+      "description": "The Rainline Road is a water-resistant knit road shoe for everyday miles in drizzle. It keeps light rain out, but it is not fully waterproof.",
+      "features": [
+        "Water-resistant knit",
+        "Built for everyday road miles",
+        "Roomier fit"
+      ],
+      "fitNote": "This shoe has a roomier fit and runs true to size, so order your usual size."
+    },
+    "FF-TT": {
+      "description": "The Tidewater Trail is a fully waterproof trail runner with a sealed membrane and deep lugs. It is made for trail running in wet conditions.",
+      "features": [
+        "Fully waterproof sealed membrane",
+        "Deep lugs for trails",
+        "Made for trail running"
+      ],
+      "fitNote": "The membrane makes this shoe fit snug, so many runners go half a size up."
+    },
+    "FF-CH": {
+      "description": "The Cedar Mid Hiker is a waterproof mid-height boot for wet trails. It is made for hiking on wet trails all year.",
+      "features": [
+        "Waterproof construction",
+        "Mid-height boot",
+        "Made for wet trails"
+      ],
+      "fitNote": "This boot fits snug, so many hikers go half a size up."
+    },
+    "FF-SJ": {
+      "description": "The Stormshell Run Jacket is a packable waterproof shell that breathes. It keeps the rain out while letting your body heat and moisture escape as you run.",
+      "features": [
+        "Waterproof shell",
+        "Breathes while you run",
+        "Packs down small"
+      ],
+      "fitNote": ""
+    },
+    "FF-MS": {
+      "description": "The Merino Trail Socks come in a pack of three pairs made from a merino blend. They stay warm even when they get wet.",
+      "features": [
+        "Merino blend",
+        "Stay warm when wet",
+        "Three pairs per pack"
+      ],
+      "fitNote": ""
+    }
+  },
+  "shop": {
+    "heading": "Shop the collection",
+    "sizeLabel": "Size (US)",
+    "addToBag": "Add to bag (demo only)",
+    "demoNote": "This is a demo store, so nothing can be bought and no order has been placed."
+  },
+  "assistant": {
+    "title": "Shopping assistant",
+    "intro": "Hi, I can help with fit, check on an order, explain your return window or set up an exchange, so just ask.",
+    "examples": [
+      "My Trail Runners are too tight",
+      "Where is my latest order?",
+      "How long do I have to return something?",
+      "Can I exchange my shoes for a bigger size?"
+    ],
+    "placeholder": "Type your question",
+    "send": "Send",
+    "micStart": "Start speaking",
+    "micStop": "Stop speaking",
+    "micUnsupported": "Your browser does not support speech input, so please type your question instead.",
+    "speakOn": "Read replies aloud",
+    "speakOff": "Stop reading replies aloud",
+    "thinking": "Thinking",
+    "notConnected": "The shopping assistant has not been connected to Salesforce yet, so it cannot answer questions right now. You can still browse the store in the meantime.",
+    "error": "Something went wrong getting a reply, so please try again.",
+    "retry": "Try again",
+    "busy": "The demo has reached its usage limit for today, so please come back tomorrow.",
+    "signedInAs": "Signed in as",
+    "switchShopper": "Switch demo shopper"
+  },
+  "account": {
+    "heading": "Your account",
+    "ordersHeading": "Your orders",
+    "empty": "You have no orders yet.",
+    "tierLabel": "Loyalty tier",
+    "pointsLabel": "Points",
+    "memberSinceLabel": "Member since",
+    "returnWindowLabel": "Return window"
+  },
+  "about": {
+    "heading": "About this demo store",
+    "intro": "FootwearForce is a demo storefront built by William Zhu to show Salesforce Data 360 and Agentforce working together. The shopping assistant on this site answers each shopper using their full history across the website, the stores and the loyalty program. Nothing here is for sale, and no orders or payments are taken.",
+    "howHeading": "How it works",
+    "steps": [
+      {
+        "title": "Three systems each know part of a customer",
+        "body": "The website, the stores and the loyalty program each keep their own record of a shopper. On its own, none of them has the full picture."
+      },
+      {
+        "title": "Salesforce Data 360 joins them into one profile",
+        "body": "Data 360 brings those records together into a single profile for each shopper, so their history from every channel sits in one place."
+      },
+      {
+        "title": "The Agentforce assistant answers from that profile",
+        "body": "The shopping assistant reads that profile to answer questions about fit, orders and returns. It can also take action, such as setting up an exchange."
+      }
+    ],
+    "fictionalNote": "The FootwearForce brand, its stores, its customers and all of the data on this site are fictional."
+  },
+  "privacy": {
+    "heading": "Privacy",
+    "sections": [
+      {
+        "title": "This is a fictional store",
+        "body": "FootwearForce is a demo store, and nothing on this site can be bought. There are no real user accounts, and the demo shoppers you can sign in as are fictional."
+      },
+      {
+        "title": "Chat messages",
+        "body": "Messages you send to the shopping assistant are sent to a Salesforce demo org so it can generate replies. Please do not type any real personal information into the chat."
+      },
+      {
+        "title": "Microphone",
+        "body": "The microphone button uses your browser's built-in speech recognition. Depending on your browser, this may send your audio to the browser vendor's speech service."
+      },
+      {
+        "title": "What is saved in your browser",
+        "body": "The site saves your chosen theme, your chosen demo shopper and the width of the chat panel in your browser's local storage, so they are still set the next time you visit."
+      },
+      {
+        "title": "Not professional advice",
+        "body": "This site is for information and demonstration only, and nothing on it is professional advice."
+      }
+    ]
+  },
+  "settings": {
+    "heading": "Settings",
+    "themeLabel": "Theme",
+    "themeOptions": [
+      "Light",
+      "Dark",
+      "System"
+    ],
+    "shopperLabel": "Demo shopper",
+    "shopperHelp": "Choose Maya Chen, a Gold member in Seattle, or Jordan Reyes, a Bronze member in Boston, to see how the assistant answers each of them."
+  },
+  "footer": {
+    "builtBy": "Built by William Zhu",
+    "demoLine": "This is a demo store with fictional products."
+  }
+}

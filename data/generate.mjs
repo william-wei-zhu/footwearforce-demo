@@ -267,4 +267,16 @@ const manifest = {
   heroes: { maya: hero(maya, mayaTrailOrder), jordan: hero(jordan, jordanTrailOrder) },
 };
 writeFileSync(join(outDir, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+
+// The storefront's account page shows what the WEBSITE knows about each demo shopper: online orders only.
+// Store purchases are deliberately absent, because joining them in is Data 360's job in the demo.
+const shopperForWeb = (key, c) => ({
+  key, customer_id: c.customer_id, first_name: c.first_name, last_name: c.last_name, city: c.city, state: c.state,
+  loyalty_tier: c.loyalty_tier, loyalty_points: c.loyalty_points, member_since: c.member_since,
+  online_orders: webOrders.filter((o) => o.email === c.email).sort(byDate("order_date")).reverse()
+    .map(({ order_id, order_date, delivered_date, sku, product_name, size, unit_price, status }) =>
+      ({ order_id, order_date, delivered_date, sku, product_name, size, unit_price, status })),
+});
+writeFileSync(join(here, "..", "web", "lib", "shoppers.generated.json"),
+  JSON.stringify({ as_of: manifest.as_of, shoppers: [shopperForWeb("maya", maya), shopperForWeb("jordan", jordan)] }, null, 2) + "\n");
 console.log(JSON.stringify(manifest, null, 2));

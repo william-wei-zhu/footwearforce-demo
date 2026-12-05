@@ -1,0 +1,32 @@
+import Link from "next/link";
+import copy from "@/content/copy.json";
+
+const LINKS = [
+  { href: "/about", label: "About" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/settings", label: "Settings" },
+];
+
+export function Footer() {
+  return (
+    <footer className="border-t-2 border-line bg-sunk">
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between">
+        <div>
+          <p>{copy.footer.demoLine}</p>
+          <p>
+            <a href="https://www.linkedin.com/in/william-wei-zhu/" target="_blank" rel="noreferrer" className="underline decoration-2 underline-offset-4">
+              {copy.footer.builtBy}
+            </a>
+          </p>
+        </div>
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
+          {LINKS.map((l) => (
+            <Link key={l.href} href={l.href} className="font-bold underline decoration-2 underline-offset-4">
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </footer>
+  );
+}

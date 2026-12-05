@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light: warm paper, pine ink, rain-jacket yellow. Text is always a solid color, never a faded one. */
+:root {
+  --paper: #fbfaf2;
+  --surface: #ffffff;
+  --sunk: #eef3e6;
+  --ink: #0d2219;
+  --ink-soft: #254436;
+  --line: #0d2219;
+  --pine: #0e4a33;
+  --pine-contrast: #ffffff;
+  --sun: #ffd21f;
+  --sun-ink: #0d2219;
+  --rain: #2f8fd6;
+  --danger: #a3261b;
+  --side-open: 0px;
+}
+
+.dark {
+  --paper: #08160f;
+  --surface: #10251b;
+  --sunk: #173327;
+  --ink: #f5f7ee;
+  --ink-soft: #d3e3d6;
+  --line: #5d8a72;
+  --pine: #ffd21f;
+  --pine-contrast: #0d2219;
+  --sun: #ffd21f;
+  --sun-ink: #0d2219;
+  --rain: #7cc4f5;
+  --danger: #ff9d92;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunk: var(--sunk);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-pine: var(--pine);
+  --color-pine-contrast: var(--pine-contrast);
+  --color-sun: var(--sun);
+  --color-sun-ink: var(--sun-ink);
+  --color-rain: var(--rain);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Everything scales up together: large type for easy reading. */
+html {
+  font-size: 120%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--rain);
+  outline-offset: 2px;
+}
+
+/* One card style and two button styles for the whole site. */
+@utility card {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 1.25rem;
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  box-shadow: 0 3px 0 0 var(--line);
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 0 0 var(--line);
+  }
+  &:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 0 var(--line);
+  }
+  &:disabled {
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+    background: var(--sunk);
+    color: var(--ink-soft);
+  }
+}
+
+@utility btn-primary {
+  background: var(--sun);
+  color: var(--sun-ink);
+}
+
+@utility btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+@utility kicker {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility rise {
+  animation: rise 0.4s ease both;
+}
+
+@keyframes dot {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

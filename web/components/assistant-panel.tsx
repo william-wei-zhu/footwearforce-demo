@@ -1,0 +1,312 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import copy from "@/content/copy.json";
+import { Close, Mic, Send, Speaker, SpeakerOff } from "@/components/icons";
+import { ShopperSelect } from "@/components/shopper-select";
+import { shopperByKey, type ShopperKey } from "@/lib/shoppers";
+import { actions, SIDE_DEFAULT, useStore } from "@/lib/store";
+
+type Message = { id: number; from: "shopper" | "assistant"; text: string };
+type Problem = "error" | "not_connected" | "busy" | null;
+
+// The browser speech API is not in TypeScript's standard types everywhere, so describe the part used here.
+type Recognition = {
+  lang: string;
+  interimResults: boolean;
+  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onend: (() => void) | null;
+  onerror: (() => void) | null;
+  start(): void;
+  stop(): void;
+};
+const recognitionClass = (): (new () => Recognition) | null => {
+  if (typeof window === "undefined") return null;
+  const w = window as unknown as { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition };
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
+};
+
+export function AssistantPanel() {
+  const open = useStore((s) => s.assistantOpen);
+  const shopperKey = useStore((s) => s.shopper);
+  // Keyed by shopper, so switching shopper starts a fresh conversation. It stays mounted while
+  // closed, so reopening the panel shows the conversation where it was left.
+  return <Panel key={shopperKey} open={open} shopperKey={shopperKey} />;
+}
+
+function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) {
+  const pending = useStore((s) => s.pendingQuestion);
+  const width = useStore((s) => s.sideWidth);
+  const shopper = shopperByKey(shopperKey);
+
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [draft, setDraft] = useState("");
+  const [waiting, setWaiting] = useState(false);
+  const [problem, setProblem] = useState<Problem>(null);
+  const [lastQuestion, setLastQuestion] = useState("");
+  const [listening, setListening] = useState(false);
+  const [micNote, setMicNote] = useState(false);
+  const [speak, setSpeak] = useState(false);
+
+  const nextId = useRef(1);
+  const sessionId = useRef<string | null>(null);
+  const recognition = useRef<Recognition | null>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLTextAreaElement>(null);
+
+  const say = useCallback(
+    (text: string) => {
+      if (!speak || typeof speechSynthesis === "undefined") return;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+    },
+    [speak],
+  );
+
+  const ask = useCallback(
+    async (raw: string) => {
+      const text = raw.replace(/\s+/g, " ").trim();
+      if (!text || waiting) return;
+      setProblem(null);
+      setLastQuestion(text);
+      setDraft("");
+      setMessages((m) => [...m, { id: nextId.current++, from: "shopper", text }]);
+      setWaiting(true);
+      try {
+        const res = await fetch("/api/agent", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ message: text, shopper: shopperKey, sessionId: sessionId.current }),
+        });
+        const data = (await res.json().catch(() => ({}))) as { reply?: string; sessionId?: string; code?: string };
+        if (res.ok && data.reply) {
+          sessionId.current = data.sessionId ?? sessionId.current;
+          setMessages((m) => [...m, { id: nextId.current++, from: "assistant", text: data.reply! }]);
+          say(data.reply);
+        } else if (data.code === "not_connected") {
+          setProblem("not_connected");
+        } else if (data.code === "busy") {
+          setProblem("busy");
+        } else {
+          setProblem("error");
+        }
+      } catch {
+        setProblem("error");
+      } finally {
+        setWaiting(false);
+      }
+    },
+    [say, shopperKey, waiting],
+  );
+
+  // Opened from a button that carries a question: send it.
+  useEffect(() => {
+    if (!open || !pending) return;
+    const timer = setTimeout(() => {
+      const q = actions.takePendingQuestion();
+      if (q) void ask(q);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [open, pending, ask]);
+
+  useEffect(() => {
+    if (!open) {
+      recognition.current?.stop();
+      if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+      return;
+    }
+    input.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && actions.closeAssistant();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  useEffect(() => {
+    scroller.current?.scrollTo({ top: scroller.current.scrollHeight });
+  }, [messages, waiting, problem]);
+
+  const toggleMic = () => {
+    if (listening) {
+      recognition.current?.stop();
+      return;
+    }
+    const Rec = recognitionClass();
+    if (!Rec) {
+      setMicNote(true);
+      return;
+    }
+    const rec = new Rec();
+    rec.lang = "en-US";
+    rec.interimResults = false;
+    rec.onresult = (e) => {
+      const heard = e.results[0]?.[0]?.transcript ?? "";
+      if (heard) void ask(heard);
+    };
+    rec.onend = () => setListening(false);
+    rec.onerror = () => setListening(false);
+    recognition.current = rec;
+    setListening(true);
+    rec.start();
+  };
+
+  // Drag or use the arrow keys on the left edge to change the panel's width.
+  const onHandleDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    const handle = e.currentTarget;
+    handle.setPointerCapture(e.pointerId);
+    const move = (ev: PointerEvent) => actions.setSideWidth(window.innerWidth - ev.clientX, false);
+    const up = (ev: PointerEvent) => {
+      actions.setSideWidth(window.innerWidth - ev.clientX);
+      handle.removeEventListener("pointermove", move);
+      handle.removeEventListener("pointerup", up);
+    };
+    handle.addEventListener("pointermove", move);
+    handle.addEventListener("pointerup", up);
+  };
+  const onHandleKey = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      e.stopPropagation();
+      actions.setSideWidth(width + (e.key === "ArrowLeft" ? 24 : -24));
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      actions.setSideWidth(SIDE_DEFAULT);
+    }
+  };
+
+  const problemText = problem === "not_connected" ? copy.assistant.notConnected : problem === "busy" ? copy.assistant.busy : copy.assistant.error;
+
+  return (
+    <aside
+      aria-label={copy.assistant.title}
+      hidden={!open}
+      className={`fixed inset-0 z-40 flex-col bg-paper lg:left-auto lg:w-[var(--side-open)] lg:border-l-2 lg:border-line ${open ? "flex" : "hidden"}`}
+    >
+      <div
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="Resize the assistant panel"
+        tabIndex={0}
+        onPointerDown={onHandleDown}
+        onKeyDown={onHandleKey}
+        onDoubleClick={() => actions.setSideWidth(SIDE_DEFAULT)}
+        className="group absolute -left-2 top-0 hidden h-full w-4 cursor-col-resize touch-none select-none items-center justify-center lg:flex"
+      >
+        <span className="h-14 w-1.5 rounded-full bg-line group-hover:bg-rain group-focus-visible:bg-rain" />
+      </div>
+
+      <div className="flex items-center gap-2 border-b-2 border-line px-4 py-3">
+        <h2 className="mr-auto text-lg">{copy.assistant.title}</h2>
+        <button
+          type="button"
+          onClick={() => {
+            if (speak && typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+            setSpeak(!speak);
+          }}
+          aria-pressed={speak}
+          aria-label={speak ? copy.assistant.speakOff : copy.assistant.speakOn}
+          title={speak ? copy.assistant.speakOff : copy.assistant.speakOn}
+          className={`btn !min-h-11 !w-11 !px-0 ${speak ? "btn-primary" : "btn-secondary"}`}
+        >
+          {speak ? <Speaker /> : <SpeakerOff />}
+        </button>
+        <button type="button" onClick={() => actions.closeAssistant()} aria-label="Close the assistant" className="btn btn-secondary !min-h-11 !w-11 !px-0">
+          <Close />
+        </button>
+      </div>
+
+      <div className="border-b-2 border-line bg-sunk px-4 py-2">
+        <ShopperSelect />
+      </div>
+
+      <div ref={scroller} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+        <p className="card px-4 py-3">
+          {copy.assistant.intro.replace(/^Hi,/, `Hi ${shopper.first_name},`)}
+        </p>
+
+        {messages.length === 0 && !problem && (
+          <ul className="space-y-2">
+            {copy.assistant.examples.map((q) => (
+              <li key={q}>
+                <button type="button" onClick={() => void ask(q)} className="btn btn-secondary w-full !justify-start !rounded-2xl !text-left">
+                  {q}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {messages.map((m) => (
+          <p
+            key={m.id}
+            className={`rise max-w-[88%] whitespace-pre-wrap rounded-2xl border-2 border-line px-4 py-3 ${
+              m.from === "shopper" ? "ml-auto bg-sun text-sun-ink" : "bg-surface"
+            }`}
+          >
+            {m.text}
+          </p>
+        ))}
+
+        {waiting && (
+          <p role="status" className="flex w-fit items-center gap-2 rounded-2xl border-2 border-line bg-surface px-4 py-3">
+            <span>{copy.assistant.thinking}</span>
+            {[0, 1, 2].map((i) => (
+              <span key={i} className="h-2 w-2 rounded-full bg-ink" style={{ animation: `dot 1s ${i * 0.15}s infinite` }} />
+            ))}
+          </p>
+        )}
+
+        {problem && (
+          <div role="alert" className="card space-y-3 bg-sunk px-4 py-3">
+            <p>{problemText}</p>
+            {problem === "error" && (
+              <button type="button" onClick={() => void ask(lastQuestion)} className="btn btn-primary">
+                {copy.assistant.retry}
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          void ask(draft);
+        }}
+        className="border-t-2 border-line px-4 py-3"
+      >
+        {micNote && <p className="mb-2">{copy.assistant.micUnsupported}</p>}
+        <div className="flex items-end gap-2">
+          <textarea
+            ref={input}
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                void ask(draft);
+              }
+            }}
+            rows={1}
+            maxLength={600}
+            placeholder={listening ? "Listening" : copy.assistant.placeholder}
+            aria-label={copy.assistant.placeholder}
+            className="max-h-32 min-h-11 min-w-0 flex-1 resize-none rounded-2xl border-2 border-line bg-surface px-4 py-2 text-ink [field-sizing:content] placeholder:text-ink-soft"
+          />
+          <button
+            type="button"
+            onClick={toggleMic}
+            aria-pressed={listening}
+            aria-label={listening ? copy.assistant.micStop : copy.assistant.micStart}
+            title={listening ? copy.assistant.micStop : copy.assistant.micStart}
+            className={`btn !min-h-11 !w-11 !px-0 ${listening ? "btn-primary" : "btn-secondary"}`}
+          >
+            <Mic />
+          </button>
+          <button type="submit" disabled={waiting || !draft.trim()} aria-label={copy.assistant.send} className="btn btn-primary !min-h-11 !w-11 !px-0">
+            <Send />
+          </button>
+        </div>
+      </form>
+    </aside>
+  );
+}
