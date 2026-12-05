@@ -321,7 +321,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
           }}
           className={`relative h-8 w-14 shrink-0 cursor-pointer rounded-full border-[1.5px] border-line transition-colors disabled:cursor-default disabled:opacity-60 ${unified ? "bg-pine" : "bg-paper"}`}
         >
-          <span className={`absolute top-1/2 h-5.5 w-5.5 -translate-y-1/2 rounded-full transition-[left] ${unified ? "left-[1.85rem] bg-sun" : "left-1 bg-ink-soft"}`} />
+          <span className={`absolute top-1/2 h-5.5 w-5.5 -translate-y-1/2 rounded-full transition-[left] ${unified ? "left-[1.85rem] bg-pine-contrast" : "left-1 bg-ink-soft"}`} />
         </button>
       </div>
 
