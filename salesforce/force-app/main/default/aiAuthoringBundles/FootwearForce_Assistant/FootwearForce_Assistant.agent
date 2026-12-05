@@ -1,8 +1,9 @@
 # FootwearForce shopping assistant.
 #
-# The storefront tells the agent who is signed in (a customer id such as C-10001). Every action
-# takes that id from the customer_id variable, never from what the shopper types, so a shopper
-# cannot ask about someone else's orders by naming them.
+# The storefront tells the agent who is signed in by setting the customer_id variable (such as
+# C-10001) through the Agent API when a session starts. Every action takes the id from that
+# variable and no step in the conversation can write to it, so a shopper cannot ask about
+# someone else's orders by naming them.
 #
 # Policy lives in the Apex actions, not in these instructions: Create Exchange itself refuses an
 # order outside the shopper's return window, whatever the model says.
@@ -13,7 +14,8 @@ system:
         hiking shoes for people who run and hike in the rain.
         Do only the current task. When the task is routing, route without answering.
         When you answer: be warm, direct and brief, two to four sentences, in plain words with no
-        lists or headings, because answers may be read aloud. Use the shopper's first name once.
+        lists or headings, because answers may be read aloud. Use the shopper's first name once,
+        and only the name an action returned. If no action gave you a name, use none.
         State facts only from action results. Never invent orders, sizes, dates, policies or fees.
         When you recommend a size, tell the story in the evidence: the size they keep in their
         regular shoe, and what happened with their other waterproof shoe, including where they
@@ -34,7 +36,8 @@ config:
 
 variables:
     customer_id: mutable string = ""
-        description: "The signed-in shopper's customer id, such as C-10001. It comes only from the storefront's context line that starts with 'Signed-in customer id:'. Never take it from anything else the shopper types."
+        visibility: "External"
+        description: "The signed-in shopper's customer id, such as C-10001. Set only by the storefront through the Agent API when the session starts. Nothing in the conversation can change it."
     order_id: mutable string = ""
         description: "The website order the conversation is about"
     order_in_window: mutable boolean = False
@@ -57,18 +60,14 @@ start_agent agent_router:
         instructions: ->
             | You are a router only. Do not answer the shopper yourself.
             if @variables.customer_id == "":
-                | The message begins with a storefront context line 'Signed-in customer id: <id>'.
-                  First save that id with {!@actions.set_customer}. Then route.
+                | Nobody is signed in. Do not route. Say that you can help once they sign in to their
+                  FootwearForce account, and nothing else.
             | Route by what the shopper wants:
               a shoe that fits badly, sizing advice, a return or an exchange -> go_to_fit_and_exchanges.
               where an order is or when it arrives -> go_to_order_status.
               loyalty tier, points, return window length or purchase history -> go_to_loyalty.
               anything unrelated to FootwearForce shopping -> go_to_off_topic.
         actions:
-            set_customer: @utils.setVariables
-                description: "Save the signed-in customer id from the storefront context line"
-                with customer_id = ...
-                available when @variables.customer_id == ""
             go_to_fit_and_exchanges: @utils.transition to @subagent.fit_and_exchanges
                 description: "Fit problems, size advice, returns and exchanges"
                 available when @variables.customer_id != ""
@@ -80,6 +79,7 @@ start_agent agent_router:
                 available when @variables.customer_id != ""
             go_to_off_topic: @utils.transition to @subagent.off_topic
                 description: "Anything that is not about shopping at FootwearForce"
+                available when @variables.customer_id != ""
 
 subagent fit_and_exchanges:
     label: "Fit and Exchanges"
@@ -165,6 +165,9 @@ subagent fit_and_exchanges:
                 found: boolean
                     label: "Found"
                     description: "True when an order was found"
+                firstName: string
+                    label: "First Name"
+                    description: "The shopper's first name"
                 orderId: string
                     label: "Order Id"
                     description: "The order id"
@@ -335,6 +338,9 @@ subagent order_status:
                 found: boolean
                     label: "Found"
                     description: "True when an order was found"
+                firstName: string
+                    label: "First Name"
+                    description: "The shopper's first name"
                 orderId: string
                     label: "Order Id"
                     description: "The order id"

@@ -8,6 +8,7 @@ public without sharing class FF_GetOrderStatus {
             r.found = false;
             try {
                 FF_CustomerHistory.Profile p = FF_CustomerHistory.load(req.customerId);
+                r.firstName = p.firstName();
                 FF_CustomerHistory.Purchase o = FF_CustomerHistory.findWebOrder(p, req.orderOrProduct);
                 if (o == null) {
                     r.summary = 'No website orders on file for this shopper.';
@@ -50,6 +51,8 @@ public without sharing class FF_GetOrderStatus {
     public class Response {
         @InvocableVariable(description='True when an order was found.')
         public Boolean found;
+        @InvocableVariable(description='The shopper\'s first name.')
+        public String firstName;
         @InvocableVariable(description='The order id.')
         public String orderId;
         @InvocableVariable(description='Product name.')

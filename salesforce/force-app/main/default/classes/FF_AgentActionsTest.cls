@@ -93,6 +93,7 @@ private class FF_AgentActionsTest {
         req.orderOrProduct = 'trail runners';
         FF_GetOrderStatus.Response maya = FF_GetOrderStatus.run(new List<FF_GetOrderStatus.Request>{ req })[0];
         Assert.areEqual('W-3', maya.orderId);
+        Assert.areEqual('Maya', maya.firstName);
         Assert.isTrue(maya.withinReturnWindow);
         Assert.areEqual(83, maya.daysLeftInWindow);
 
