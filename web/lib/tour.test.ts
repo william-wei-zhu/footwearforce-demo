@@ -1,0 +1,72 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { canUse, holeFor, phaseOf, placeCard, QUIET_CHAT, stepsFor, targetOf } from "./tour.ts";
+
+const screen = { width: 1440, height: 900 };
+const card = { width: 430, height: 300 };
+
+test("wide screens get the welcome and seven steps, phones the welcome and three", () => {
+  assert.deepEqual(stepsFor(false).map((s) => s.id), ["welcome", "chat", "ask", "switch", "profiles", "account", "insights", "about"]);
+  assert.deepEqual(stepsFor(true).map((s) => s.id), ["welcome", "phoneChat", "insights", "about"]);
+});
+
+test("on a phone the page steps close the chat, which would cover them", () => {
+  for (const step of stepsFor(true)) if (step.path) assert.equal(step.chat, "closed");
+});
+
+test("the ask step moves from the question to the answer", () => {
+  assert.equal(phaseOf("ask", QUIET_CHAT), "todo");
+  assert.equal(phaseOf("ask", { ...QUIET_CHAT, waiting: true }), "waiting");
+  assert.equal(phaseOf("ask", { ...QUIET_CHAT, answers: 1 }), "done");
+  assert.equal(targetOf("ask", "todo"), "starter");
+  assert.equal(targetOf("ask", "done"), "chat");
+});
+
+test("the switch step needs the switch off and then an answer given without the unified profile", () => {
+  const asked = { ...QUIET_CHAT, answers: 1 };
+  assert.equal(phaseOf("switch", asked), "todo");
+  assert.equal(phaseOf("switch", { ...asked, unified: false }), "flipped");
+  assert.equal(phaseOf("switch", { ...asked, unified: false, waiting: true }), "waiting");
+  assert.equal(phaseOf("switch", { ...asked, unified: false, answers: 2, webOnlyAnswers: 1 }), "done");
+  // Switching it back on afterwards does not undo the step.
+  assert.equal(phaseOf("switch", { ...asked, unified: true, answers: 2, webOnlyAnswers: 1 }), "done");
+  assert.equal(targetOf("switch", "todo"), "switch");
+  assert.equal(targetOf("switch", "flipped"), "starter");
+});
+
+test("only the steps with something to do let the visitor use the highlight", () => {
+  assert.equal(canUse("chat", "todo"), false);
+  assert.equal(canUse("profiles", "todo"), false);
+  assert.equal(canUse("ask", "todo"), true);
+  assert.equal(canUse("ask", "waiting"), false);
+  assert.equal(canUse("switch", "flipped"), true);
+});
+
+test("the highlight is cut to the screen and dropped when nothing of it shows", () => {
+  assert.deepEqual(holeFor({ left: 0, top: -50, width: 560, height: 2000 }, screen), { left: 0, top: 0, width: 566, height: 900 });
+  assert.equal(holeFor({ left: 100, top: 1200, width: 300, height: 80 }, screen), null);
+});
+
+test("the card sits in the middle when it points at nothing", () => {
+  assert.deepEqual(placeCard(null, card, screen), { left: 505, top: 300 });
+});
+
+test("the card sits to the right of the chat panel, level with its middle", () => {
+  assert.deepEqual(placeCard({ left: 0, top: 0, width: 560, height: 900 }, card, screen), { left: 576, top: 300 });
+});
+
+test("the card sits level with the top of a short thing beside it", () => {
+  assert.deepEqual(placeCard({ left: 16, top: 400, width: 528, height: 48 }, card, screen), { left: 560, top: 400 });
+});
+
+test("the card goes under something wide, and to the left of something at the right edge", () => {
+  assert.deepEqual(placeCard({ left: 300, top: 200, width: 1120, height: 120 }, card, screen), { left: 300, top: 336 });
+  assert.deepEqual(placeCard({ left: 1300, top: 60, width: 128, height: 44 }, card, screen), { left: 854, top: 60 });
+});
+
+test("with no room on any side the card takes the bottom right corner and stays on screen", () => {
+  assert.deepEqual(placeCard({ left: 0, top: 0, width: 1440, height: 900 }, card, screen), { left: 998, top: 588 });
+  const small = { width: 360, height: 640 };
+  const spot = placeCard({ left: 0, top: 0, width: 360, height: 640 }, { width: 336, height: 280 }, small);
+  assert.ok(spot.left >= 12 && spot.left + 336 <= small.width - 12);
+});

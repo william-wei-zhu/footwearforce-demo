@@ -108,7 +108,7 @@ async function Dashboard() {
       <div className="mt-6">
         <Freshness at={d.generatedAt} live={live} />
       </div>
-      <dl className="mt-8 grid grid-cols-2 border-l-[1.5px] border-t-[1.5px] border-line md:grid-cols-4">
+      <dl data-tour="insights-stats" className="mt-8 grid grid-cols-2 border-l-[1.5px] border-t-[1.5px] border-line md:grid-cols-4">
         {stats.map((s) => (
           <div key={s.label} className="border-b-[1.5px] border-r-[1.5px] border-line px-5 py-5">
             <dd className="text-4xl font-semibold tabular-nums">{s.value}</dd>

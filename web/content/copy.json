@@ -624,5 +624,69 @@
     },
     "fictionalNote": "The FootwearForce brand, its stores, its customers and all of the data on this page are fictional.",
     "loading": "Reading the latest numbers from Salesforce."
+  },
+  "tour": {
+    "start": "Take the tour",
+    "startShort": "Tour",
+    "begin": "Start the tour",
+    "skip": "Not now",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Explore on your own",
+    "end": "End the tour",
+    "stepOf": "Step {n} of {total}",
+    "dialogLabel": "Guided tour",
+    "waiting": "Puddles is working on the answer",
+    "problem": "Puddles cannot answer right now, but you can keep going with Next.",
+    "repo": "See the code on GitHub",
+    "products": {
+      "salesforce": "Salesforce",
+      "agentforce": "Agentforce",
+      "data360": "Data 360"
+    },
+    "steps": {
+      "welcome": {
+        "title": "See what Salesforce adds here",
+        "body": "FootwearForce is a demo store that runs on Salesforce Agentforce and Data 360. This one-minute tour shows what they add for the shopper and for the business."
+      },
+      "chat": {
+        "title": "Meet Puddles, the shopping assistant",
+        "body": "Puddles is an Agentforce agent, so it acts as well as answers. It runs Apex actions in Salesforce to look up orders, work out a size from purchase history, set up exchanges and place demo orders."
+      },
+      "ask": {
+        "title": "Ask about a tight shoe",
+        "body": "You are signed in as Maya Chen, a Gold member. Click this question to send it to Puddles as her, and the answer should arrive within a few seconds.",
+        "doneTitle": "Size 10, thanks to her store receipts",
+        "doneBody": "Puddles should recommend size 10, with the yellow \"Used the unified profile\" badge under it. Data 360 joined Maya's store receipts, which carry only her phone number, to her web orders."
+      },
+      "switch": {
+        "title": "Now turn off Data 360",
+        "body": "This switch decides whether Puddles sees Maya's unified profile or only her website orders. Turn it off to see what the same agent says without Data 360.",
+        "flippedTitle": "Ask the same question again",
+        "flippedBody": "The unified profile is now off, so Puddles sees website orders only. Click the same question again to send it as Maya.",
+        "doneTitle": "Same shopper, different answer",
+        "doneBody": "This time Puddles should recommend size 9.5. Without the store data it only sees her website orders, so it misses the store return that showed a 9.5 was too small and a 10 fit."
+      },
+      "profiles": {
+        "title": "Switch between two shoppers",
+        "body": "Maya is Gold and Jordan is Bronze, so the same question gets them different answers. The return policy is enforced in Salesforce, and the server tells the agent who is signed in, so chat text cannot change the customer."
+      },
+      "account": {
+        "title": "Chat orders are saved in Salesforce",
+        "body": "When you place a demo order in the chat, Puddles writes it to Salesforce as an ordinary record. It shows up in this list, read back from Salesforce and labelled \"Ordered with Puddles\"."
+      },
+      "insights": {
+        "title": "What the business sees",
+        "body": "These figures are read live from Salesforce, starting with the customers Data 360 unified. Scroll down for an estimate of what wrong sizes cost, the agent's ten automated checks, and the exchanges and orders Puddles made."
+      },
+      "about": {
+        "title": "How it is built",
+        "body": "This diagram shows Data 360 matching 1,936 records from the loyalty CRM, web orders and store sales into 399 customers. The rest of the page follows one question through Agentforce and Apex and back."
+      },
+      "phoneChat": {
+        "title": "Puddles and the Data 360 switch",
+        "body": "Puddles is an Agentforce agent that acts in Salesforce. After the tour, ask \"My Trail Runners are too tight\" as Maya, and it should recommend size 10 with this switch on and 9.5 with it off."
+      }
+    }
   }
 }

@@ -12,7 +12,7 @@ import Image from "next/image";
 import { Close, Database, Mic, Send, Speaker, SpeakerOff } from "@/components/icons";
 import { ShopperMenu } from "@/components/shopper-menu";
 import { shopperByKey, type ShopperKey } from "@/lib/shoppers";
-import { actions, SIDE_DEFAULT, useStore } from "@/lib/store";
+import { actions, getState, SIDE_DEFAULT, useStore } from "@/lib/store";
 
 // A "note" is a line the panel adds itself, such as the unified profile being switched on or off.
 type Message = { id: number; from: "shopper" | "assistant" | "note"; text: string; cards?: Card[]; steps?: Step[]; ms?: number; webOnly?: boolean };
@@ -37,9 +37,10 @@ const recognitionClass = (): (new () => Recognition) | null => {
 export function AssistantPanel() {
   const open = useStore((s) => s.assistantOpen);
   const shopperKey = useStore((s) => s.shopper);
-  // Keyed by shopper, so switching shopper starts a fresh conversation. It stays mounted while
-  // closed, so reopening the panel shows the conversation where it was left.
-  return <Panel key={shopperKey} open={open} shopperKey={shopperKey} />;
+  const epoch = useStore((s) => s.chatEpoch);
+  // Keyed by shopper, so switching shopper starts a fresh conversation, as does the guided tour. It
+  // stays mounted while closed, so reopening the panel shows the conversation where it was left.
+  return <Panel key={`${shopperKey}-${epoch}`} open={open} shopperKey={shopperKey} />;
 }
 
 function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) {
@@ -90,6 +91,8 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
       setDraft("");
       setMessages((m) => [...m, { id: nextId.current++, from: "shopper", text }]);
       setWaiting(true);
+      actions.noteChat({ waiting: true, problem: false });
+      let answered = false;
       try {
         const res = await fetch("/api/agent", {
           method: "POST",
@@ -101,6 +104,8 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
           sessionId.current = data.sessionId ?? sessionId.current;
           const cards = Array.isArray(data.cards) ? data.cards : [];
           setMessages((m) => [...m, { id: nextId.current++, from: "assistant", text: data.reply!, cards, steps: Array.isArray(data.steps) ? data.steps : undefined, ms: data.ms, webOnly: !unified }]);
+          answered = true;
+          actions.noteAnswer(!unified);
           // Something was just made in Salesforce: Puddles celebrates.
           if (cards.some((card) => card.kind === "exchange" || card.kind === "placed")) setCheering(true);
           // A new order goes straight onto the account page.
@@ -133,6 +138,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
         setProblem("error");
       } finally {
         setWaiting(false);
+        actions.noteChat({ waiting: false, problem: !answered });
       }
     },
     [say, speak, shopperKey, waiting, unified],
@@ -155,7 +161,8 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
       return;
     }
     input.current?.focus({ preventScroll: true });
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && actions.closeAssistant();
+    // During the guided tour, Escape ends the tour and leaves the panel as it is.
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && !getState().tour.active && actions.closeAssistant();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -250,6 +257,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
 
   return (
     <aside
+      data-tour="chat"
       aria-label={copy.assistant.title}
       hidden={!open}
       className={`fixed inset-0 z-40 flex-col bg-paper lg:right-auto lg:w-[var(--side-open)] lg:border-r lg:border-line ${open ? "flex" : "hidden"}`}
@@ -298,7 +306,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
         </button>
       </div>
 
-      <div className={`flex items-center gap-3 border-b border-line px-4 py-2 ${unified ? "bg-surface" : "bg-sunk"}`}>
+      <div data-tour="switch" className={`flex items-center gap-3 border-b border-line px-4 py-2 ${unified ? "bg-surface" : "bg-sunk"}`}>
         <Database className={`h-5 w-5 shrink-0 ${unified ? "text-pine" : "text-ink-soft"}`} />
         <p className="min-w-0 flex-1 leading-tight">
           <span className="block text-[0.85rem] font-semibold">{copy.assistant.profile.label}</span>
@@ -318,6 +326,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
             setProblem(null);
             setMessages((m) => [...m, { id: nextId.current++, from: "note", text: unified ? copy.assistant.profile.switchedOff : copy.assistant.profile.switchedOn }]);
             setUnified(!unified);
+            actions.noteChat({ unified: !unified, problem: false });
           }}
           className={`relative h-8 w-14 shrink-0 cursor-pointer rounded-full border-[1.5px] border-line transition-colors disabled:cursor-default disabled:opacity-60 ${unified ? "bg-pine" : "bg-paper"}`}
         >
@@ -363,9 +372,9 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
         {/* Starter questions: at the start, and again after the profile switch is flipped, so the same question can be asked both ways. */}
         {(messages.length === 0 || last?.from === "note") && !problem && !waiting && (
           <ul className="space-y-2">
-            {copy.assistant.examples.map((q) => (
+            {copy.assistant.examples.map((q, i) => (
               <li key={q}>
-                <button type="button" onClick={() => void ask(q)} className="w-full cursor-pointer rounded-sm border border-line px-4 py-2.5 text-left hover:border-ink">
+                <button type="button" data-tour={i === 0 ? "starter" : undefined} onClick={() => void ask(q)} className="w-full cursor-pointer rounded-sm border border-line px-4 py-2.5 text-left hover:border-ink">
                   {q}
                 </button>
               </li>

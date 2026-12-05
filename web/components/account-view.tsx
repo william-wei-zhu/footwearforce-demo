@@ -68,9 +68,9 @@ export function AccountView() {
       </div>
 
       {orders.length === 0 ? (
-        <p className="card mt-5 px-5 py-4">{copy.account.empty}</p>
+        <p data-tour="orders" className="card mt-5 px-5 py-4">{copy.account.empty}</p>
       ) : (
-        <ul className="mt-5 space-y-3">
+        <ul data-tour="orders" className="mt-5 space-y-3">
           {orders.map((o) => {
             const product = productBySku(o.sku);
             const fromChat = chat.has(o.order_id);

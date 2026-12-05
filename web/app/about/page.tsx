@@ -3,6 +3,7 @@ import Image from "next/image";
 import copy from "@/content/copy.json";
 import { AboutSteps, StepMark } from "@/components/about-steps";
 import { AskButton } from "@/components/ask-button";
+import { TourButton } from "@/components/tour-button";
 import { Arrow, Bolt, Cart, Code, Database, Globe, Lock, Medal, Shield, Speaker, Sparkle, Store, User } from "@/components/icons";
 
 export const metadata: Metadata = { title: copy.about.heading };
@@ -43,7 +44,7 @@ export default function About() {
       {/* Three sources become one customer. */}
       <section className={block}>
         <h2 className={h2}>{a.unifyHeading}</h2>
-        <div className="mt-6 grid items-stretch gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
+        <div data-tour="about-unify" className="mt-6 grid items-stretch gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
           <ul className="grid gap-3">
             {a.sources.map((s) => {
               const Icon = SOURCE[s.key].icon;
@@ -185,6 +186,7 @@ export default function About() {
 
       <div className="mt-12 flex flex-wrap items-center gap-3">
         <AskButton label={copy.home.assistantCta} />
+        <TourButton />
         <a href={a.repoUrl} target="_blank" rel="noreferrer" className="btn btn-secondary">
           <Code className="h-5 w-5" />
           {a.repoLabel}

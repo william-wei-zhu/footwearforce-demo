@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { DEFAULT_SHOPPER, isShopperKey, type OnlineOrder, type ShopperKey } from "./shoppers";
+import { type ChatSignal, QUIET_CHAT, stepsFor } from "./tour";
 
 // A tiny shared store. The server and the first browser render both use the defaults, and the saved
 // values are applied right after, so the page the server sent and the page the browser builds agree.
@@ -19,6 +20,12 @@ type State = {
   voice: boolean;
   /** Orders placed in the chat during this visit, newest first: the account page shows them at once and then reads Salesforce. */
   placed: PlacedOrder[];
+  /** The guided tour: whether it is running, which step it is on, and whether it is the short one for small screens. */
+  tour: { active: boolean; index: number; compact: boolean };
+  /** What the tour needs to know about the conversation, reported by the panel. */
+  chat: ChatSignal;
+  /** Raised to start the conversation afresh, which the tour does so its first question is always on screen. */
+  chatEpoch: number;
 };
 
 export type PlacedOrder = OnlineOrder & { shopper: ShopperKey; quantity: number };
@@ -36,6 +43,9 @@ const initial: State = {
   sideWidth: SIDE_DEFAULT,
   voice: true,
   placed: [],
+  tour: { active: false, index: 0, compact: false },
+  chat: QUIET_CHAT,
+  chatEpoch: 0,
 };
 
 let state = initial;
@@ -50,6 +60,9 @@ const subscribe = (l: () => void) => {
   listeners.add(l);
   return () => listeners.delete(l);
 };
+
+/** The current values, for code that reacts to an event and is not drawing anything. */
+export const getState = () => state;
 
 export function useStore<T>(selector: (s: State) => T): T {
   return useSyncExternalStore(
@@ -102,7 +115,8 @@ export const actions = {
   },
   setShopper(shopper: ShopperKey) {
     save("ff-shopper", shopper);
-    set({ shopper });
+    // The panel starts a new conversation for the new shopper, so what the tour knew about the old one goes too.
+    set(shopper === state.shopper ? { shopper } : { shopper, chat: QUIET_CHAT });
   },
   setTheme(theme: ThemeChoice) {
     save("ff-theme", theme);
@@ -129,6 +143,44 @@ export const actions = {
   /** Notes an order the assistant just placed, for this visit only. Salesforce keeps the lasting record. */
   addPlacedOrder(order: PlacedOrder) {
     set({ placed: [order, ...state.placed.filter((o) => o.order_id !== order.order_id)].slice(0, 20) });
+  },
+  /** The panel reports what happened in the conversation. */
+  noteChat(patch: Partial<ChatSignal>) {
+    set({ chat: { ...state.chat, ...patch } });
+  },
+  noteAnswer(webOnly: boolean) {
+    set({ chat: { ...state.chat, answers: state.chat.answers + 1, webOnlyAnswers: state.chat.webOnlyAnswers + (webOnly ? 1 : 0) } });
+  },
+  /**
+   * Starts the tour from its first card. The tour's story is Maya's, so it signs her in, and it
+   * begins a new conversation so that her first question is there to be asked.
+   */
+  startTour() {
+    save("ff-shopper", DEFAULT_SHOPPER);
+    set({
+      shopper: DEFAULT_SHOPPER,
+      chat: QUIET_CHAT,
+      chatEpoch: state.chatEpoch + 1,
+      pendingQuestion: null,
+      tour: { active: true, index: 0, compact: window.innerWidth < 1024 },
+    });
+  },
+  /** Moves the tour on or back by one card. Past the last card, the tour ends. */
+  moveTour(by: 1 | -1) {
+    if (!state.tour.active) return;
+    const steps = stepsFor(state.tour.compact);
+    const index = state.tour.index + by;
+    if (index >= steps.length) return actions.endTour();
+    if (index < 0) return;
+    const chat = steps[index].chat;
+    if (chat === "open" && !state.assistantOpen) actions.openAssistant();
+    if (chat === "closed" && state.assistantOpen) actions.closeAssistant();
+    set({ tour: { ...state.tour, index } });
+  },
+  /** Ends the tour, finished or not, and remembers that this visitor has had it. */
+  endTour() {
+    save("ff-tour", "done");
+    set({ tour: { ...state.tour, active: false } });
   },
   setSideWidth(w: number, persist = true) {
     const sideWidth = clampSide(w);

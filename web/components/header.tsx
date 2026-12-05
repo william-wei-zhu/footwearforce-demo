@@ -5,6 +5,7 @@ import Link from "next/link";
 import copy from "@/content/copy.json";
 import { Moon, Sun } from "@/components/icons";
 import { ShopperMenu } from "@/components/shopper-menu";
+import { TourButton } from "@/components/tour-button";
 import { actions, useStore } from "@/lib/store";
 
 const NAV = [
@@ -61,6 +62,7 @@ export function Header() {
           </nav>
 
           <div className="ml-auto flex min-w-0 items-center gap-2">
+            <TourButton variant="header" />
             <button
               type="button"
               onClick={toggleTheme}

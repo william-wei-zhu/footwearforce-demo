@@ -40,6 +40,8 @@ Shoppers can also order in the chat, for example with "I'd like to order new tra
 
 ## What to look at on the live site
 
+A guided tour starts on a first visit and walks through the points below in about a minute: it highlights the chat, has you ask Maya's question with the unified profile on and then off, and then visits the Account, Insights and About pages. It can be restarted from the "Take the tour" button in the header or footer, or by opening https://footwearforce.space/?tour=1, which is a convenient link to share.
+
 | Page | What it shows |
 | --- | --- |
 | Home (`/`) | Best sellers and the Puddles assistant panel, which sits on the left on wide screens. The panel has Puddles in its header, changing pose as he waves, thinks, talks and celebrates; a small profile menu for the signed-in shopper; the "Data 360 unified profile" switch; three starter questions ("My Trail Runners are too tight", "I'd like to order new trail runners" and "Where is my latest order?"); cards in the replies; a microphone; and read-aloud. When the panel is closed, a large yellow "Chat with Puddles" launcher opens it again (a bar across the bottom of a phone screen, a button in the corner on wider screens). |
@@ -139,6 +141,7 @@ The files most worth reading:
 | `web/components/assistant-panel.tsx` | The chat panel, including the "Data 360 unified profile" switch. |
 | `web/components/puddles.tsx` | The animated Puddles in the chat header, with his wave, think, talk and cheer poses. |
 | `web/components/shopper-menu.tsx` and `web/components/chat-launcher.tsx` | The profile menu (in the header, the panel and the settings page) and the large launcher shown when the panel is closed. |
+| `web/lib/tour.ts`, `web/components/tour.tsx` | The guided tour: the steps and the card placement as tested data and functions, and the overlay that draws them. |
 | `web/lib/store.ts` | The small browser-side store: shopper, theme, panel state, read-aloud and orders placed during the visit, saved in local storage. |
 | `web/lib/suggest.ts` | The follow-up questions offered under each reply, chosen in the browser from the reply's words. |
 | `web/lib/products.ts` | The site's catalog, which is the source of every product name, price and picture in the cards. |

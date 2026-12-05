@@ -48,6 +48,7 @@ export function ShopperMenu({ variant = "header" }: { variant?: "header" | "pane
       <div ref={root} className="relative min-w-0">
         <button
           type="button"
+          data-tour={variant === "header" ? "profile" : undefined}
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-controls={id}

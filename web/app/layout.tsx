@@ -6,6 +6,7 @@ import { ChatLauncher } from "@/components/chat-launcher";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Shell } from "@/components/shell";
+import { Tour } from "@/components/tour";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Shell>
         <ChatLauncher />
         <AssistantPanel />
+        <Tour />
       </body>
     </html>
   );

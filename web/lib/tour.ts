@@ -1,0 +1,139 @@
+// The guided tour, as data. The component in components/tour.tsx draws whatever this file says, so
+// the order of the steps, what each one points at and where its card goes can be tested without a browser.
+
+export type TourStepId = "welcome" | "chat" | "ask" | "switch" | "profiles" | "account" | "insights" | "about" | "phoneChat";
+
+/** Which Salesforce product a step is about; the card shows its logo. */
+export type TourProduct = "salesforce" | "agentforce" | "data360";
+
+/** Where a step with something to do has got to. Steps with nothing to do are always "todo". */
+export type TourPhase = "todo" | "flipped" | "waiting" | "done";
+
+export type TourStep = {
+  id: TourStepId;
+  product: TourProduct;
+  /** The page the step lives on. Without one, the step works on whichever page is open. */
+  path?: string;
+  /** Opens or closes Puddles' panel when the step starts. */
+  chat?: "open" | "closed";
+};
+
+/** What the tour needs to know about the chat, reported by the panel as things happen. */
+export type ChatSignal = {
+  /** The "Data 360 unified profile" switch. */
+  unified: boolean;
+  waiting: boolean;
+  /** Replies received in this conversation. */
+  answers: number;
+  /** How many of those were given with the unified profile switched off. */
+  webOnlyAnswers: number;
+  problem: boolean;
+};
+
+export const QUIET_CHAT: ChatSignal = { unified: true, waiting: false, answers: 0, webOnlyAnswers: 0, problem: false };
+
+const WIDE: TourStep[] = [
+  { id: "welcome", product: "salesforce" },
+  { id: "chat", product: "agentforce", chat: "open" },
+  { id: "ask", product: "data360", chat: "open" },
+  { id: "switch", product: "data360", chat: "open" },
+  { id: "profiles", product: "salesforce" },
+  { id: "account", product: "salesforce", path: "/account" },
+  { id: "insights", product: "data360", path: "/insights" },
+  { id: "about", product: "salesforce", path: "/about" },
+];
+
+// On a phone the open chat covers the whole page, so the three chat steps become one.
+const COMPACT: TourStep[] = [
+  { id: "welcome", product: "salesforce" },
+  { id: "phoneChat", product: "data360", chat: "open" },
+  { id: "insights", product: "data360", path: "/insights", chat: "closed" },
+  { id: "about", product: "salesforce", path: "/about", chat: "closed" },
+];
+
+export const stepsFor = (compact: boolean): TourStep[] => (compact ? COMPACT : WIDE);
+
+/** How far a step has got, worked out from the chat alone so that going Back and Next again stays right. */
+export function phaseOf(id: TourStepId, chat: ChatSignal): TourPhase {
+  if (id === "ask") {
+    if (chat.answers > 0) return "done";
+    return chat.waiting ? "waiting" : "todo";
+  }
+  if (id === "switch") {
+    if (chat.webOnlyAnswers > 0) return "done";
+    if (chat.unified) return "todo";
+    return chat.waiting ? "waiting" : "flipped";
+  }
+  return "todo";
+}
+
+/** The `data-tour` name of the element a step points at, or null for a card in the middle of the screen. */
+export function targetOf(id: TourStepId, phase: TourPhase): string | null {
+  switch (id) {
+    case "welcome":
+      return null;
+    case "chat":
+      return "chat";
+    case "ask":
+      return phase === "todo" ? "starter" : "chat";
+    case "switch":
+      return phase === "todo" ? "switch" : phase === "flipped" ? "starter" : "chat";
+    case "phoneChat":
+      return "switch";
+    case "profiles":
+      return "profile";
+    case "account":
+      return "orders";
+    case "insights":
+      return "insights-stats";
+    case "about":
+      return "about-unify";
+  }
+}
+
+/** Whether the visitor may use what is highlighted. Elsewhere the highlight is only something to look at. */
+export function canUse(id: TourStepId, phase: TourPhase): boolean {
+  if (id === "ask" || id === "switch") return phase !== "waiting";
+  return id === "phoneChat";
+}
+
+export type Box = { left: number; top: number; width: number; height: number };
+export type Size = { width: number; height: number };
+
+const GAP = 16;
+const EDGE = 12;
+const clamp = (n: number, low: number, high: number) => Math.max(low, Math.min(high, n));
+
+/** The part of a box that is on screen, grown a little so the highlight does not touch what it frames. */
+export function holeFor(target: Box, screen: Size, pad = 6): Box | null {
+  const left = Math.max(0, target.left - pad);
+  const top = Math.max(0, target.top - pad);
+  const right = Math.min(screen.width, target.left + target.width + pad);
+  const bottom = Math.min(screen.height, target.top + target.height + pad);
+  if (right - left < 8 || bottom - top < 8) return null;
+  return { left, top, width: right - left, height: bottom - top };
+}
+
+/**
+ * Where the card goes: beside what it describes, on the first side with room (right, left, below,
+ * above). When no side has room, it sits in the bottom right corner of the screen, over the highlight.
+ * Without anything to point at, it sits in the middle.
+ */
+export function placeCard(hole: Box | null, card: Size, screen: Size): { left: number; top: number } {
+  const maxLeft = Math.max(EDGE, screen.width - card.width - EDGE);
+  const maxTop = Math.max(EDGE, screen.height - card.height - EDGE);
+  if (!hole) return { left: clamp((screen.width - card.width) / 2, EDGE, maxLeft), top: clamp((screen.height - card.height) / 2, EDGE, maxTop) };
+
+  const right = hole.left + hole.width;
+  const bottom = hole.top + hole.height;
+  // Beside something tall, the card sits level with its middle; beside something short, level with its top.
+  const tall = hole.height > screen.height * 0.6;
+  const beside = clamp(tall ? hole.top + (hole.height - card.height) / 2 : hole.top, EDGE, maxTop);
+  const along = clamp(hole.left, EDGE, maxLeft);
+
+  if (right + GAP + card.width + EDGE <= screen.width) return { left: right + GAP, top: beside };
+  if (hole.left - GAP - card.width - EDGE >= 0) return { left: hole.left - GAP - card.width, top: beside };
+  if (bottom + GAP + card.height + EDGE <= screen.height) return { left: along, top: bottom + GAP };
+  if (hole.top - GAP - card.height - EDGE >= 0) return { left: along, top: hole.top - GAP - card.height };
+  return { left: maxLeft, top: maxTop };
+}

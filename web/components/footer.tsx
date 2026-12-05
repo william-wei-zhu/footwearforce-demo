@@ -1,5 +1,6 @@
 import Link from "next/link";
 import copy from "@/content/copy.json";
+import { TourButton } from "@/components/tour-button";
 
 const LINKS = [
   { href: "/insights", label: "Insights" },
@@ -27,6 +28,7 @@ export function Footer() {
               {l.label}
             </Link>
           ))}
+          <TourButton variant="link" />
         </nav>
       </div>
     </footer>
