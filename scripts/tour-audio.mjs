@@ -47,7 +47,7 @@ if (!key) {
 }
 
 /** One card read aloud, as cleaned 24 kHz 16-bit mono samples. */
-async function speak(text) {
+async function speak(text, tries = 8) {
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": key },
@@ -56,6 +56,12 @@ async function speak(text) {
       generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } } } },
     }),
   });
+  // The free tier allows only a few readings a minute: wait for the next minute and go on.
+  if (res.status === 429 && tries > 1) {
+    process.stdout.write("(rate limit, waiting) ");
+    await new Promise((r) => setTimeout(r, 40_000));
+    return speak(text, tries - 1);
+  }
   if (!res.ok) throw new Error(`Gemini answered ${res.status}: ${(await res.text()).slice(0, 300)}`);
   const data = await res.json();
   const parts = data.candidates?.[0]?.content?.parts ?? [];
@@ -105,10 +111,16 @@ for (const clip of clips) {
     next.clips[clip.id] = saved.clips[clip.id];
     continue;
   }
+  // The words are part of the file name, so a browser never plays an old recording for new words,
+  // and a file left by a run that stopped part way is found again instead of being recorded twice.
+  const name = `${clip.id}.${createHash("sha256").update(`${VOICE}:${clip.text}`).digest("hex").slice(0, 8)}`;
+  const left = all ? undefined : [`${name}.m4a`, `${name}.wav`].find((file) => existsSync(join(outDir, file)));
+  if (left) {
+    next.clips[clip.id] = { file: left, text: clip.text };
+    continue;
+  }
   process.stdout.write(`Recording ${clip.id} ... `);
   const samples = await speak(clip.text);
-  // The words are part of the file name, so a browser never plays an old recording for new words.
-  const name = `${clip.id}.${createHash("sha256").update(`${VOICE}:${clip.text}`).digest("hex").slice(0, 8)}`;
   next.clips[clip.id] = { file: save(name, samples), text: clip.text, seconds: Math.round((samples.length / RATE) * 10) / 10 };
   recorded++;
   console.log(`${next.clips[clip.id].seconds} s`);
