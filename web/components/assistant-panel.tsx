@@ -371,9 +371,11 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
             aria-pressed={listening}
             aria-label={listening ? copy.assistant.micStop : copy.assistant.micStart}
             title={listening ? copy.assistant.micStop : copy.assistant.micStart}
-            className={`btn !min-h-11 !w-11 !px-0 ${listening ? "btn-primary" : "btn-secondary"}`}
+            // Yellow, so speaking stands out as the easy way to ask; green with a pulse while listening.
+            className={`btn relative !min-h-11 !w-11 !px-0 ${listening ? "btn-primary" : "!border-line !bg-sun !text-sun-ink"}`}
           >
-            <Mic />
+            {listening && <span className="launcher-ring absolute inset-0 rounded-sm bg-pine" />}
+            <Mic className="relative h-5 w-5" />
           </button>
           <button type="submit" disabled={waiting || !draft.trim()} aria-label={copy.assistant.send} className="btn btn-primary !min-h-11 !w-11 !px-0">
             <Send />
