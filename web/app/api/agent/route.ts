@@ -1,19 +1,24 @@
 import { cleanMessage, createDailyBudget, createLimiter, trustedClientIp } from "@/lib/rate-limit";
-import { isShopperKey } from "@/lib/shoppers";
+import { AgentError, sendMessage, startSession, type AgentConfig } from "@/lib/agentforce";
+import { isShopperKey, shopperByKey } from "@/lib/shoppers";
 
 // The storefront's only server endpoint: it passes a shopper's message to the Agentforce agent.
 // Checks run cheapest first, and the daily budget is spent only right before the agent is called.
+
+export const maxDuration = 60;
 
 const perIp = createLimiter(12, 60_000);
 const daily = createDailyBudget(Number(process.env.AGENT_DAILY_CAP ?? 400));
 
 const json = (status: number, body: Record<string, unknown>) => Response.json(body, { status });
 
-function agentConfig() {
+function agentConfig(): AgentConfig | null {
   const { SF_INSTANCE_URL, SF_CLIENT_ID, SF_CLIENT_SECRET, SF_AGENT_ID } = process.env;
   if (!SF_INSTANCE_URL || !SF_CLIENT_ID || !SF_CLIENT_SECRET || !SF_AGENT_ID) return null;
-  return { SF_INSTANCE_URL, SF_CLIENT_ID, SF_CLIENT_SECRET, SF_AGENT_ID };
+  return { instanceUrl: SF_INSTANCE_URL.replace(/\/+$/, ""), clientId: SF_CLIENT_ID, clientSecret: SF_CLIENT_SECRET, agentId: SF_AGENT_ID };
 }
+
+const SESSION_ID = /^[0-9a-f-]{36}$/i;
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -22,7 +27,7 @@ export async function POST(request: Request) {
   } catch {
     return json(400, { code: "invalid" });
   }
-  const { message, shopper } = (body ?? {}) as { message?: unknown; shopper?: unknown };
+  const { message, shopper, sessionId } = (body ?? {}) as { message?: unknown; shopper?: unknown; sessionId?: unknown };
   const text = cleanMessage(message);
   if (!text || !isShopperKey(shopper)) return json(400, { code: "invalid" });
 
@@ -33,6 +38,24 @@ export async function POST(request: Request) {
 
   if (!daily.spend(Date.now())) return json(429, { code: "busy" });
 
-  // The Agentforce call is added once the agent exists in the Salesforce org.
-  return json(503, { code: "not_connected" });
+  // The shopper's customer id comes from the server's own list, keyed by the persona, so the browser
+  // cannot name an arbitrary customer.
+  const customerId = shopperByKey(shopper).customer_id;
+  const known = typeof sessionId === "string" && SESSION_ID.test(sessionId) ? sessionId : null;
+  try {
+    let session = known ?? (await startSession(config, customerId));
+    let reply: string;
+    try {
+      reply = await sendMessage(config, session, text);
+    } catch (e) {
+      // A session the agent no longer knows (it timed out) is replaced once with a new one.
+      if (!known || !(e instanceof AgentError) || e.status < 400 || e.status >= 500) throw e;
+      session = await startSession(config, customerId);
+      reply = await sendMessage(config, session, text);
+    }
+    return json(200, { reply, sessionId: session });
+  } catch (e) {
+    console.error("agent call failed", e instanceof Error ? e.message : e);
+    return json(502, { code: "agent_error" });
+  }
 }
