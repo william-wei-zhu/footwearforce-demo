@@ -6,6 +6,9 @@ import { Freshness, InsightsCustomer } from "@/components/insights-customer";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { loadInsights } from "@/lib/insights";
+import checks from "@/lib/evals.snapshot.json";
+import { PRODUCTS } from "@/lib/products";
+import { formatDate } from "@/lib/shoppers";
 
 // A dashboard of the demo's customer data, read from Salesforce each time the page is opened
 // (answers are kept for a few seconds in lib/insights.ts). Every chart says which Salesforce
@@ -95,6 +98,10 @@ async function Dashboard() {
     { value: num(d.exchanges.count + (d.orders?.count ?? 0)), label: t.stats.made },
   ];
   const h2 = "text-xl sm:text-2xl";
+  // What wrong sizes cost: every pair returned as too small, at list price. The share that could
+  // become an exchange is an assumption, and the page says so.
+  const refunded = d.small.reduce((sum, s) => sum + s.small * (PRODUCTS.find((p) => p.name === s.name)?.price ?? 0), 0);
+  const EXCHANGE_SHARE = 0.3;
 
   return (
     <>
@@ -187,6 +194,48 @@ async function Dashboard() {
         </div>
         <p className="mt-3 text-[0.82rem] text-ink-soft">{t.salesNote}</p>
       </section>
+
+      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+        <section className="card min-w-0 px-5 py-5">
+          <Source logo={LOGO.sf}>{t.sourceCrm}</Source>
+          <h2 className={h2}>{t.valueHeading}</h2>
+          <p className="mb-4 mt-2">{fill(t.valueFinding, { n: num(d.totals.tooSmall) })}</p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <p className="flex flex-col rounded-sm bg-sunk px-5 py-3">
+              <span className="text-4xl font-semibold tabular-nums">{usd(refunded)}</span>
+              <span className="text-[0.85rem] text-ink-soft">{t.valueRefund}</span>
+            </p>
+            <p className="flex flex-col rounded-sm bg-sun px-5 py-3 text-sun-ink">
+              <span className="text-4xl font-semibold tabular-nums">{usd(refunded * EXCHANGE_SHARE)}</span>
+              <span className="text-[0.85rem]">{t.valueKept}</span>
+            </p>
+          </div>
+          <p className="mt-3 text-[0.82rem] text-ink-soft">{t.valueNote}</p>
+        </section>
+
+        <section className="card min-w-0 px-5 py-5">
+          <Source logo={LOGO.af}>{t.checksSource}</Source>
+          <h2 className={h2}>{t.checksHeading}</h2>
+          <p className="mb-3 mt-2">{t.checksFinding}</p>
+          <p className="flex flex-wrap items-baseline gap-x-3">
+            <span className="text-4xl font-semibold tabular-nums">{fill(t.checksPassed, { p: String(checks.passed), n: String(checks.total) })}</span>
+            <span className="text-[0.85rem] text-ink-soft">{fill(t.checksMeta, { date: formatDate(checks.ranAt.slice(0, 10)), s: (checks.medianMs / 1000).toFixed(1) })}</span>
+          </p>
+          <ul className="mt-3 space-y-1 text-[0.88rem]">
+            {checks.cases.map((c) => (
+              <li key={c.name} className="flex items-start gap-2">
+                <span aria-hidden="true" className={`mt-[0.15rem] flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[0.65rem] font-bold ${c.pass ? "bg-pine text-pine-contrast" : "bg-sun text-sun-ink"}`}>
+                  {c.pass ? "✓" : "!"}
+                </span>
+                <span>
+                  {c.name}
+                  {!c.pass && <span className="font-semibold"> ({t.checksFailed})</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
 
       <section className="card mt-5 px-5 py-5">
         <Source logo={LOGO.af}>{t.sourceAgent}</Source>

@@ -51,11 +51,16 @@ One question, step by step:
 | Home (`/`) | Best sellers and the Puddles assistant panel, which sits on the left on wide screens, with an animated Puddles in its header, four starter questions, cards in the replies, a microphone and read-aloud. |
 | Shop (`/shop`) and product pages | The fictional catalog. |
 | Account (`/account`) | The signed-in shopper's online orders only. The store purchases are deliberately left out, since they are what Data 360 adds for the agent. |
-| Insights (`/insights`) | Live figures read from Salesforce: records before and after matching, where each customer shows up, sales by channel, too-small returns by shoe, spend per loyalty tier, exchanges and orders made by the assistant, and Maya's and Jordan's unified profiles. If Salesforce does not answer, the page shows a saved copy and says so. |
+| Insights (`/insights`) | Live figures read from Salesforce: where each customer shows up, sales by channel, too-small returns by shoe, spend per loyalty tier, what too-small returns cost, the agent check results, exchanges and orders made by the assistant, and Maya's and Jordan's unified profiles. If Salesforce does not answer, the page shows a saved copy and says so. |
 | About (`/about`) | The architecture walk-through: headline numbers, the three-sources-to-one-customer diagram and the seven steps of one question. |
 | Privacy (`/privacy`) and Settings (`/settings`) | A privacy note, and a page for choosing the light or dark theme and the demo shopper. |
 
-Use the shopper picker in the header to switch between Maya and Jordan.
+Click the profile photo in the header to open the account page or switch between Maya and Jordan.
+
+Two things are worth trying first:
+
+- **With and without Data 360.** The chat panel has a "Data 360 unified profile" switch. As Maya, ask "My Trail Runners are too tight" with it off and Puddles suggests 9.5 from her website orders alone; turn it on and ask again, and Puddles recommends 10, because the unified profile includes the store receipts where she returned a 9.5 and kept a 10.
+- **Agent checks.** `node scripts/agent-evals.mjs` sends ten set questions through the live storefront and checks which Salesforce actions ran, which size was advised and whether the guardrails held. The last saved run is shown on the Insights page, next to an estimate of what too-small returns cost.
 
 ## Repo layout
 
