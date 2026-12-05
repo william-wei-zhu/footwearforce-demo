@@ -82,7 +82,7 @@ export const actions = {
     let assistantOpen = state.assistantOpen;
     let voice = state.voice;
     try {
-      voice = localStorage.getItem("ff-voice") !== "off";
+      voice = localStorage.getItem("ff-voice-2") !== "off";
       assistantOpen = assistantOpen || (window.innerWidth >= 1024 && localStorage.getItem("ff-assistant") !== "closed");
       const s = localStorage.getItem("ff-shopper");
       if (isShopperKey(s)) shopper = s;
@@ -118,7 +118,7 @@ export const actions = {
     return q;
   },
   setVoice(voice: boolean) {
-    save("ff-voice", voice ? "on" : "off");
+    save("ff-voice-2", voice ? "on" : "off");
     set({ voice });
   },
   setSideWidth(w: number, persist = true) {
