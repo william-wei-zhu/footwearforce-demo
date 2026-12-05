@@ -103,8 +103,7 @@
     "examples": [
       "My Trail Runners are too tight",
       "I'd like to order new trail runners",
-      "Where is my latest order?",
-      "What do I get at my loyalty tier?"
+      "Where is my latest order?"
     ],
     "placeholder": "Type your question",
     "send": "Send",
