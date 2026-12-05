@@ -630,13 +630,11 @@
     "startShort": "Tour",
     "soundOn": "Read the tour aloud",
     "soundOff": "Stop reading the tour aloud",
-    "begin": "Start the tour",
     "skip": "Not now",
     "back": "Back",
     "next": "Next",
     "finish": "Explore on your own",
     "end": "End the tour",
-    "stepOf": "Step {n} of {total}",
     "dialogLabel": "Guided tour",
     "waiting": "Puddles is working on the answer",
     "problem": "Puddles cannot answer right now, but you can keep going with Next.",
@@ -647,9 +645,38 @@
       "data360": "Data 360"
     },
     "steps": {
-      "welcome": {
-        "title": "See what Salesforce adds here",
-        "body": "FootwearForce is a demo store that runs on Salesforce Agentforce and Data 360. This one-minute tour shows what they add for the shopper and for the business."
+      "problem": {
+        "title": "Three systems that never talk",
+        "body": "FootwearForce is a fictional store for waterproof running and hiking shoes, and all its data is made up. It sells online, in 40 stores and through a loyalty program, and each runs on its own system. Store receipts often carry only a phone number, so nobody can tell when one person shops in all three.",
+        "figures": {
+          "noLoyalty": "store shoppers with no loyalty record",
+          "tooSmall": "of returns were too small"
+        },
+        "systems": {
+          "web": "Website",
+          "store": "40 stores",
+          "loyalty": "Loyalty program"
+        }
+      },
+      "platform": {
+        "title": "Where Salesforce comes in",
+        "body": "Salesforce is software where a company keeps its customers, orders and service cases. Data 360, one of its products, pulls records in from every system and matches them into one profile per customer. Agentforce builds AI agents that read that data and take real actions in Salesforce, following rules the company sets.",
+        "tiles": {
+          "salesforce": "Keeps customers, orders and service cases",
+          "data360": "Joins every system into one customer",
+          "agentforce": "AI agents that act on that data"
+        }
+      },
+      "fix": {
+        "title": "How Data 360 and Agentforce fix it",
+        "body": "Data 360 takes the loyalty members, web orders and store sales and matches them on email or phone, so 1,936 scattered records become 399 customers. Puddles, the store's otter assistant, is an Agentforce agent that reads those profiles and can look up orders, suggest a size and set up an exchange.",
+        "unified": "customers, each with one profile",
+        "agent": "Reads the profile and takes action"
+      },
+      "maya": {
+        "title": "Meet Maya, your demo shopper",
+        "body": "You will shop as Maya Chen, a Gold member whose new trail runners feel tight. The clue to her right size sits on a store receipt that carries only her phone number. Next, ask Puddles about the fit as Maya, once with Data 360 on and once off, and watch the answer change.",
+        "profile": "One Gold member, every channel"
       },
       "chat": {
         "title": "Meet Puddles, the shopping assistant",
@@ -689,6 +716,15 @@
         "title": "Puddles and the Data 360 switch",
         "body": "Puddles is an Agentforce agent that acts in Salesforce. After the tour, ask \"My Trail Runners are too tight\" as Maya, and it should recommend size 10 with this switch on and 9.5 with it off."
       }
-    }
+    },
+    "chapters": {
+      "problem": "The problem",
+      "salesforce": "The fix",
+      "maya": "Maya",
+      "try": "Try it"
+    },
+    "storyNext": "Continue",
+    "tryIt": "Try it as Maya",
+    "progress": "{chapter} · {n} of {total}"
   }
 }

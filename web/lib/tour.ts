@@ -1,7 +1,15 @@
 // The guided tour, as data. The component in components/tour.tsx draws whatever this file says, so
 // the order of the steps, what each one points at and where its card goes can be tested without a browser.
 
-export type TourStepId = "welcome" | "chat" | "ask" | "switch" | "profiles" | "account" | "insights" | "about" | "phoneChat";
+export type StoryId = "problem" | "platform" | "fix" | "maya";
+export type TourStepId = StoryId | "chat" | "ask" | "switch" | "profiles" | "account" | "insights" | "about" | "phoneChat";
+
+/**
+ * The tour tells a story before it points at anything: the problem a shoe store has, what Salesforce
+ * is and how it helps, an example customer, and then the visitor tries it. The progress bar shows these four parts.
+ */
+export const CHAPTERS = ["problem", "salesforce", "maya", "try"] as const;
+export type Chapter = (typeof CHAPTERS)[number];
 
 /** Which Salesforce product a step is about; the card shows its logo. */
 export type TourProduct = "salesforce" | "agentforce" | "data360";
@@ -12,6 +20,9 @@ export type TourPhase = "todo" | "flipped" | "waiting" | "done";
 export type TourStep = {
   id: TourStepId;
   product: TourProduct;
+  chapter: Chapter;
+  /** A story card sits in the middle of the screen with a diagram, and points at nothing. */
+  story?: true;
   /** The page the step lives on. Without one, the step works on whichever page is open. */
   path?: string;
   /** Opens or closes Puddles' panel when the step starts. */
@@ -32,26 +43,41 @@ export type ChatSignal = {
 
 export const QUIET_CHAT: ChatSignal = { unified: true, waiting: false, answers: 0, webOnlyAnswers: 0, problem: false };
 
-const WIDE: TourStep[] = [
-  { id: "welcome", product: "salesforce" },
-  { id: "chat", product: "agentforce", chat: "open" },
-  { id: "ask", product: "data360", chat: "open" },
-  { id: "switch", product: "data360", chat: "open" },
-  { id: "profiles", product: "salesforce" },
-  { id: "account", product: "salesforce", path: "/account" },
-  { id: "insights", product: "data360", path: "/insights" },
-  { id: "about", product: "salesforce", path: "/about" },
+const STORY: TourStep[] = [
+  { id: "problem", product: "salesforce", chapter: "problem", story: true },
+  { id: "platform", product: "salesforce", chapter: "salesforce", story: true },
+  { id: "fix", product: "data360", chapter: "salesforce", story: true },
+  { id: "maya", product: "data360", chapter: "maya", story: true },
 ];
 
-// On a phone the open chat covers the whole page, so the three chat steps become one.
+const WIDE: TourStep[] = [
+  ...STORY,
+  { id: "chat", product: "agentforce", chapter: "try", chat: "open" },
+  { id: "ask", product: "data360", chapter: "try", chat: "open" },
+  { id: "switch", product: "data360", chapter: "try", chat: "open" },
+  { id: "profiles", product: "salesforce", chapter: "try" },
+  { id: "account", product: "salesforce", chapter: "try", path: "/account" },
+  { id: "insights", product: "data360", chapter: "try", path: "/insights" },
+  { id: "about", product: "salesforce", chapter: "try", path: "/about" },
+];
+
+// On a phone the open chat covers the whole page, so the three chat steps become one, and the
+// story cards close the chat so that going Back to them shows the page behind.
 const COMPACT: TourStep[] = [
-  { id: "welcome", product: "salesforce" },
-  { id: "phoneChat", product: "data360", chat: "open" },
-  { id: "insights", product: "data360", path: "/insights", chat: "closed" },
-  { id: "about", product: "salesforce", path: "/about", chat: "closed" },
+  ...STORY.map((step): TourStep => ({ ...step, chat: "closed" })),
+  { id: "phoneChat", product: "data360", chapter: "try", chat: "open" },
+  { id: "insights", product: "data360", chapter: "try", path: "/insights", chat: "closed" },
+  { id: "about", product: "salesforce", chapter: "try", path: "/about", chat: "closed" },
 ];
 
 export const stepsFor = (compact: boolean): TourStep[] => (compact ? COMPACT : WIDE);
+
+/** Where a step is in its part of the story: "2 of 7" while trying it out. */
+export function placeInChapter(steps: TourStep[], index: number): { n: number; of: number } {
+  const chapter = steps[index].chapter;
+  const same = steps.filter((s) => s.chapter === chapter);
+  return { n: same.indexOf(steps[index]) + 1, of: same.length };
+}
 
 /** How far a step has got, worked out from the chat alone so that going Back and Next again stays right. */
 export function phaseOf(id: TourStepId, chat: ChatSignal): TourPhase {
@@ -70,7 +96,10 @@ export function phaseOf(id: TourStepId, chat: ChatSignal): TourPhase {
 /** The `data-tour` name of the element a step points at, or null for a card in the middle of the screen. */
 export function targetOf(id: TourStepId, phase: TourPhase): string | null {
   switch (id) {
-    case "welcome":
+    case "problem":
+    case "platform":
+    case "fix":
+    case "maya":
       return null;
     case "chat":
       return "chat";

@@ -1,14 +1,34 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
-import { canUse, clipId, holeFor, narration, phaseOf, placeCard, QUIET_CHAT, stepsFor, targetOf, tourClips, wordsFor, wordsKind } from "./tour.ts";
+import { canUse, CHAPTERS, clipId, placeInChapter, holeFor, narration, phaseOf, placeCard, QUIET_CHAT, stepsFor, targetOf, tourClips, wordsFor, wordsKind } from "./tour.ts";
 
 const screen = { width: 1440, height: 900 };
 const card = { width: 430, height: 300 };
 
-test("wide screens get the welcome and seven steps, phones the welcome and three", () => {
-  assert.deepEqual(stepsFor(false).map((s) => s.id), ["welcome", "chat", "ask", "switch", "profiles", "account", "insights", "about"]);
-  assert.deepEqual(stepsFor(true).map((s) => s.id), ["welcome", "phoneChat", "insights", "about"]);
+const story = ["problem", "platform", "fix", "maya"];
+
+test("both tours open with the same story, then wide screens get seven steps and phones three", () => {
+  assert.deepEqual(stepsFor(false).map((s) => s.id), [...story, "chat", "ask", "switch", "profiles", "account", "insights", "about"]);
+  assert.deepEqual(stepsFor(true).map((s) => s.id), [...story, "phoneChat", "insights", "about"]);
+});
+
+test("the story goes problem, Salesforce, Maya, then trying it, and its cards point at nothing", () => {
+  for (const compact of [false, true]) {
+    const steps = stepsFor(compact);
+    const order = steps.map((s) => CHAPTERS.indexOf(s.chapter));
+    assert.deepEqual(order, [...order].sort((a, b) => a - b));
+    assert.deepEqual([...new Set(steps.map((s) => s.chapter))], [...CHAPTERS]);
+    for (const step of steps.filter((s) => s.story)) assert.equal(targetOf(step.id, "todo"), null);
+    assert.ok(steps.filter((s) => s.story).every((s) => s.chapter !== "try"));
+  }
+});
+
+test("the progress line counts within its part of the story", () => {
+  const wide = stepsFor(false);
+  assert.deepEqual(placeInChapter(wide, 2), { n: 2, of: 2 });
+  assert.deepEqual(placeInChapter(wide, 4), { n: 1, of: 7 });
+  assert.deepEqual(placeInChapter(stepsFor(true), 6), { n: 3, of: 3 });
 });
 
 test("on a phone the page steps close the chat, which would cover them", () => {
@@ -78,7 +98,7 @@ test("every step has wording, and every card has a recording name", () => {
   for (const compact of [false, true]) for (const step of stepsFor(compact)) assert.ok(copy.tour.steps[step.id]?.title, step.id);
   assert.deepEqual(
     tourClips(copy.tour.steps).map((c) => c.id),
-    ["welcome", "chat", "ask", "ask-done", "switch", "switch-flipped", "switch-done", "profiles", "account", "insights", "about", "phoneChat"],
+    ["problem", "platform", "fix", "maya", "chat", "ask", "ask-done", "switch", "switch-flipped", "switch-done", "profiles", "account", "insights", "about", "phoneChat"],
   );
 });
 

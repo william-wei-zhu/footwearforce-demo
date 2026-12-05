@@ -2,9 +2,25 @@
   "voice": "Aoede",
   "model": "gemini-3.8-flash-lite-tts",
   "clips": {
-    "welcome": {
-      "file": "welcome.d6625282.m4a",
-      "text": "See what Salesforce adds here. FootwearForce is a demo store that runs on Salesforce Agentforce and Data 360. This one-minute tour shows what they add for the shopper and for the business."
+    "problem": {
+      "file": "problem.41b39f76.m4a",
+      "text": "Three systems that never talk. FootwearForce is a fictional store for waterproof running and hiking shoes, and all its data is made up. It sells online, in 40 stores and through a loyalty program, and each runs on its own system. Store receipts often carry only a phone number, so nobody can tell when one person shops in all three.",
+      "seconds": 20.4
+    },
+    "platform": {
+      "file": "platform.02de6b3a.m4a",
+      "text": "Where Salesforce comes in. Salesforce is software where a company keeps its customers, orders and service cases. Data 360, one of its products, pulls records in from every system and matches them into one profile per customer. Agentforce builds AI agents that read that data and take real actions in Salesforce, following rules the company sets.",
+      "seconds": 20.8
+    },
+    "fix": {
+      "file": "fix.4319a5dd.m4a",
+      "text": "How Data 360 and Agentforce fix it. Data 360 takes the loyalty members, web orders and store sales and matches them on email or phone, so 1,936 scattered records become 399 customers. Puddles, the store's otter assistant, is an Agentforce agent that reads those profiles and can look up orders, suggest a size and set up an exchange.",
+      "seconds": 23.1
+    },
+    "maya": {
+      "file": "maya.4ed58149.m4a",
+      "text": "Meet Maya, your demo shopper. You will shop as Maya Chen, a Gold member whose new trail runners feel tight. The clue to her right size sits on a store receipt that carries only her phone number. Next, ask Puddles about the fit as Maya, once with Data 360 on and once off, and watch the answer change.",
+      "seconds": 19.9
     },
     "chat": {
       "file": "chat.e88c8dcc.m4a",

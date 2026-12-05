@@ -7,7 +7,8 @@ import copy from "@/content/copy.json";
 import { Close, Speaker, SpeakerOff } from "@/components/icons";
 import { Puddles, useSpeaking, type Mood } from "@/components/puddles";
 import { actions, getState, useStore } from "@/lib/store";
-import { type Box, canUse, clipId, holeFor, narration, phaseOf, placeCard, stepsFor, type StepWords, targetOf, type TourProduct, wordsFor, wordsKind } from "@/lib/tour";
+import { type Box, canUse, type Chapter, CHAPTERS, clipId, holeFor, narration, phaseOf, placeCard, placeInChapter, stepsFor, type StepWords, type StoryId, targetOf, type TourProduct, wordsFor, wordsKind } from "@/lib/tour";
+import { StoryArt } from "@/components/tour-story";
 import recordings from "@/lib/tour-audio.json";
 import { playClip, stopSpeech, unlock } from "@/lib/voice";
 
@@ -164,6 +165,90 @@ function Running() {
 
   const hole = layout?.hole ?? null;
   const dim = "fixed z-[60] bg-[#08110c]/65";
+  const place = placeInChapter(steps, index);
+
+  const soundButton = clip && (
+    <button
+      type="button"
+      onClick={() => {
+        if (!voice) unlock();
+        actions.setVoice(!voice);
+      }}
+      aria-pressed={voice}
+      aria-label={voice ? t.soundOff : t.soundOn}
+      title={voice ? t.soundOff : t.soundOn}
+      className={`btn !min-h-9 !w-9 shrink-0 !px-0 ${voice ? "btn-primary" : "btn-secondary"}`}
+    >
+      {voice ? <Speaker className="h-4 w-4" /> : <SpeakerOff className="h-4 w-4" />}
+    </button>
+  );
+  const closeButton = (
+    <button type="button" onClick={end} aria-label={t.end} title={t.end} className="btn btn-secondary !min-h-9 !w-9 shrink-0 !px-0">
+      <Close className="h-4 w-4" />
+    </button>
+  );
+  const kicker = (
+    <p className="kicker flex items-center gap-1.5">
+      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-white">
+        <Image src={LOGO[step.product]} alt="" width={40} height={40} unoptimized className="h-5 w-5 object-contain" />
+      </span>
+      {t.products[step.product]}
+    </p>
+  );
+  const backOrSkip = first ? (
+    <button type="button" onClick={end} className="btn btn-secondary flex-1 !px-3">
+      {t.skip}
+    </button>
+  ) : (
+    <button type="button" onClick={() => actions.moveTour(-1)} className="btn btn-secondary !px-4">
+      {t.back}
+    </button>
+  );
+
+  if (step.story) {
+    return (
+      <>
+        <div className={`${dim} inset-0`} />
+        <div
+          ref={card}
+          role="dialog"
+          aria-label={t.dialogLabel}
+          tabIndex={-1}
+          style={{ outline: "none" }}
+          className={`card fixed z-[62] flex flex-col shadow-[6px_6px_0_var(--line)] ${compact ? "inset-0 rounded-none border-0" : "left-1/2 top-1/2 max-h-[calc(100vh-2rem)] w-[40rem] max-w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2"}`}
+        >
+          <div className={`flex flex-1 flex-col gap-4 overflow-y-auto pb-4 pt-4 ${compact ? "px-4" : "px-5"}`}>
+            <div className="flex items-start gap-2">
+              <div className="min-w-0 flex-1 pt-0.5">
+                <Progress chapter={step.chapter} labels />
+              </div>
+              {soundButton}
+              {closeButton}
+            </div>
+            <div className="flex items-center gap-3">
+              <Puddles mood={mood} className={compact ? "h-12 w-12" : "h-14 w-14"} />
+              <div className="min-w-0 flex-1">
+                {kicker}
+                <h2 className={`mt-1 normal-case font-semibold leading-tight ${compact ? "text-[1.35rem]" : "text-2xl"}`}>{title}</h2>
+              </div>
+            </div>
+            {/* On a phone the words come first, so the story reads without scrolling; the picture follows. */}
+            <p aria-live="polite" className={`leading-relaxed ${compact ? "" : "order-last"}`}>
+              {body}
+            </p>
+            <StoryArt id={step.id as StoryId} />
+          </div>
+          <div className="flex items-center gap-2 border-t-[1.5px] border-line px-5 py-3">
+            {backOrSkip}
+            <button type="button" onClick={next} className={`btn btn-primary ${first ? "flex-1" : "ml-auto"} !px-4`}>
+              {step.id === "maya" ? t.tryIt : t.storyNext}
+            </button>
+          </div>
+        </div>
+      </>
+    );
+  }
+
   return (
     <>
       {hole ? (
@@ -189,35 +274,19 @@ function Running() {
         // The site-wide focus outline would frame the whole card, which already has a frame.
         style={{ outline: "none", ...(compact ? null : layout ? layout.spot : { left: 0, top: 0, visibility: "hidden" }) }}
       >
-        <div className="flex items-start gap-3">
-          <Puddles mood={mood} className={compact ? "h-12 w-12" : "h-16 w-16"} />
+        <div className="flex items-center gap-2">
           <div className="min-w-0 flex-1">
-            <p className="kicker flex items-center gap-1.5">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-white">
-                <Image src={LOGO[step.product]} alt="" width={40} height={40} unoptimized className="h-5 w-5 object-contain" />
-              </span>
-              {t.products[step.product]}
-            </p>
+            <Progress chapter={step.chapter} />
+          </div>
+          {soundButton}
+          {closeButton}
+        </div>
+        <div className="flex items-center gap-3">
+          <Puddles mood={mood} className={compact ? "h-12 w-12" : "h-14 w-14"} />
+          <div className="min-w-0 flex-1">
+            {kicker}
             <h2 className="mt-1 text-xl normal-case font-semibold leading-tight">{title}</h2>
           </div>
-          {clip && (
-            <button
-              type="button"
-              onClick={() => {
-                if (!voice) unlock();
-                actions.setVoice(!voice);
-              }}
-              aria-pressed={voice}
-              aria-label={voice ? t.soundOff : t.soundOn}
-              title={voice ? t.soundOff : t.soundOn}
-              className={`btn !min-h-9 !w-9 shrink-0 !px-0 ${voice ? "btn-primary" : "btn-secondary"}`}
-            >
-              {voice ? <Speaker className="h-4 w-4" /> : <SpeakerOff className="h-4 w-4" />}
-            </button>
-          )}
-          <button type="button" onClick={end} aria-label={t.end} title={t.end} className="btn btn-secondary !min-h-9 !w-9 shrink-0 !px-0">
-            <Close className="h-4 w-4" />
-          </button>
         </div>
 
         <div aria-live="polite" className="space-y-2">
@@ -231,30 +300,40 @@ function Running() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {!first && (
-            <p className={`mr-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 ${last ? "basis-full" : ""}`}>
-              <span className="kicker">{t.stepOf.replace("{n}", String(index)).replace("{total}", String(steps.length - 1))}</span>
-              {last && (
-                <a href={copy.about.repoUrl} target="_blank" rel="noreferrer" className="text-[0.85rem] font-medium underline underline-offset-4">
-                  {t.repo}
-                </a>
-              )}
-            </p>
-          )}
-          {first ? (
-            <button type="button" onClick={end} className="btn btn-secondary flex-1 !px-3">
-              {t.skip}
-            </button>
-          ) : (
-            <button type="button" onClick={() => actions.moveTour(-1)} className="btn btn-secondary !px-4">
-              {t.back}
-            </button>
-          )}
-          <button type="button" onClick={next} className={`btn btn-primary ${first || last ? "flex-1 !px-3" : "!px-4"}`}>
-            {first ? t.begin : last ? t.finish : t.next}
+          <p className={`mr-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 ${last ? "basis-full" : ""}`}>
+            <span className="kicker">
+              {t.progress.replace("{chapter}", t.chapters[step.chapter]).replace("{n}", String(place.n)).replace("{total}", String(place.of))}
+            </span>
+            {last && (
+              <a href={copy.about.repoUrl} target="_blank" rel="noreferrer" className="text-[0.85rem] font-medium underline underline-offset-4">
+                {t.repo}
+              </a>
+            )}
+          </p>
+          {backOrSkip}
+          <button type="button" onClick={next} className={`btn btn-primary ${last ? "flex-1 !px-3" : "!px-4"}`}>
+            {last ? t.finish : t.next}
           </button>
         </div>
       </div>
     </>
+  );
+}
+
+/** The four parts of the story as a bar, filled up to the current one. */
+function Progress({ chapter, labels = false }: { chapter: Chapter; labels?: boolean }) {
+  const at = CHAPTERS.indexOf(chapter);
+  return (
+    <ol className="grid grid-cols-4 gap-1.5" aria-label={t.chapters[chapter]}>
+      {CHAPTERS.map((c, i) => (
+        <li key={c} aria-current={i === at ? "step" : undefined} className="min-w-0">
+          <span className={`block h-1.5 rounded-full ${i <= at ? "bg-pine" : "bg-sunk"}`} />
+          {/* On a phone only the current part is named, since four names do not fit side by side. */}
+          {labels && (
+            <span className={`mt-1 whitespace-nowrap text-[0.7rem] uppercase tracking-[0.08em] ${i === at ? "block font-semibold text-ink" : "hidden text-ink-soft sm:block"}`}>{t.chapters[c]}</span>
+          )}
+        </li>
+      ))}
+    </ol>
   );
 }
