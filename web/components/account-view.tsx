@@ -2,15 +2,19 @@
 
 import Link from "next/link";
 import copy from "@/content/copy.json";
+import { Sparkle } from "@/components/icons";
 import { AskButton } from "@/components/ask-button";
 import { ShopperSelect } from "@/components/shopper-select";
 import { productBySku, usd } from "@/lib/products";
-import { formatDate, RETURN_WINDOW_DAYS, shopperByKey } from "@/lib/shoppers";
+import { formatDate, type OnlineOrder, RETURN_WINDOW_DAYS, shopperByKey } from "@/lib/shoppers";
 import { useStore } from "@/lib/store";
 
 /** What the website alone knows about the signed-in demo shopper: their profile and online orders. */
 export function AccountView() {
   const shopper = shopperByKey(useStore((s) => s.shopper));
+  // Orders placed in the chat come first; they are already in Salesforce.
+  const placed = useStore((s) => s.placed).filter((o) => o.shopper === shopper.key);
+  const orders: (OnlineOrder & { shopper?: string; quantity?: number })[] = [...placed, ...shopper.online_orders.filter((o) => !placed.some((p) => p.order_id === o.order_id))];
   const facts = [
     { label: copy.account.tierLabel, value: shopper.loyalty_tier },
     { label: copy.account.pointsLabel, value: shopper.loyalty_points.toLocaleString("en-US") },
@@ -44,14 +48,16 @@ export function AccountView() {
         <AskButton label={copy.home.secondaryCta} variant="secondary" />
       </div>
 
-      {shopper.online_orders.length === 0 ? (
+      {orders.length === 0 ? (
         <p className="card mt-5 px-5 py-4">{copy.account.empty}</p>
       ) : (
         <ul className="mt-5 space-y-3">
-          {shopper.online_orders.map((o) => {
+          {orders.map((o) => {
             const product = productBySku(o.sku);
+            const fresh = Boolean(o.shopper);
+            const quantity = o.quantity ?? 1;
             return (
-              <li key={o.order_id} className="card flex flex-wrap items-center gap-x-6 gap-y-1 px-5 py-4">
+              <li key={o.order_id} className={`card flex flex-wrap items-center gap-x-6 gap-y-1 px-5 py-4 ${fresh ? "order-new" : ""}`}>
                 <div className="min-w-[14rem] flex-1">
                   {product ? (
                     <Link href={`/shop/${product.slug}`} className="text-lg font-semibold underline underline-offset-4">
@@ -63,11 +69,18 @@ export function AccountView() {
                   <p className="text-ink-soft">
                     Order {o.order_id}
                     {o.size ? `, size ${o.size}` : ""}
+                    {quantity > 1 ? `, quantity ${quantity}` : ""}
                   </p>
+                  {fresh && (
+                    <p className="mt-1.5 inline-flex items-center gap-1.5 border-[1.5px] border-line bg-sun px-2 py-0.5 text-[0.78rem] font-semibold text-sun-ink">
+                      <Sparkle className="h-3.5 w-3.5" />
+                      {copy.account.placedInChat}
+                    </p>
+                  )}
                 </div>
                 <p>Ordered {formatDate(o.order_date)}</p>
                 <p>{o.delivered_date ? `${o.status} ${formatDate(o.delivered_date)}` : o.status}</p>
-                <p className="font-semibold">{usd(o.unit_price)}</p>
+                <p className="font-semibold">{usd(o.unit_price * quantity)}</p>
               </li>
             );
           })}

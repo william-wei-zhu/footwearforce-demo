@@ -356,3 +356,10 @@
     transition: none !important;
   }
 }
+
+/* A just-placed order arrives on the account page with a short yellow flash. */
+@keyframes order-new {
+  from { background-color: var(--color-sun); transform: translateY(-6px); }
+  to { transform: none; }
+}
+.order-new { animation: order-new 900ms ease-out; }

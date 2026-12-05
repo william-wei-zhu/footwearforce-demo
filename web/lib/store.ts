@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { DEFAULT_SHOPPER, isShopperKey, type ShopperKey } from "./shoppers";
+import { DEFAULT_SHOPPER, isShopperKey, type OnlineOrder, type ShopperKey } from "./shoppers";
 
 // A tiny shared store. The server and the first browser render both use the defaults, and the saved
 // values are applied right after, so the page the server sent and the page the browser builds agree.
@@ -17,7 +17,11 @@ type State = {
   sideWidth: number;
   /** Read Puddles' replies aloud. On unless the visitor turned it off. */
   voice: boolean;
+  /** Orders placed in the chat on this device, newest first, so the account page can show them at once. */
+  placed: PlacedOrder[];
 };
+
+export type PlacedOrder = OnlineOrder & { shopper: ShopperKey; quantity: number };
 
 export const SIDE_DEFAULT = 560;
 export const SIDE_MIN = 340;
@@ -31,6 +35,7 @@ const initial: State = {
   pendingQuestion: null,
   sideWidth: SIDE_DEFAULT,
   voice: true,
+  placed: [],
 };
 
 let state = initial;
@@ -81,7 +86,10 @@ export const actions = {
     // On wide screens the assistant starts open, unless the visitor closed it on an earlier visit.
     let assistantOpen = state.assistantOpen;
     let voice = state.voice;
+    let placed = state.placed;
     try {
+      const saved: unknown = JSON.parse(localStorage.getItem("ff-orders") ?? "[]");
+      if (Array.isArray(saved)) placed = saved.filter((o) => o && typeof o.order_id === "string" && isShopperKey(o.shopper)).slice(0, 20);
       voice = localStorage.getItem("ff-voice-2") !== "off";
       assistantOpen = assistantOpen || (window.innerWidth >= 1024 && localStorage.getItem("ff-assistant") !== "closed");
       const s = localStorage.getItem("ff-shopper");
@@ -93,7 +101,7 @@ export const actions = {
     } catch {
       // Keep the defaults.
     }
-    set({ hydrated: true, shopper, theme, sideWidth, assistantOpen, voice });
+    set({ hydrated: true, shopper, theme, sideWidth, assistantOpen, voice, placed });
   },
   setShopper(shopper: ShopperKey) {
     save("ff-shopper", shopper);
@@ -120,6 +128,12 @@ export const actions = {
   setVoice(voice: boolean) {
     save("ff-voice-2", voice ? "on" : "off");
     set({ voice });
+  },
+  /** Remembers an order the assistant just placed. The same order number replaces the earlier entry. */
+  addPlacedOrder(order: PlacedOrder) {
+    const placed = [order, ...state.placed.filter((o) => o.order_id !== order.order_id)].slice(0, 20);
+    save("ff-orders", JSON.stringify(placed));
+    set({ placed });
   },
   setSideWidth(w: number, persist = true) {
     const sideWidth = clampSide(w);

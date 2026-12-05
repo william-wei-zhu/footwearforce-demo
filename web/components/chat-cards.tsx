@@ -23,14 +23,20 @@ function Thumb({ src, alt }: { src: string; alt: string }) {
 }
 
 /** A line that says the record now exists in Salesforce, with a link to where it can be seen. */
-function Made({ label, link }: { label: string; link: string }) {
+function Made({ label, link, account }: { label: string; link: string; account?: string }) {
   return (
     <p className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t-[1.5px] border-line bg-sunk px-3 py-2 text-[0.82rem]">
       <span className="flex items-center gap-1.5 font-semibold">
         <Image src="/images/brand/salesforce.svg" alt="" width={92} height={64} unoptimized className="h-4 w-auto" />
         {label}
       </span>
-      <Link href="/insights" className="ml-auto flex items-center gap-1 underline underline-offset-2">
+      {account && (
+        <Link href="/account" className="ml-auto flex items-center gap-1 underline underline-offset-2">
+          {account}
+          <Arrow className="h-3.5 w-3.5" />
+        </Link>
+      )}
+      <Link href="/insights" className={`${account ? "" : "ml-auto "}flex items-center gap-1 underline underline-offset-2`}>
         {link}
         <Arrow className="h-3.5 w-3.5" />
       </Link>
@@ -188,7 +194,7 @@ function CardView({ card, live, onAsk }: { card: Card; live: boolean; onAsk: (te
             <p className="ml-auto shrink-0 text-xl font-bold">{money(card.total)}</p>
           </div>
           <p className="px-3 pb-2 text-[0.78rem] text-ink-soft">{c.placed.note}</p>
-          <Made label={c.placed.made} link={c.placed.insights} />
+          <Made label={c.placed.made} link={c.placed.insights} account={c.placed.account} />
         </div>
       );
 

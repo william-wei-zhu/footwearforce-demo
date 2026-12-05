@@ -100,6 +100,24 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
           setMessages((m) => [...m, { id: nextId.current++, from: "assistant", text: data.reply!, cards, steps: Array.isArray(data.steps) ? data.steps : undefined, ms: data.ms }]);
           // Something was just made in Salesforce: Puddles celebrates.
           if (cards.some((card) => card.kind === "exchange" || card.kind === "placed")) setCheering(true);
+          // A new order goes straight onto the account page.
+          for (const card of cards) {
+            if (card.kind !== "placed") continue;
+            const now = new Date();
+            const day = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+            actions.addPlacedOrder({
+              shopper: shopperKey,
+              order_id: card.orderId,
+              order_date: day,
+              delivered_date: "",
+              sku: card.sku,
+              product_name: card.name,
+              size: card.size,
+              unit_price: card.total / card.quantity,
+              quantity: card.quantity,
+              status: card.status || "Processing",
+            });
+          }
           say(data.reply, data.speech);
         } else if (data.code === "not_connected") {
           setProblem("not_connected");

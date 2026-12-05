@@ -193,7 +193,8 @@
         "title": "Order {id} placed",
         "made": "Created in Salesforce",
         "note": "Demo order. Nothing is charged.",
-        "insights": "See it on Insights"
+        "insights": "See it on Insights",
+        "account": "See it in your orders"
       },
       "profile": {
         "title": "{tier} member",
@@ -223,6 +224,7 @@
     "heading": "Your account",
     "ordersHeading": "Your orders",
     "empty": "You have no orders yet.",
+    "placedInChat": "Just ordered with Puddles",
     "tierLabel": "Loyalty tier",
     "pointsLabel": "Points",
     "memberSinceLabel": "Member since",
