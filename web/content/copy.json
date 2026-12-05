@@ -626,8 +626,8 @@
     "loading": "Reading the latest numbers from Salesforce."
   },
   "tour": {
-    "start": "Take the tour",
-    "startShort": "Tour",
+    "start": "Tour",
+    "startHint": "Start the guided tour",
     "soundOn": "Read the tour aloud",
     "soundOff": "Stop reading the tour aloud",
     "skip": "Not now",
@@ -647,7 +647,7 @@
     "steps": {
       "problem": {
         "title": "Three systems that never talk",
-        "body": "FootwearForce is a fictional store for waterproof running and hiking shoes, and all its data is made up. It sells online, in 40 stores and through a loyalty program, and each runs on its own system. Store receipts often carry only a phone number, so nobody can tell when one person shops in all three.",
+        "body": "FootwearForce is a fictional shoe store, and all its data is made up. Its website, stores and loyalty program keep separate records, and store receipts often carry only a phone number, so nobody can tell when one person shops in all three.",
         "figures": {
           "noLoyalty": "store shoppers with no loyalty record",
           "tooSmall": "of returns were too small"
@@ -660,7 +660,7 @@
       },
       "platform": {
         "title": "Where Salesforce comes in",
-        "body": "Salesforce is software where a company keeps its customers, orders and service cases. Data 360, one of its products, pulls records in from every system and matches them into one profile per customer. Agentforce builds AI agents that read that data and take real actions in Salesforce, following rules the company sets.",
+        "body": "Salesforce is software where a company keeps its customers, orders and service cases. Data 360 matches records from every system into one profile per customer, and Agentforce builds AI agents that act on that data within the company's rules.",
         "tiles": {
           "salesforce": "Keeps customers, orders and service cases",
           "data360": "Joins every system into one customer",
@@ -668,53 +668,53 @@
         }
       },
       "fix": {
-        "title": "How Data 360 and Agentforce fix it",
-        "body": "Data 360 takes the loyalty members, web orders and store sales and matches them on email or phone, so 1,936 scattered records become 399 customers. Puddles, the store's otter assistant, is an Agentforce agent that reads those profiles and can look up orders, suggest a size and set up an exchange.",
+        "title": "How Salesforce fixes it",
+        "body": "Data 360 matches on email or phone, turning 1,936 scattered records into 399 customers. Puddles, the store's otter assistant, is an Agentforce agent that uses those profiles to look up orders, suggest sizes and set up exchanges.",
         "unified": "customers, each with one profile",
         "agent": "Reads the profile and takes action"
       },
       "maya": {
         "title": "Meet Maya, your demo shopper",
-        "body": "You will shop as Maya Chen, a Gold member whose new trail runners feel tight. The clue to her right size sits on a store receipt that carries only her phone number. Next, ask Puddles about the fit as Maya, once with Data 360 on and once off, and watch the answer change.",
+        "body": "You will shop as Maya Chen, a Gold member whose new trail runners feel tight. The clue to her size is on a store receipt. Ask Puddles about the fit with Data 360 on, then off, and watch the answer change.",
         "profile": "One Gold member, every channel"
       },
       "chat": {
         "title": "Meet Puddles, the shopping assistant",
-        "body": "Puddles is an Agentforce agent, so it acts as well as answers. It runs Apex actions in Salesforce to look up orders, work out a size from purchase history, set up exchanges and place demo orders."
+        "body": "Puddles is an Agentforce agent that acts as well as answers. It looks up orders, works out sizes, sets up exchanges and places demo orders in Salesforce."
       },
       "ask": {
         "title": "Ask about a tight shoe",
-        "body": "You are signed in as Maya Chen, a Gold member. Click this question to send it to Puddles as her, and the answer should arrive within a few seconds.",
-        "doneTitle": "Size 10, thanks to her store receipts",
-        "doneBody": "Puddles should recommend size 10, with the yellow \"Used the unified profile\" badge under it. Data 360 joined Maya's store receipts, which carry only her phone number, to her web orders."
+        "body": "You are signed in as Maya. Click this question to send it to Puddles, and the answer should arrive in a few seconds.",
+        "doneTitle": "Size 10, from her store receipts",
+        "doneBody": "Puddles should recommend size 10 with the yellow \"Used the unified profile\" badge, because Data 360 joined her phone-only store receipts to her web orders."
       },
       "switch": {
         "title": "Now turn off Data 360",
-        "body": "This switch decides whether Puddles sees Maya's unified profile or only her website orders. Turn it off to see what the same agent says without Data 360.",
+        "body": "This switch decides whether Puddles sees Maya's unified profile or only her website orders. Turn it off to see how the answer changes.",
         "flippedTitle": "Ask the same question again",
-        "flippedBody": "The unified profile is now off, so Puddles sees website orders only. Click the same question again to send it as Maya.",
+        "flippedBody": "Puddles now sees only Maya's website orders. Click the same question again to send it as her.",
         "doneTitle": "Same shopper, different answer",
-        "doneBody": "This time Puddles should recommend size 9.5. Without the store data it only sees her website orders, so it misses the store return that showed a 9.5 was too small and a 10 fit."
+        "doneBody": "This time Puddles should recommend size 9.5. Without the store data, it misses the return showing a 9.5 was too small."
       },
       "profiles": {
         "title": "Switch between two shoppers",
-        "body": "Maya is Gold and Jordan is Bronze, so the same question gets them different answers. The return policy is enforced in Salesforce, and the server tells the agent who is signed in, so chat text cannot change the customer."
+        "body": "Maya is Gold and Jordan is Bronze, so they get different answers. Salesforce enforces the return policy, and chat text cannot change who is signed in."
       },
       "account": {
-        "title": "Chat orders are saved in Salesforce",
-        "body": "When you place a demo order in the chat, Puddles writes it to Salesforce as an ordinary record. It shows up in this list, read back from Salesforce and labelled \"Ordered with Puddles\"."
+        "title": "Chat orders land in Salesforce",
+        "body": "A demo order placed in the chat is saved to Salesforce as an ordinary record, then shows up here labelled \"Ordered with Puddles\"."
       },
       "insights": {
         "title": "What the business sees",
-        "body": "These figures are read live from Salesforce, starting with the customers Data 360 unified. Scroll down for an estimate of what wrong sizes cost, the agent's ten automated checks, and the exchanges and orders Puddles made."
+        "body": "These figures are read live from Salesforce. Scroll down for what wrong sizes cost, the agent's ten automated checks, and the exchanges and orders Puddles made."
       },
       "about": {
         "title": "How it is built",
-        "body": "This diagram shows Data 360 matching 1,936 records from the loyalty CRM, web orders and store sales into 399 customers. The rest of the page follows one question through Agentforce and Apex and back."
+        "body": "This diagram shows Data 360 turning 1,936 records from three systems into 399 customers. Below, one question travels through Agentforce and Apex and back."
       },
       "phoneChat": {
         "title": "Puddles and the Data 360 switch",
-        "body": "Puddles is an Agentforce agent that acts in Salesforce. After the tour, ask \"My Trail Runners are too tight\" as Maya, and it should recommend size 10 with this switch on and 9.5 with it off."
+        "body": "After the tour, ask \"My Trail Runners are too tight\" as Maya. Puddles should recommend size 10 with this switch on and 9.5 with it off."
       }
     },
     "chapters": {

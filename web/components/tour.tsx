@@ -35,7 +35,7 @@ export function Tour() {
     try {
       wanted = new URLSearchParams(window.location.search).get("tour") === "1" || localStorage.getItem("ff-tour") !== "done";
     } catch {
-      // Storage is off, so a seen tour could not be remembered: leave it to the "Take the tour" buttons.
+      // Storage is off, so a seen tour could not be remembered: leave it to the "Tour" buttons.
     }
     if (!wanted) return;
     // A moment for the page to settle, so the tour does not open over a half-drawn screen.
@@ -63,12 +63,26 @@ function Running() {
   const first = index === 0;
   const last = index === steps.length - 1;
 
-  const end = useCallback(() => {
-    // The tour may have left the unified profile off. Put it back, the way a visitor would.
-    if (!getState().chat.unified) document.querySelector<HTMLElement>('[data-tour="switch"] [role="switch"]')?.click();
-    actions.endTour();
-  }, []);
-  const next = useCallback(() => (last ? end() : actions.moveTour(1)), [last, end]);
+  /**
+   * Ends the tour, finished or closed early, and takes the visitor to the home page, where the
+   * store starts. On a phone, finishing opens the chat, since the last chat card asked them to try
+   * Maya's question after the tour; closing early leaves the home page as it is.
+   */
+  const end = useCallback(
+    (finished = false) => {
+      // The tour may have left the unified profile off. Put it back, the way a visitor would.
+      if (!getState().chat.unified) document.querySelector<HTMLElement>('[data-tour="switch"] [role="switch"]')?.click();
+      actions.endTour();
+      if (window.location.pathname !== "/" || window.location.search) router.push("/");
+      if (compact) {
+        if (finished) actions.openAssistant();
+        else actions.closeAssistant();
+      }
+    },
+    [router, compact],
+  );
+  const close = useCallback(() => end(false), [end]);
+  const next = useCallback(() => (last ? end(true) : actions.moveTour(1)), [last, end]);
 
   // A step on another page goes there.
   useEffect(() => {
@@ -124,7 +138,7 @@ function Running() {
       if (e.key === "Escape") {
         // Escape belongs to the tour while it runs, so it must not also close Puddles' panel.
         e.stopImmediatePropagation();
-        return end();
+        return close();
       }
       const typing = e.target instanceof HTMLElement && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName));
       if (typing) return;
@@ -133,7 +147,7 @@ function Running() {
     };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
-  }, [end, next]);
+  }, [close, next]);
 
   // Each new card takes the keyboard, after the panel has finished taking it for its own text box.
   useEffect(() => {
@@ -183,7 +197,7 @@ function Running() {
     </button>
   );
   const closeButton = (
-    <button type="button" onClick={end} aria-label={t.end} title={t.end} className="btn btn-secondary !min-h-9 !w-9 shrink-0 !px-0">
+    <button type="button" onClick={close} aria-label={t.end} title={t.end} className="btn btn-secondary !min-h-9 !w-9 shrink-0 !px-0">
       <Close className="h-4 w-4" />
     </button>
   );
@@ -196,7 +210,7 @@ function Running() {
     </p>
   );
   const backOrSkip = first ? (
-    <button type="button" onClick={end} className="btn btn-secondary flex-1 !px-3">
+    <button type="button" onClick={close} className="btn btn-secondary flex-1 !px-3">
       {t.skip}
     </button>
   ) : (
