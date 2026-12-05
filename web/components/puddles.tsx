@@ -60,17 +60,6 @@ export function Puddles({ mood, className = "h-[104px] w-[104px]" }: { mood: Moo
           />
         ))}
       </span>
-      {mood === "think" && (
-        <span className="absolute -right-1 top-1 flex gap-1 rounded-full border-[1.5px] border-line bg-surface px-2 py-1.5">
-          {[0, 1, 2].map((i) => (
-            <span
-              key={i}
-              className="h-1.5 w-1.5 rounded-full bg-ink"
-              style={{ animation: `dot 1s ${i * 0.15}s infinite` }}
-            />
-          ))}
-        </span>
-      )}
     </span>
   );
 }
