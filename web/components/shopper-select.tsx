@@ -20,7 +20,7 @@ export function ShopperSelect({ compact = false, small = false }: { compact?: bo
       >
         {SHOPPERS.map((s) => (
           <option key={s.key} value={s.key}>
-            {s.first_name} {s.last_name}, {s.loyalty_tier}
+            {s.first_name} {s.last_name}
           </option>
         ))}
       </select>
