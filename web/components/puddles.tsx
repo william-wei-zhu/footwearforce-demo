@@ -17,8 +17,17 @@ export function useSpeaking() {
 
 const DROPS = [-64, -38, -14, 14, 38, 64];
 
+// The idle picture is the logo; the other poses were generated from it for this panel.
+const POSE: Record<Mood, string> = {
+  idle: "/images/logo.png",
+  wave: "/images/puddles-wave.png",
+  think: "/images/puddles-think.png",
+  talk: "/images/puddles-talk.png",
+  cheer: "/images/puddles-cheer.png",
+};
+
 /**
- * Puddles, moving with what the assistant is doing: a wave when the panel opens, a slow bob while
+ * Puddles, changing pose and moving with what the assistant is doing: a wave when the panel opens, a slow bob while
  * idle, a tilt while thinking, a bounce while talking and a hop with a splash when an exchange or
  * an order has just been made. All motion stops for visitors who ask for reduced motion.
  */
@@ -31,14 +40,18 @@ export function Puddles({ mood, size = 104 }: { mood: Mood; size?: number }) {
         DROPS.map((angle, i) => (
           <span key={i} className="puddles-drop absolute bottom-3 left-1/2 h-2.5 w-2 rounded-full bg-rain" style={{ ["--angle" as string]: `${angle}deg`, animationDelay: `${i * 40}ms` }} />
         ))}
-      <Image
-        src="/images/logo.png"
-        alt=""
-        width={size * 2}
-        height={size * 2}
-        priority
-        className={`puddles puddles-${mood} relative h-full w-full rounded-full bg-sunk`}
-      />
+      {/* One picture per mood, stacked, so a change of mood cross-fades instead of popping. */}
+      {(Object.keys(POSE) as Mood[]).map((m) => (
+        <Image
+          key={m}
+          src={POSE[m]}
+          alt=""
+          width={size * 2}
+          height={size * 2}
+          priority={m === "idle" || m === "wave"}
+          className={`puddles puddles-${mood} absolute inset-0 h-full w-full transition-opacity duration-200 ${m === mood ? "opacity-100" : "opacity-0"}`}
+        />
+      ))}
       {mood === "think" && (
         <span className="absolute -right-1 top-1 flex gap-1 rounded-full border-[1.5px] border-line bg-surface px-2 py-1.5">
           {[0, 1, 2].map((i) => (
