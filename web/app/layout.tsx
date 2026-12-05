@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import copy from "@/content/copy.json";
 import { AssistantPanel } from "@/components/assistant-panel";
+import { ChatLauncher } from "@/components/chat-launcher";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Shell } from "@/components/shell";
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 
 // Applies the saved theme before the first paint, so the page never flashes the wrong one, and on
 // wide screens reserves room for the assistant panel, which is open unless the visitor closed it.
-const themeScript = `try{var t=localStorage.getItem("ff-theme")||"system";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);if(innerWidth>=1024&&localStorage.getItem("ff-assistant")!=="closed"){var w=Math.max(340,Math.min(680,Math.round(innerWidth*0.6),Number(localStorage.getItem("ff-side"))||440));document.documentElement.style.setProperty("--side-open",w+"px")}}catch(e){}`;
+const themeScript = `try{var t=localStorage.getItem("ff-theme")||"system";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);if(innerWidth>=1024&&localStorage.getItem("ff-assistant")!=="closed"){var w=Math.max(340,Math.min(780,Math.round(innerWidth*0.6),Number(localStorage.getItem("ff-side-2"))||560));document.documentElement.style.setProperty("--side-open",w+"px")}}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main className="flex-1">{children}</main>
           <Footer />
         </Shell>
+        <ChatLauncher />
         <AssistantPanel />
       </body>
     </html>

@@ -239,8 +239,8 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
         <span className="h-14 w-1.5 rounded-full bg-line group-hover:bg-rain group-focus-visible:bg-rain" />
       </div>
 
-      <div className="flex items-center gap-3 border-b border-line px-4 py-3">
-        <Puddles mood={mood} />
+      <div className="flex items-center gap-2 border-b border-line px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
+        <Puddles mood={mood} className="h-[72px] w-[72px] sm:h-[104px] sm:w-[104px]" />
         <div className="min-w-0 flex-1">
           <h2 className="text-xl normal-case font-semibold leading-tight">{copy.assistant.name}</h2>
           <p className="truncate text-[0.85rem] leading-tight text-ink-soft">{copy.assistant.role}</p>
@@ -383,7 +383,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
           <span>{copy.assistant.poweredBy}</span>
           <Image src="/images/brand/salesforce.svg" alt="Salesforce" width={92} height={64} unoptimized className="h-5 w-auto" />
           <span className="font-semibold text-ink">Salesforce</span>
-          <span>· {copy.assistant.poweredByDetail}</span>
+          <span className="max-[420px]:hidden">· {copy.assistant.poweredByDetail}</span>
         </Link>
       </form>
     </aside>

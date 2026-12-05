@@ -60,7 +60,7 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex min-w-0 items-center gap-2">
             <button
               type="button"
               onClick={toggleTheme}
@@ -75,7 +75,7 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => actions.openAssistant()}
-                className="btn btn-primary"
+                className="btn btn-primary max-sm:hidden"
               >
                 <Image
                   src="/images/logo.png"

@@ -11,7 +11,7 @@ const LINKS = [
 export function Footer() {
   return (
     <footer className="border-t border-line bg-sunk">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between">
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 pb-28 pt-8 sm:px-6 sm:pb-8 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="kicker">{copy.home.heroLabel}</p>
           <p>{copy.footer.demoLine}</p>

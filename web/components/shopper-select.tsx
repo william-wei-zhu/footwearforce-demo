@@ -10,8 +10,8 @@ export function ShopperSelect({ compact = false, small = false }: { compact?: bo
   const shopper = useStore((s) => s.shopper);
   return (
     <label className={`flex min-w-0 items-center ${small ? "gap-1.5" : "gap-2"}`}>
-      <span className={compact ? "sr-only" : small ? "shrink-0 text-[0.78rem] text-ink-soft" : "shrink-0 font-medium"}>{copy.assistant.signedInAs}</span>
-      <Image src={`/images/shopper-${shopper}.jpg`} alt="" width={88} height={88} className={`shrink-0 rounded-full object-cover ${small ? "h-7 w-7" : "h-11 w-11"}`} />
+      <span className={compact ? "sr-only" : small ? "shrink-0 text-[0.78rem] text-ink-soft max-sm:sr-only" : "shrink-0 font-medium"}>{copy.assistant.signedInAs}</span>
+      <Image src={`/images/shopper-${shopper}.jpg`} alt="" width={88} height={88} className={`shrink-0 rounded-full object-cover ${small ? "h-7 w-7 max-sm:hidden" : "h-11 w-11"}`} />
       <select
         value={shopper}
         onChange={(e) => isShopperKey(e.target.value) && actions.setShopper(e.target.value)}

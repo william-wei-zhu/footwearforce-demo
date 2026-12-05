@@ -27,11 +27,10 @@ const POSE: Record<Mood, string> = {
  * idle, a tilt while thinking, a bounce while talking and a hop with a splash when an exchange or
  * an order has just been made. All motion stops for visitors who ask for reduced motion.
  */
-export function Puddles({ mood, size = 104 }: { mood: Mood; size?: number }) {
+export function Puddles({ mood, className = "h-[104px] w-[104px]" }: { mood: Mood; className?: string }) {
   return (
     <span
-      className="relative inline-flex shrink-0 items-end justify-center"
-      style={{ width: size, height: size }}
+      className={`relative inline-flex shrink-0 items-end justify-center ${className}`}
       aria-hidden="true"
     >
       {/* The puddle he stands in. */}
@@ -54,8 +53,8 @@ export function Puddles({ mood, size = 104 }: { mood: Mood; size?: number }) {
             key={m}
             src={POSE[m]}
             alt=""
-            width={size * 2}
-            height={size * 2}
+            width={208}
+            height={208}
             priority={m === "idle" || m === "wave"}
             className={`absolute inset-0 h-full w-full transition-opacity duration-200 ${m === mood ? "opacity-100" : "opacity-0"}`}
           />
