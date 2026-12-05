@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <label>FootwearForce Demo</label>
-    <description>Access to the FootwearForce demo fields and exchange requests.</description>
+    <description>Access to the FootwearForce demo fields, purchase history and exchange requests.</description>
     <hasActivationRequired>false</hasActivationRequired>
     <fieldPermissions><editable>true</editable><field>Contact.Customer_Id__c</field><readable>true</readable></fieldPermissions>
-    <fieldPermissions><editable>true</editable><field>Contact.Loyalty_Tier__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Contact.Loyalty_Points__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Contact.Loyalty_Tier__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Contact.Member_Since__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Exchange_Request__c.Case__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Exchange_Request__c.Contact__c</field><readable>true</readable></fieldPermissions>
@@ -19,6 +19,45 @@
     <fieldPermissions><editable>true</editable><field>Exchange_Request__c.Shipping__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Exchange_Request__c.Status__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Exchange_Request__c.To_Size__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Return__c.Channel__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Return__c.Email__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Return__c.Original_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Return__c.Phone__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Return__c.Reason__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Return__c.Refund_Amount__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Return__c.Return_Date__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Return__c.Return_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Return__c.SKU__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Return__c.Size__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Store_Sale__c.Customer_Name__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Store_Sale__c.Email__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Store_Sale__c.Phone__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Store_Sale__c.Product_Line__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Store_Sale__c.Product_Name__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Store_Sale__c.Quantity__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Store_Sale__c.SKU__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Store_Sale__c.Size__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Store_Sale__c.Store_City__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Store_Sale__c.Store_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Store_Sale__c.Txn_Date__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Store_Sale__c.Txn_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Store_Sale__c.Unit_Price__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Web_Order__c.Delivered_Date__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Web_Order__c.Email__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Web_Order__c.First_Name__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Web_Order__c.Last_Name__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Web_Order__c.Order_Date__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Web_Order__c.Order_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Web_Order__c.Product_Line__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Web_Order__c.Product_Name__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Web_Order__c.Quantity__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Web_Order__c.SKU__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Web_Order__c.Size__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Web_Order__c.Status__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Web_Order__c.Unit_Price__c</field><readable>true</readable></fieldPermissions>
     <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>true</modifyAllRecords><object>Exchange_Request__c</object><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>true</modifyAllRecords><object>Return__c</object><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>true</modifyAllRecords><object>Store_Sale__c</object><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>true</modifyAllRecords><object>Web_Order__c</object><viewAllRecords>true</viewAllRecords></objectPermissions>
     <tabSettings><tab>Exchange_Request__c</tab><visibility>Visible</visibility></tabSettings>
 </PermissionSet>
