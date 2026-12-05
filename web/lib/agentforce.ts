@@ -63,12 +63,44 @@ export async function startSession(config: AgentConfig, customerId: string): Pro
   return data.sessionId;
 }
 
-export async function sendMessage(config: AgentConfig, sessionId: string, text: string): Promise<string> {
-  const data = await call(config, `/sessions/${sessionId}/messages`, { message: { sequenceId: Date.now(), type: "Text", text } });
+/**
+ * Sends one message. `turnKey` is a one-time key for this message: the agent hands it to every
+ * action it runs, and the actions note what they did under it, to be read back with `takeTurn`.
+ */
+export async function sendMessage(config: AgentConfig, sessionId: string, text: string, turnKey: string): Promise<string> {
+  const data = await call(config, `/sessions/${sessionId}/messages`, {
+    message: { sequenceId: Date.now(), type: "Text", text },
+    variables: [{ name: "turn_key", type: "Text", value: turnKey }],
+  });
   const reply = (data.messages ?? [])
     .map((m) => m.message?.trim())
     .filter(Boolean)
     .join("\n\n");
   if (!reply) throw new AgentError(502, "empty reply");
   return reply;
+}
+
+/**
+ * What the agent's actions did for the message sent under `turnKey`, as Salesforce recorded it.
+ * Reading it also deletes it. The reply does not depend on this, so any failure returns null.
+ */
+export async function takeTurn(config: AgentConfig, turnKey: string): Promise<unknown> {
+  try {
+    for (const fresh of [false, true]) {
+      const res = await fetch(`${config.instanceUrl}/services/apexrest/ff/turn`, {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json", authorization: `Bearer ${await accessToken(config, fresh)}` },
+        body: JSON.stringify({ key: turnKey }),
+        signal: AbortSignal.timeout(8_000),
+      });
+      if (res.ok) return await res.json();
+      if (res.status !== 401 || fresh) {
+        console.warn("turn record not available", res.status);
+        return null;
+      }
+    }
+  } catch (e) {
+    console.warn("turn record not available", e instanceof Error ? e.message : e);
+  }
+  return null;
 }
