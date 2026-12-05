@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FootwearForce storefront
 
-## Getting Started
+This is the storefront for the FootwearForce demo, live at https://footwearforce.space. It is a Next.js 16 app with React 19 and Tailwind 4, deployed on Vercel. It shows the fictional shoe catalog, the account and Insights pages, and Puddles, the chat assistant, whose answers come from an Agentforce agent in Salesforce through server routes under `app/api/`. The browser never holds a Salesforce or Gemini key.
 
-First, run the development server:
+For the architecture, the Salesforce side and the full setup, read the [root README](../README.md).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Commands
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The project uses npm (there is a `package-lock.json`). Run these from this `web/` folder:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | What it does |
+| --- | --- |
+| `npm install` | Installs the dependencies. |
+| `npm run dev` | Starts the development server on http://localhost:3000. |
+| `npm run build` | Builds for production. |
+| `npm run lint` | Runs ESLint. |
+| `npm test` | Runs `node --test lib/*.test.ts`: the tests for the rate limit, the follow-up suggestions and the checks on action results. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment variables
 
-## Learn More
+None are needed to browse the store. Without the Salesforce variables the chat answers that it is not connected, the account page shows no orders placed in chat, and the Insights page shows its saved copy. In production they are set in Vercel and never committed.
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Read by | Default |
+| --- | --- | --- |
+| `SF_INSTANCE_URL`, `SF_CLIENT_ID`, `SF_CLIENT_SECRET` | `app/api/agent`, `app/api/orders`, `lib/insights.ts`; `SF_CLIENT_SECRET` also keys the read-aloud pass in `lib/speech.ts` | none |
+| `SF_AGENT_ID` | `app/api/agent` | none |
+| `GEMINI_API_KEY` | `lib/speech.ts`, for Gemini read-aloud; without it the browser's own voice is used | none |
+| `GEMINI_TTS_VOICE` | `lib/speech.ts` | `Aoede` |
+| `GEMINI_TTS_MODEL` | `lib/speech.ts` | `gemini-3.8-flash-lite-tts` |
+| `AGENT_DAILY_CAP` | `app/api/agent` | `400` |
+| `SPEECH_DAILY_CAP` | `app/api/say` | `400` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Before changing code
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This Next.js version has breaking changes, so its APIs, conventions and file structure may differ from what you know. As `AGENTS.md` says, read the relevant guide in `node_modules/next/dist/docs/` before writing code, and heed deprecation notices.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All of the site's wording lives in `content/copy.json`.

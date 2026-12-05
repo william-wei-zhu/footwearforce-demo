@@ -29,6 +29,21 @@ A demo exploring Salesforce Data 360 and Agentforce. Fictional brand: FootwearFo
 - Silver: 45 days from delivery.
 - Gold: 90 days from delivery, free exchanges with express shipping.
 
+## Current state
+
+Some early changelog entries were later overridden. This is what is true now:
+
+- Pages: home, shop, product, account, insights, about, privacy and settings.
+- The font is Inter (an early entry says Montserrat).
+- The chat panel has three starter questions: "My Trail Runners are too tight", "I'd like to order new trail runners" and "Where is my latest order?".
+- The About page walk-through has seven steps.
+- The agent is v10: four subagents (fit and exchanges, order status, loyalty, shopping) plus off-topic, eight Apex actions, and the External variables `customer_id`, `turn_key` and `profile_mode`.
+- Data 360 does the customer matching for the agent; the Apex email and phone join is only a fallback.
+- Read-aloud is on by default for every visitor and remembered under `ff-voice-2`.
+- Local storage keys: `ff-theme`, `ff-shopper`, `ff-assistant`, `ff-side-2` and `ff-voice-2`.
+- The shopper picker dropdown was replaced by the profile menu (`web/components/shopper-menu.tsx`, `ShopperMenu`, with variants `header`, `panel` and `page`).
+- The Insights link is in both the header and the footer.
+
 ## Changelog
 
 - 2026-12-04: Repo created. Data generator (`data/generate.mjs`) written. Domain footwearforce.space bought on Vercel.
@@ -79,3 +94,16 @@ A demo exploring Salesforce Data 360 and Agentforce. Fictional brand: FootwearFo
 - The Vercel MCP returns 403 for this team; use the Vercel CLI with `--scope` and `--project footwearforce`.
 - 2026-12-05: "Data 360 unified profile" switch in the chat panel. Agent v10 has an External variable `profile_mode` (`unified` or `web_only`), set by the storefront at session start and passed to the seven actions that read history; `FF_CustomerHistory.load(customerId, mode)` reads only the contact's website orders in `web_only`. Flipping the switch starts a new session and keeps earlier answers on screen. Maya's two Seattle store receipts were changed (org, `data/generate.mjs`, CSVs) to "returned 9.5, kept 10" so the two modes give different sizes: 10 unified, 9.5 from website orders alone. Agent variable descriptions are limited to 255 characters; longer ones fail at publish.
 - 2026-12-05: Agent checks and value on Insights. `node scripts/agent-evals.mjs --save` sends ten set questions through the live storefront's `/api/agent` and checks actions, cards and replies (no case confirms a write), then saves `web/lib/evals.snapshot.json`, which the Insights page shows beside a "What wrong sizes cost" estimate. Rerun and commit it after changing the agent. Salesforce's own runner (`sf agent test run-eval`) works in this org but could not set the custom `customer_id` variable (tried `contextVariables` and `state`), so every case answered "please sign in"; that is why the checks go through the storefront.
+- 2026-12-05: Read-aloud is on again for every visitor. The saved choice moved to a new key, `ff-voice-2`, so earlier "off" choices no longer apply (`web/lib/store.ts`).
+- 2026-12-05: Shopper picker history. The Insights link moved from the header to the footer, a smaller signed-in picker moved into the chat header, and the picker was widened and then set to show the first name only (`web/components/shopper-select.tsx`). It was then replaced by a profile menu (`web/components/shopper-menu.tsx`): the photo and first name at the right of the header open a menu with a link to the account page and the other demo shopper. The Account link left the header, and the account page no longer repeats the switcher. Insights went back into the header and stays in the footer.
+- 2026-12-05: Puddles has pose images for waving, thinking, talking and celebrating (`web/public/images/puddles-wave.png`, `-think`, `-talk`, `-cheer`, used by `web/components/puddles.tsx`; the idle pose is the logo). Overlapping poses were fixed.
+- 2026-12-05: A floating chat launcher opens the panel when it is closed (`web/components/chat-launcher.tsx`, mounted in `web/app/layout.tsx`), and the phone layout was tightened. The corner icon was then replaced by a large labelled, animated bar ("Chat with Puddles", with Puddles waving, a pulsing outline and a passing shine): a bar across the bottom on phones, a button in the corner on wider screens.
+- 2026-12-05: The microphone button is yellow so speaking stands out (`web/components/assistant-panel.tsx`).
+- 2026-12-05: Agent v9: replies are one or two short sentences of 35 words at most, and the panel shows each new answer from its first line instead of scrolling to its end.
+- 2026-12-05: The thinking dots above Puddles were removed, since the chat already says he is thinking (`web/components/puddles.tsx`).
+- 2026-12-05: Chat orders on the account page. They show first, labelled "Ordered with Puddles". A read-only Apex endpoint, `FF_Orders` (`POST /services/apexrest/ff/orders`, tested in `FF_ShoppingTest`), lists one shopper's agent-placed orders; `web/app/api/orders/route.ts` calls it with the customer id from the server's own shopper list (30 requests a minute per IP) and takes names and prices from the site's catalog. The account page asks on load and after each new order, so a demo reset clears it too. `FootwearForce_Agent_Access` gained class access to `FF_Orders`.
+- 2026-12-05: Insights trimmed to what the About page does not already show, and its bar charts made readable on phones (`web/app/insights/page.tsx`).
+- 2026-12-05: The "Signed in as" label was removed from the chat panel's profile menu; it remains on the settings page (`web/components/shopper-menu.tsx`).
+- 2026-12-05: The unified profile switch is readable in dark mode (`web/components/assistant-panel.tsx`).
+- 2026-12-05: Starter questions are back to three: the loyalty question was dropped (`web/content/copy.json`, `assistant.examples`).
+- 2026-12-05: Documentation refresh. The root `README.md` now opens with the pitch and the Maya story before the architecture, and covers agent v10, the three server routes, `/api/orders`, the profile switch and the environment variable defaults. `salesforce/README.md` and `web/README.md` replace the generated templates. The "Who are you?" gap was retested on the live site and is still there (the reply lists what Puddles can help with without naming him).
