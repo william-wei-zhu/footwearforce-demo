@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Party_Id__c</fullName>
+    <label>Party Id</label>
+    <type>Text</type>
+    <formula>IF(ISBLANK(Phone__c), &quot;STORE-&quot; &amp; Txn_Id__c, &quot;STORE-&quot; &amp; SUBSTITUTE(Phone__c, &quot;-&quot;, &quot;&quot;))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+</CustomField>

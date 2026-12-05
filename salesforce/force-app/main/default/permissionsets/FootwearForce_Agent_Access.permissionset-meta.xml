@@ -12,6 +12,7 @@
     <fieldPermissions><editable>false</editable><field>Contact.Loyalty_Points__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Contact.Loyalty_Tier__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Contact.Member_Since__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Contact.Phone_E164__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Exchange_Request__c.Case__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Exchange_Request__c.Contact__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Exchange_Request__c.Created_By_Agent__c</field><readable>true</readable></fieldPermissions>
@@ -36,6 +37,8 @@
     <fieldPermissions><editable>false</editable><field>Return__c.Size__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Store_Sale__c.Customer_Name__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Store_Sale__c.Email__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Store_Sale__c.Party_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Store_Sale__c.Phone_E164__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Store_Sale__c.Phone__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Store_Sale__c.Product_Line__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Store_Sale__c.Product_Name__c</field><readable>true</readable></fieldPermissions>
@@ -53,6 +56,7 @@
     <fieldPermissions><editable>false</editable><field>Web_Order__c.Last_Name__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Web_Order__c.Order_Date__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Web_Order__c.Order_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Web_Order__c.Party_Id__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Web_Order__c.Product_Line__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Web_Order__c.Product_Name__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Web_Order__c.Quantity__c</field><readable>true</readable></fieldPermissions>
