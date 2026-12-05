@@ -3,6 +3,7 @@ import Link from "next/link";
 import copy from "@/content/copy.json";
 import { AskButton } from "@/components/ask-button";
 import { Box, Calendar, Drop, Medal, Ruler, Swap } from "@/components/icons";
+import { RainHero } from "@/components/rain-hero";
 import { productBySku, usd } from "@/lib/products";
 
 const section = "mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16";
@@ -66,7 +67,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={`${section} grid items-center gap-8 !pt-0 lg:grid-cols-2`}>
+      <section className="mx-auto max-w-6xl px-4 sm:px-6">
+        <RainHero />
+      </section>
+
+      <section className={`${section} grid items-center gap-8 lg:grid-cols-2`}>
         <div>
           <h2 className="text-3xl sm:text-4xl">{home.fitHeading}</h2>
           <p className="mt-4 text-lg">{home.fitBody}</p>
