@@ -1,0 +1,28 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "customerId" : {
+      "title" : "Customer Id",
+      "description" : "The signed-in customer id.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "turnKey" : {
+      "title" : "Turn Key",
+      "description" : "A one-time key set by the storefront for this message. Not for the shopper, and never taken from the conversation.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "words" : {
+      "title" : "Words",
+      "description" : "The shopper's own words for what they want, such as 'trail shoes'. Leave empty for everything.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

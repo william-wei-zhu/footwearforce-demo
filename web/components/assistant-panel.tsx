@@ -139,8 +139,15 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // A new answer is shown from its first line, so it can be read from the top with its cards
+  // below. Everything else (the shopper's own message, "Thinking", an error) scrolls to the end.
   useEffect(() => {
-    scroller.current?.scrollTo({ top: scroller.current.scrollHeight });
+    const box = scroller.current;
+    if (!box) return;
+    const newest = messages[messages.length - 1];
+    const answer = newest?.from === "assistant" && !waiting && !problem ? box.querySelector<HTMLElement>(`[data-message="${newest.id}"]`) : null;
+    if (answer) box.scrollTo({ top: box.scrollTop + answer.getBoundingClientRect().top - box.getBoundingClientRect().top - 12, behavior: "smooth" });
+    else box.scrollTo({ top: box.scrollHeight });
   }, [messages, waiting, problem]);
 
   // Puddles waves when the panel opens, and cheers for a moment after something is made.
@@ -294,7 +301,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
               <Image src={`/images/shopper-${shopperKey}.jpg`} alt={shopper.first_name} width={72} height={72} className="h-9 w-9 shrink-0 rounded-full object-cover" />
             </div>
           ) : (
-            <div key={m.id} className="space-y-2">
+            <div key={m.id} data-message={m.id} className="space-y-2">
               <div className="rise flex items-end gap-2">
                 <Image src="/images/logo.png" alt={copy.assistant.name} width={72} height={72} className="h-9 w-9 shrink-0 rounded-full bg-sunk" />
                 <p className="max-w-[80%] whitespace-pre-wrap rounded-sm bg-sunk px-4 py-3">{m.text}</p>

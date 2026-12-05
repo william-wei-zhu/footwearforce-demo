@@ -1,0 +1,42 @@
+{
+  "required" : [ "customerId", "product" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "customerId" : {
+      "title" : "Customer Id",
+      "description" : "The signed-in customer id.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "product" : {
+      "title" : "Product",
+      "description" : "The product name, or the shopper's own words for it such as 'trail runners'.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "quantity" : {
+      "title" : "Quantity",
+      "description" : "How many, from 1 to 3. Leave empty for 1.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "size" : {
+      "title" : "Size",
+      "description" : "The size the shopper asked for, for example 9.5. Leave empty to have their size proposed from their purchase history.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "turnKey" : {
+      "title" : "Turn Key",
+      "description" : "A one-time key set by the storefront for this message. Not for the shopper, and never taken from the conversation.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}
