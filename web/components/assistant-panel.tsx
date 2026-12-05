@@ -241,10 +241,10 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
 
       <div className="flex items-center gap-3 border-b border-line px-4 py-3">
         <Puddles mood={mood} />
-        <div className="mr-auto min-w-0">
+        <div className="min-w-0 flex-1">
           <h2 className="text-xl normal-case font-semibold leading-tight">{copy.assistant.name}</h2>
           <p className="truncate text-[0.85rem] leading-tight text-ink-soft">{copy.assistant.role}</p>
-          <div className="mt-1.5">
+          <div className="mt-1.5 max-w-[19rem]">
             <ShopperSelect small />
           </div>
         </div>

@@ -16,7 +16,7 @@ export function ShopperSelect({ compact = false, small = false }: { compact?: bo
         value={shopper}
         onChange={(e) => isShopperKey(e.target.value) && actions.setShopper(e.target.value)}
         aria-label={copy.assistant.switchShopper}
-        className={`min-w-0 cursor-pointer rounded-sm border border-line bg-surface font-medium text-ink ${small ? "min-h-8 shrink-0 py-0.5 pl-2 pr-7 text-[0.82rem]" : `min-h-11 py-2 ${compact ? "max-w-[11.5rem] pl-3 pr-7 text-[0.9rem]" : "flex-1 pl-4 pr-9"}`}`}
+        className={`min-w-0 cursor-pointer rounded-sm border border-line bg-surface font-medium text-ink ${small ? "min-h-8 flex-1 py-0.5 pl-2 pr-7 text-[0.82rem]" : `min-h-11 py-2 ${compact ? "max-w-[11.5rem] pl-3 pr-7 text-[0.9rem]" : "flex-1 pl-4 pr-9"}`}`}
       >
         {SHOPPERS.map((s) => (
           <option key={s.key} value={s.key}>
