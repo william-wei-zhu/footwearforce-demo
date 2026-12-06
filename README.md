@@ -1,8 +1,10 @@
 # FootwearForce
 
-FootwearForce is a working demo of Salesforce Data 360 and Agentforce, built around a fictional brand that sells waterproof running and hiking shoes online and in its own stores. A shopping assistant on the storefront, an otter called Puddles, answers each shopper using their full history across the loyalty program, the website and the stores, which Data 360 joins into one customer profile.
+FootwearForce is a working demo of Salesforce's newest customer and AI capabilities: Data 360, Agentforce and the Salesforce CLI. It is built around a fictional brand that sells waterproof running and hiking shoes online and in its own stores. A shopping assistant on the storefront, an otter called Puddles, answers each shopper using their full history across the loyalty program, the website and the stores, which Data 360 joins into one customer profile.
 
-- Live site: https://footwearforce.space
+It started as an exploration of what these products can do together today, end to end and with real records rather than slides. The same pattern applies to any business whose customers show up in several systems that do not talk to each other, such as a retailer's website and stores, or a hotel's bookings, stays and loyalty program.
+
+- Live site: https://footwearforce.space, with a guided tour that starts on the first visit
 - The brand, its stores, its customers and all of the data are fictional. Customer emails use `example.com`.
 
 The first half of this page is for anyone who wants to see what the demo shows and try it. The second half, from [How it works](#how-it-works), is for developers who want the architecture and the setup.
@@ -12,7 +14,8 @@ The first half of this page is for anyone who wants to see what the demo shows a
 - **Data 360 identity resolution doing real work.** 1,936 records from three systems (loyalty members in CRM, web orders and store sales) are matched on email or phone into 399 unified customers, and the agent reads that unified profile live.
 - **An Agentforce agent that acts, not just answers.** The agent is written in Agent Script and reached from the storefront through the Agent API. It runs Apex actions that read history, recommend a size, create exchanges and cases, and place orders as ordinary Salesforce records.
 - **Guardrails enforced in code.** Who the shopper is, which data the agent may read and the return policy are all fixed outside the conversation, so the agent cannot be talked past them.
-- **Evidence you can check.** Every reply shows which actions ran and where their data came from, and an Insights page reads live figures, agent check results and the records Puddles created straight from Salesforce.
+- **Evidence you can check.** Every reply has a "How Puddles worked this out" button that lists which actions ran and where their data came from, and an Insights page reads live figures, agent check results and the records Puddles created straight from Salesforce.
+- **Built headless with the Salesforce CLI.** The agent, the Apex, the custom objects and the permission sets live in a Salesforce DX project and were deployed, published, activated, tested and loaded with data from the terminal with `sf`, without clicking through Setup for each change. See [Built with the Salesforce CLI](#built-with-the-salesforce-cli).
 
 ## The one-minute story
 
@@ -40,18 +43,25 @@ Shoppers can also order in the chat, for example with "I'd like to order new tra
 
 ## What to look at on the live site
 
-A guided tour starts on a first visit. It opens on a welcome card with a Start button, because browsers only play sound after a click, and then shows four story cards, each with a small diagram: the problem a shoe store has when its website, stores and loyalty program run on separate systems; what Salesforce, Data 360 and Agentforce are; how they fix this store; and Maya as the example. It then highlights the chat, has you ask Maya's question with the unified profile on and then off, and visits the Account, Insights and About pages. On phones the story cards fill the screen. It can be restarted from the "Tour" button in the header, the footer or the About page, or by opening https://footwearforce.space/?tour=1, which is a convenient link to share. Each card is read aloud from a recording made ahead of time in the same Gemini voice Puddles uses, so the narration costs nothing per visitor; a speaker button on the card turns it off.
+A guided tour starts on a first visit and takes a few minutes:
+
+1. **A welcome card** with "Start with sound" and "Start without sound". Browsers only play sound after a click, so this click is what lets the tour be read aloud.
+2. **Four story cards**, each with a small diagram: the problem a shoe store has when its website, stores and loyalty program keep separate records; what Salesforce, Data 360 and Agentforce are; how they fix this store (1,936 records into 399 customers); and Maya as the example.
+3. **Trying it.** The tour highlights the chat, has you ask Maya's question with the unified profile on and then off, and lets you open the profile menu and switch to Jordan.
+4. **Three pages.** It jumps to the Account, Insights and About pages, says on each card which page you are now on, and highlights the chat orders, the Insights numbers and charts, and the "How a question is answered" walk-through.
+
+Finishing or closing the tour returns to the home page; on a phone, finishing opens the chat so the visitor can ask Maya's question. Phones get a shorter version with the same story cards, which fill the screen. The tour can be restarted from the "Tour" button in the header, the footer or the About page, or by opening https://footwearforce.space/?tour=1, which is a convenient link to share. Each card is read aloud from a recording made ahead of time in the same Gemini voice Puddles uses, so the narration costs nothing per visitor; a speaker button on the card turns it off.
 
 | Page | What it shows |
 | --- | --- |
-| Home (`/`) | Best sellers and the Puddles assistant panel, which sits on the left on wide screens. The panel has Puddles in its header, changing pose as he waves, thinks, talks and celebrates; a small profile menu for the signed-in shopper; the "Data 360 unified profile" switch; three starter questions ("My Trail Runners are too tight", "I'd like to order new trail runners" and "Where is my latest order?"); cards in the replies; a microphone; and read-aloud. When the panel is closed, a large yellow "Chat with Puddles" launcher opens it again (a bar across the bottom of a phone screen, a button in the corner on wider screens). |
+| Home (`/`) | Best sellers and the Puddles assistant panel, which sits on the left on wide screens. The panel has Puddles in its header, changing pose as he waves, thinks, talks and celebrates; a small profile menu for the signed-in shopper; the "Data 360 unified profile" switch; three starter questions ("My Trail Runners are too tight", "I'd like to order new trail runners" and "Where is my latest order?"); cards in the replies with a highlighted "How Puddles worked this out" button under each; a microphone; and read-aloud, with a Stop button that appears while a reply is being spoken. When the panel is closed, a large yellow "Chat with Puddles" launcher opens it again (a bar across the bottom of a phone screen, a button in the corner on wider screens). |
 | Shop (`/shop`) and product pages | The fictional catalog. |
 | Account (`/account`) | The signed-in shopper's loyalty facts and online orders. Orders placed in the chat are read from Salesforce through `/api/orders` and the `FF_Orders` endpoint, shown first and labelled "Ordered with Puddles". Store purchases are deliberately left out, since they are what Data 360 adds for the agent. |
 | Insights (`/insights`) | Live figures read from Salesforce: four headline numbers, where each customer shows up, too-small returns by shoe, spend per loyalty member, sales by quarter for web and store, what wrong sizes cost, the agent check results, exchanges and orders made by Puddles, and Maya's and Jordan's unified profiles ("One customer, every channel"). If Salesforce does not answer, the page shows a saved copy and says so. |
-| About (`/about`) | The architecture walk-through: headline numbers, the three-sources-to-one-customer diagram and the seven steps of one question. |
+| About (`/about`) | The architecture walk-through: headline numbers, the three-sources-to-one-customer diagram, and "How a question is answered", which follows one question from the browser through Agentforce, Apex and Data 360 and back, step by step. |
 | Privacy (`/privacy`) and Settings (`/settings`) | A privacy note, and a page for choosing the light, dark or system theme and the demo shopper. |
 
-The header has Shop, Insights and About links, a light and dark theme toggle, and the shopper's photo and first name at the far right. Clicking the photo opens a menu with a link to the account page and the other demo shopper to switch to.
+The header has Shop, Insights and About links, the "Tour" button, a light and dark theme toggle, and the shopper's photo and first name at the far right. Clicking the photo opens a menu with a link to the account page and the other demo shopper to switch to.
 
 Two things are worth trying first:
 
@@ -111,7 +121,22 @@ All of the Salesforce calls use the same OAuth client credentials token.
 4. The agent routes the question to one of four subagents (fit and exchanges, order status, loyalty, shopping) or to an off-topic one that turns it away politely.
 5. The subagent calls Apex actions, passing them `customer_id`, `turn_key` and `profile_mode`. `FF_CustomerHistory.load(customerId, mode)` asks Data 360 which source records belong to this customer by querying the unified link table, which takes about a tenth of a second. The matching rule links records on email or phone and turns 1,936 source records into 399 unified customers. For Maya it links 1 loyalty record, 10 web orders and 2 store receipts that carry only her phone number. In `web_only` mode it skips Data 360 and reads only the contact's website orders.
 6. `FF_FitAdvisor` reads that history and recommends a size. If the shopper accepts an exchange, `FF_CreateExchange` checks the return window for their tier and creates an `Exchange_Request__c` record and a case on their contact, which the service team sees in Salesforce like any other record. For orders, `FF_BrowseProducts` lists the catalog, `FF_ReviewOrder` checks the product, size and quantity without writing anything, and `FF_PlaceOrder` creates a `Web_Order__c` record once the shopper confirms.
-7. Each action records its result under the `turn_key` in a small `Agent_Turn__c` record. After the reply, the server reads that record once from `POST /services/apexrest/ff/turn` (it is deleted on read), checks every field in `web/lib/turn.ts` and turns it into cards and steps. The reply returns in about 5 to 8 seconds as text with those cards (a size card, order status, exchange, products, order review, order placed, loyalty profile or support case), a collapsed "How Puddles worked this out" line listing the actions that ran, and two or three suggested follow-up questions. If the read fails, the reply still shows as plain text. It is read aloud with Google Gemini text to speech through `/api/say`, or with the browser's built-in voice if that is unavailable.
+7. Each action records its result under the `turn_key` in a small `Agent_Turn__c` record. After the reply, the server reads that record once from `POST /services/apexrest/ff/turn` (it is deleted on read), checks every field in `web/lib/turn.ts` and turns it into cards and steps. The reply returns in about 5 to 8 seconds as text with those cards (a size card, order status, exchange, products, order review, order placed, loyalty profile or support case), a highlighted "How Puddles worked this out" button that opens a list of the actions that ran, and two or three suggested follow-up questions. If the read fails, the reply still shows as plain text. It is read aloud with Google Gemini text to speech through `/api/say`, or with the browser's built-in voice if that is unavailable.
+
+## Built with the Salesforce CLI
+
+Most of the Salesforce side was built headless: the org is described as source in `salesforce/`, and every change went through the Salesforce CLI (`sf`) rather than through Setup screens. The commands used most:
+
+| Command | What it did here |
+| --- | --- |
+| `sf project deploy start` | Deployed the Apex classes, custom objects and fields, permission sets, org settings and the External Client App. |
+| `sf agent publish authoring-bundle` and `sf agent activate` | Published each version of the agent from its Agent Script file and made it the active one. |
+| `sf agent preview` | Talked to the agent in the terminal with live actions and a set `customer_id`, before wiring it to the site. |
+| `sf apex run test` | Ran the Apex tests with code coverage. |
+| `sf data upsert bulk` | Loaded the generated contacts, orders, store sales and returns (`scripts/load-crm.mjs` and `scripts/load-history.mjs`). |
+| `sf data query` | Checked records, and lists the records test chats created (`scripts/demo-reset.mjs`). |
+
+A few steps still needed Setup or an API call, and are listed under [Running it yourself](#running-it-yourself): accepting the Agentforce terms, the Data 360 data streams and identity resolution ruleset, and the Data Cloud User permission set. Salesforce's own agent test runner, `sf agent test run-eval`, could not set the custom `customer_id` variable in this org, so the end-to-end agent checks go through the live storefront instead (`scripts/agent-evals.mjs`).
 
 ## Repo layout
 
@@ -141,7 +166,7 @@ The files most worth reading:
 | `web/components/assistant-panel.tsx` | The chat panel, including the "Data 360 unified profile" switch. |
 | `web/components/puddles.tsx` | The animated Puddles in the chat header, with his wave, think, talk and cheer poses. |
 | `web/components/shopper-menu.tsx` and `web/components/chat-launcher.tsx` | The profile menu (in the header, the panel and the settings page) and the large launcher shown when the panel is closed. |
-| `web/lib/tour.ts`, `web/components/tour.tsx` | The guided tour: the steps and the card placement as tested data and functions, and the overlay that draws them. |
+| `web/lib/tour.ts`, `web/components/tour.tsx` and `web/components/tour-story.tsx` | The guided tour: the steps and the card placement as tested data and functions, the overlay that draws them, and the diagrams on the story cards. |
 | `web/lib/store.ts` | The small browser-side store: shopper, theme, panel state, read-aloud and orders placed during the visit, saved in local storage. |
 | `web/lib/suggest.ts` | The follow-up questions offered under each reply, chosen in the browser from the reply's words. |
 | `web/lib/products.ts` | The site's catalog, which is the source of every product name, price and picture in the cards. |

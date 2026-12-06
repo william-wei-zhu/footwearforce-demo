@@ -1,9 +1,10 @@
 # FootwearForce demo: project notes
 
-A demo exploring Salesforce Data 360 and Agentforce. Fictional brand: FootwearForce, waterproof running and outdoor shoes for adults who run and hike in rainy places.
+A demo exploring Salesforce's newest capabilities: Data 360, Agentforce and the Salesforce CLI (built headless). Fictional brand: FootwearForce, waterproof running and outdoor shoes for adults who run and hike in rainy places.
 
 ## Rules
 
+- The repo and the site are public and may be shared in a video or an article. Present the project as an exploration and demo of Salesforce's capabilities, and keep personal reasons for building it out of the repo, the site and commit messages.
 - The repo is public. Never commit keys, tokens, org passwords or `.env` files. Salesforce credentials for the storefront live only in Vercel environment variables.
 - All data is fictional. Customer emails use `example.com`.
 - Commit as `William Zhu <wzhu1997@gmail.com>` (set in this repo's git config) or Vercel blocks the deploy.
@@ -122,3 +123,4 @@ Some early changelog entries were later overridden. This is what is true now:
 - 2026-12-05: Removed the "Used the unified profile" / "Used website orders only" line under replies altogether (William: "How Puddles worked this out" already says which data was used). The tour card after Maya's first answer now points to that button instead, and was recorded again.
 - 2026-12-05: Tour steps on other pages now say so (William: the jump to Account, Insights and About was unclear). Their cards show a green "You are now on the Account page" line (`copy.tour.nowOn`, `copy.tour.pages`) and the wording opens with "The tour has jumped to the ... page. On this page, ...". The About step now highlights the whole "How a question is answered" section with its step by step (`data-tour="about-answer"`) instead of the unify diagram, which William found less impressive. Wording by me; the three clips were recorded again.
 - 2026-12-05: The tour's Insights step highlights the top numbers together with every chart below them (William asked), through a wrapper with `data-tour="insights"`; it used to light only the four numbers.
+- 2026-12-05: README refresh (William asked): the opening presents the project as an exploration of Data 360, Agentforce and the Salesforce CLI, notes the pattern fits any business with customers spread across systems (a hotel's bookings, stays and loyalty as the second example; no company named), adds a "Built with the Salesforce CLI" section with the `sf` commands actually used, and describes the current tour, the Stop button and the highlighted "How Puddles worked this out" button.
