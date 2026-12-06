@@ -254,15 +254,16 @@ export function Cards({ cards, live, onAsk }: { cards: Card[]; live: boolean; on
 /** True when a card already offers the next step as a button, so text suggestions would repeat it. */
 export const offersNextStep = (cards: Card[] | undefined) => !!cards?.some((card) => card.kind === "review" || card.kind === "products" || (card.kind === "sizes" && card.canExchange));
 
-/** What Puddles did to produce a reply. Closed until the visitor opens it. */
+/** What Puddles did to produce a reply. Closed until the visitor opens it, and highlighted so they do. */
 export function Steps({ steps, ms }: { steps: Step[]; ms: number }) {
   const total = seconds(ms);
   const summary = steps.length === 0 ? s.summaryNone : steps.length === 1 ? s.summaryOne : s.summary;
   return (
     <details className="group text-[0.82rem]">
-      <summary className="flex w-fit cursor-pointer list-none flex-wrap items-center gap-x-1.5 rounded-sm py-1 text-ink-soft hover:text-ink [&::-webkit-details-marker]:hidden">
+      {/* Highlighted under every reply, so visitors notice they can open it and see Salesforce at work. */}
+      <summary className="flex w-fit cursor-pointer list-none flex-wrap items-center gap-x-2 rounded-sm border-[1.5px] border-line bg-sun px-2.5 py-1.5 text-sun-ink shadow-[2px_2px_0_var(--line)] hover:brightness-95 [&::-webkit-details-marker]:hidden">
         <Arrow className="h-3 w-3 transition-transform group-open:rotate-90" />
-        <span className="font-semibold underline decoration-dotted underline-offset-4">{s.title}</span>
+        <span className="font-semibold">{s.title}</span>
         <span>· {fill(summary, { n: steps.length, s: total })}</span>
       </summary>
       <div className="card mt-1.5 space-y-3 px-3 py-3">
