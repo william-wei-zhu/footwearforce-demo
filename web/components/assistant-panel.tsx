@@ -9,7 +9,7 @@ import type { Card, Step } from "@/lib/turn";
 import { Cards, offersNextStep, Steps } from "@/components/chat-cards";
 import { Puddles, useSpeaking, type Mood } from "@/components/puddles";
 import Image from "next/image";
-import { Close, Database, Mic, Send, Speaker, SpeakerOff, Stop } from "@/components/icons";
+import { Close, Database, Mic, Restart, Send, Speaker, SpeakerOff, Stop } from "@/components/icons";
 import { ShopperMenu } from "@/components/shopper-menu";
 import { shopperByKey, type ShopperKey } from "@/lib/shoppers";
 import { actions, getState, SIDE_DEFAULT, useStore } from "@/lib/store";
@@ -38,7 +38,8 @@ export function AssistantPanel() {
   const open = useStore((s) => s.assistantOpen);
   const shopperKey = useStore((s) => s.shopper);
   const epoch = useStore((s) => s.chatEpoch);
-  // Keyed by shopper, so switching shopper starts a fresh conversation, as does the guided tour. It
+  // Keyed by shopper, so switching shopper starts a fresh conversation, as do the guided tour and the
+  // new chat button. It
   // stays mounted while closed, so reopening the panel shows the conversation where it was left.
   return <Panel key={`${shopperKey}-${epoch}`} open={open} shopperKey={shopperKey} />;
 }
@@ -255,6 +256,14 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
         )
       : [];
 
+  // Clears the conversation. The panel is keyed on the store's chat epoch, so raising it starts everything afresh.
+  const canRestart = messages.length > 0 && !waiting && !touring;
+  const newChat = () => {
+    recognition.current?.stop();
+    stopAllSpeech();
+    actions.newChat();
+  };
+
   const problemText = problem === "not_connected" ? copy.assistant.notConnected : problem === "busy" ? copy.assistant.busy : copy.assistant.error;
 
   return (
@@ -299,6 +308,17 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
             <span className="max-sm:hidden">{copy.assistant.speakStopShort}</span>
           </button>
         )}
+        {/* On a phone this row has no room for it, so the same button sits under the conversation there. */}
+        <button
+          type="button"
+          onClick={newChat}
+          disabled={!canRestart}
+          aria-label={copy.assistant.newChat}
+          title={copy.assistant.newChat}
+          className="btn btn-secondary !min-h-11 !w-11 !px-0 disabled:cursor-default disabled:opacity-45 max-sm:hidden"
+        >
+          <Restart />
+        </button>
         <button
           type="button"
           onClick={() => {
@@ -421,6 +441,13 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
               </button>
             )}
           </div>
+        )}
+
+        {canRestart && (
+          <button type="button" onClick={newChat} className="mx-auto flex min-h-11 cursor-pointer items-center gap-1.5 px-3 text-[0.9rem] font-medium text-ink-soft hover:text-ink sm:hidden">
+            <Restart className="h-4 w-4" />
+            <span>{copy.assistant.newChat}</span>
+          </button>
         )}
       </div>
 

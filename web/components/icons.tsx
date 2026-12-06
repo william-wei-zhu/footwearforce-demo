@@ -33,6 +33,12 @@ export const Close = (p: P) => (
     <path d="M6 6l12 12M18 6 6 18" />
   </Svg>
 );
+export const Restart = (p: P) => (
+  <Svg {...p}>
+    <path d="M20 12a8 8 0 1 1-2.6-5.9" />
+    <path d="M20 3.5V9h-5.5" />
+  </Svg>
+);
 export const Stop = (p: P) => (
   <Svg {...p}>
     <rect x="6.5" y="6.5" width="11" height="11" rx="1.5" fill="currentColor" />

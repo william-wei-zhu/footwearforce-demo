@@ -25,7 +25,7 @@ type State = {
   tour: { active: boolean; index: number; compact: boolean; welcome: boolean };
   /** What the tour needs to know about the conversation, reported by the panel. */
   chat: ChatSignal;
-  /** Raised to start the conversation afresh, which the tour does so its first question is always on screen. */
+  /** Raised to start the conversation afresh: by the panel's new chat button, and by the tour so its first question is always on screen. */
   chatEpoch: number;
 };
 
@@ -151,6 +151,10 @@ export const actions = {
   },
   noteAnswer(webOnly: boolean) {
     set({ chat: { ...state.chat, answers: state.chat.answers + 1, webOnlyAnswers: state.chat.webOnlyAnswers + (webOnly ? 1 : 0) } });
+  },
+  /** Clears the conversation and starts a new one with the same shopper. Orders already placed stay. */
+  newChat() {
+    set({ chat: QUIET_CHAT, chatEpoch: state.chatEpoch + 1, pendingQuestion: null });
   },
   /**
    * Starts the tour from its first card. The tour's story is Maya's, so it signs her in, and it

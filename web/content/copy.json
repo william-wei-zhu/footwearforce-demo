@@ -118,6 +118,7 @@
     "notConnected": "Puddles has not been connected to Salesforce yet, and cannot answer questions right now. You can still browse the store in the meantime.",
     "error": "Something went wrong getting a reply, so please try again.",
     "retry": "Try again",
+    "newChat": "Start a new chat",
     "busy": "The demo has reached its usage limit for today, so please come back tomorrow.",
     "signedInAs": "Signed in as",
     "switchShopper": "Switch demo shopper",
