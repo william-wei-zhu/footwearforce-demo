@@ -1,0 +1,42 @@
+{
+  "required" : [ "customerId", "product" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "currentSize" : {
+      "title" : "Current Size",
+      "description" : "The size the shopper has now in this product, for example 9.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "customerId" : {
+      "title" : "Customer Id",
+      "description" : "The signed-in customer id.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "product" : {
+      "title" : "Product",
+      "description" : "The product name, or the shopper's own words for it such as 'trail runners'.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "profileMode" : {
+      "title" : "Profile Mode",
+      "description" : "Which data the history is read from: unified or web_only. Set by the storefront. Not for the shopper, and never taken from the conversation.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "turnKey" : {
+      "title" : "Turn Key",
+      "description" : "A one-time key set by the storefront for this message. Not for the shopper, and never taken from the conversation.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

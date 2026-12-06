@@ -74,7 +74,7 @@ Data 360 is Salesforce's customer data platform; here it takes records from seve
 
 ### The agent
 
-The agent is `FootwearForce_Assistant`, published and active as version 10 (the newest under `salesforce/force-app/main/default/aiAgentDefinitionVersions/`). Its shape:
+The agent is `FootwearForce_Assistant`, published and active as version 11 (the newest under `salesforce/force-app/main/default/aiAgentDefinitionVersions/`). Its shape:
 
 | Part | Contents |
 | --- | --- |
@@ -184,7 +184,7 @@ The files most worth reading:
 - Cards in the chat are built only from action results that the site has checked field by field and from the site's own catalog (names, prices and pictures by SKU), never from the model's words. Card buttons simply send a normal chat message.
 - The orders route takes the customer id from the server's own shopper list, keyed by the demo persona, so the browser cannot ask for an arbitrary customer's orders, and it keeps only orders for products in the site's catalog.
 - Salesforce credentials and the Gemini key exist only as Vercel environment variables on the server. Nothing secret is in the browser or in this repo.
-- The three server routes are rate limited per IP. `/api/agent` and `/api/say` allow 12 requests a minute each and also have a daily cap across all visitors (`AGENT_DAILY_CAP` and `SPEECH_DAILY_CAP`, 400 each by default), and the daily budget is spent only right before the paid call. `/api/orders` allows 30 requests a minute and has no daily cap.
+- The three server routes are rate limited per IP. `/api/agent` and `/api/say` allow 12 requests a minute each and also have a daily cap across all visitors (`AGENT_DAILY_CAP` and `SPEECH_DAILY_CAP`, 400 each by default and 2,000 on the live site), and the daily budget is spent only right before the paid call. `/api/orders` allows 30 requests a minute and has no daily cap.
 - The read-aloud route only speaks text that the chat route signed. Each reply carries a pass, an HMAC of the reply whose key is derived from `SF_CLIENT_SECRET`, so the route cannot be used to speak arbitrary text.
 
 ## Running it yourself
@@ -209,7 +209,7 @@ This is an outline rather than a one-command install, because part of the org se
 | `GEMINI_API_KEY` | Gemini read-aloud, which also needs `SF_CLIENT_SECRET` to sign replies; without either the browser voice is used | none |
 | `GEMINI_TTS_VOICE` | The Gemini voice | `Aoede` |
 | `GEMINI_TTS_MODEL` | The Gemini text to speech model | `gemini-3.8-flash-lite-tts` |
-| `AGENT_DAILY_CAP`, `SPEECH_DAILY_CAP` | Daily caps for `/api/agent` and `/api/say` | `400` each |
+| `AGENT_DAILY_CAP`, `SPEECH_DAILY_CAP` | Daily caps for `/api/agent` and `/api/say` (the live site sets both to 2,000) | `400` each |
 | `SITE` | Only for `scripts/agent-evals.mjs`, the site to check | `https://footwearforce.space` |
 
 Without the Salesforce variables the chat answers that it is not connected, the account page shows no chat orders, and the Insights page shows its saved copy.
@@ -220,8 +220,8 @@ Without the Salesforce variables the chat answers that it is not connected, the 
 - Test chats create real exchange, case and order records in the org, which then show up on the Insights page and the account page. `node scripts/demo-reset.mjs` lists them and `node scripts/demo-reset.mjs --apply` deletes them.
 - Orders placed in the chat are read straight from CRM by `FF_CustomerHistory` until Data 360 has matched them, and the action's data source line says so.
 - The "How Puddles worked this out" view shows which actions ran and what they returned, not the model's reasoning between them.
-- The rate limits are kept in memory per server instance, so they reset when the instance restarts.
-- Asked "Who are you?", the agent gives a generic answer without naming Puddles, even though its instructions tell it to.
+- The rate limits and daily caps are kept in memory per server instance, so they reset when the instance restarts and each instance counts its own.
+- A Developer Edition org has 5 MB of data storage, and the demo data already uses about 4 MB. Exchanges, cases and orders made in test chats add to it, so clear them now and then with `node scripts/demo-reset.mjs --apply`.
 
 ---
 

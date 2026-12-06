@@ -11,10 +11,10 @@ The demo org is a Developer Edition org with the CLI alias `ff`, and the command
 | Path | Contents |
 | --- | --- |
 | `aiAuthoringBundles/FootwearForce_Assistant/` | The agent's source in Agent Script (`FootwearForce_Assistant.agent`). This is the file to edit. |
-| `aiAgentDefinitionVersions/FootwearForce_Assistant#1` to `#10` | The published versions, written back by publishing. Version 10 is the newest and the active one. |
+| `aiAgentDefinitionVersions/FootwearForce_Assistant#1` to `#11` | The published versions, written back by publishing. Version 11 is the newest and the active one. |
 | `aiAgents/FootwearForce_Assistant.aiAgentDefinition-meta.xml` | The agent definition. |
 
-Version 10 has a router, four subagents (`fit_and_exchanges`, `order_status`, `loyalty`, `shopping`) plus `off_topic`, eight Apex actions, and three External variables that only the storefront sets through the Agent API: `customer_id` (the signed-in shopper), `turn_key` (a one-time key per message) and `profile_mode` (`unified` or `web_only`). The agent runs as the agent user named in `default_agent_user`.
+Version 11 has a router, four subagents (`fit_and_exchanges`, `order_status`, `loyalty`, `shopping`) plus `off_topic`, eight Apex actions, and three External variables that only the storefront sets through the Agent API: `customer_id` (the signed-in shopper), `turn_key` (a one-time key per message) and `profile_mode` (`unified` or `web_only`). The agent runs as the agent user named in `default_agent_user`.
 
 ### Apex classes
 
@@ -79,11 +79,11 @@ Things to know before deploying to a new org:
 
 ## Publish and activate the agent
 
-After changing `FootwearForce_Assistant.agent`, publish it as a new version and then activate that version. The next version would be 11, so for example:
+After changing `FootwearForce_Assistant.agent`, publish it as a new version and then activate that version. The next version would be 12, so for example:
 
 ```sh
 sf agent publish authoring-bundle --api-name FootwearForce_Assistant --target-org ff
-sf agent activate --api-name FootwearForce_Assistant --version 11 --target-org ff
+sf agent activate --api-name FootwearForce_Assistant --version 12 --target-org ff
 ```
 
 Always pass `--version N` to `sf agent activate`. Without it the command hangs with no output when more than one inactive version exists. Agent variable descriptions are limited to 255 characters; longer ones fail at publish.
