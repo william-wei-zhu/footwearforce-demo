@@ -104,6 +104,16 @@ sf agent preview --api-name FootwearForce_Assistant --use-live-actions --context
 
 Without `--use-live-actions` the preview simulates the actions instead of running them. With live actions, confirming an exchange or an order creates real records, so clean up afterwards with the reset script below.
 
+## Watch the agent's conversations
+
+Agentforce observability is on in the demo org: Audit and Feedback, Agentforce Session Tracing (with Observability Intent Clustering) and Agent Platform Tracing, all under Setup → Einstein Audit, Analytics, and Monitoring Setup. Conversations then appear in Agentforce Studio under Sessions & Intents, for users with the Access Agentforce Optimization and Data Cloud User permission sets:
+
+```sh
+sf org assign permset --name AgentforceInteractionExplorer --name GenieUserEnhancedSecurity --target-org ff
+```
+
+The tracing data lives in Data 360, so it can also be queried; for example, `SELECT COUNT() FROM ssot__AiAgentSession__dlm` counts the recorded sessions. Only conversations after tracing was turned on are recorded.
+
 ## Scripts in the repo root
 
 | Script | What it does |

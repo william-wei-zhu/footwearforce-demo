@@ -14,7 +14,7 @@ The first half of this page is for anyone who wants to see what the demo shows a
 - **Data 360 identity resolution doing real work.** 1,936 records from three systems (loyalty members in CRM, web orders and store sales) are matched on email or phone into 399 unified customers, and the agent reads that unified profile live.
 - **An Agentforce agent that acts, not just answers.** The agent is written in Agent Script and reached from the storefront through the Agent API. It runs Apex actions that read history, recommend a size, create exchanges and cases, and place orders as ordinary Salesforce records.
 - **Guardrails enforced in code.** Who the shopper is, which data the agent may read and the return policy are all fixed outside the conversation, so the agent cannot be talked past them.
-- **Evidence you can check.** Every reply has a "How Puddles worked this out" button that lists which actions ran and where their data came from, and an Insights page reads live figures, agent check results and the records Puddles created straight from Salesforce.
+- **Evidence you can check.** Every reply has a "How Puddles worked this out" button that lists which actions ran and where their data came from, and an Insights page reads live figures, agent check results and the records Puddles created straight from Salesforce. Inside Salesforce, Agentforce observability records every conversation, so each one can be replayed step by step in Agentforce Studio. See [Watching the agent in Salesforce](#watching-the-agent-in-salesforce).
 - **Built headless with the Salesforce CLI.** The agent, the Apex, the custom objects and the permission sets live in a Salesforce DX project and were deployed, published, activated, tested and loaded with data from the terminal with `sf`, without clicking through Setup for each change. See [Built with the Salesforce CLI](#built-with-the-salesforce-cli).
 
 ## The one-minute story
@@ -123,6 +123,25 @@ All of the Salesforce calls use the same OAuth client credentials token.
 6. `FF_FitAdvisor` reads that history and recommends a size. If the shopper accepts an exchange, `FF_CreateExchange` checks the return window for their tier and creates an `Exchange_Request__c` record and a case on their contact, which the service team sees in Salesforce like any other record. For orders, `FF_BrowseProducts` lists the catalog, `FF_ReviewOrder` checks the product, size and quantity without writing anything, and `FF_PlaceOrder` creates a `Web_Order__c` record once the shopper confirms.
 7. Each action records its result under the `turn_key` in a small `Agent_Turn__c` record. After the reply, the server reads that record once from `POST /services/apexrest/ff/turn` (it is deleted on read), checks every field in `web/lib/turn.ts` and turns it into cards and steps. The reply returns in about 5 to 8 seconds as text with those cards (a size card, order status, exchange, products, order review, order placed, loyalty profile or support case), a highlighted "How Puddles worked this out" button that opens a list of the actions that ran, and two or three suggested follow-up questions. If the read fails, the reply still shows as plain text. It is read aloud with Google Gemini text to speech through `/api/say`, or with the browser's built-in voice if that is unavailable.
 
+## Watching the agent in Salesforce
+
+Agentforce observability is turned on in the demo org, so every conversation from the storefront is recorded in Data 360 and can be inspected in Salesforce:
+
+| Where | What it shows |
+| --- | --- |
+| Agentforce Studio → Sessions & Intents | Each conversation, with the shopper's messages grouped by intent, the subagent and actions the agent chose, and its replies. |
+| Agentforce Studio → Analytics | Dashboards across all sessions. In this org they need Tableau Next, which a Developer Edition only partly includes. |
+| Agentforce Builder → FootwearForce Shopping Assistant | The agent itself: its subagents, Apex actions and variables, and which version is active. |
+| The Contact, Case, Exchange Request and Web Order records | What the agent did: cases, exchanges and orders it created show "FootwearForce Assistant" as their creator. |
+
+These settings are under Setup → Einstein Audit, Analytics, and Monitoring Setup:
+
+- Audit and Feedback;
+- Agentforce Session Tracing, which also turns on Observability Intent Clustering and agent optimization;
+- Agent Platform Tracing, which adds the timing of each Apex action inside a conversation.
+
+The person reviewing sessions also needs the Access Agentforce Optimization and Data Cloud User permission sets, as described in Salesforce's [Set Up Agent Optimization](https://help.salesforce.com/s/articleView?id=ai.generative_ai_optimize_setup.htm&type=5). Only conversations after the settings are turned on are recorded, and Sessions & Intents can take a while to provision the first time.
+
 ## Built with the Salesforce CLI
 
 Most of the Salesforce side was built headless: the org is described as source in `salesforce/`, and every change went through the Salesforce CLI (`sf`) rather than through Setup screens. The commands used most:
@@ -198,7 +217,8 @@ This is an outline rather than a one-command install, because part of the org se
    - accept the Agentforce terms in Setup (the agent setting cannot be deployed until then);
    - create the Data 360 data streams for contacts, web orders, store sales and returns, and an identity resolution ruleset that matches on email or normalized phone, then run it;
    - create the agent user, assign it the `FootwearForce_Agent_Access` permission set and the Data Cloud User permission set (without the latter, `FF_CustomerHistory` silently falls back to the Apex join). `FootwearForce_Agent_Access` must keep class access to `FF_Turn`, `FF_Orders` and `FF_Insights` as well as the action classes, because the storefront's REST calls run as this user;
-   - create or adjust the External Client App with client credentials enabled and running as the agent user, since the metadata in the repo points at the original org's user.
+   - create or adjust the External Client App with client credentials enabled and running as the agent user, since the metadata in the repo points at the original org's user;
+   - optionally, turn on Agentforce observability as described under [Watching the agent in Salesforce](#watching-the-agent-in-salesforce).
 5. Run the storefront from `web/`: `npm install`, then `npm run dev`. `npm run build` and `npm run lint` are also available, and `npm test` runs `node --test lib/*.test.ts` (the rate limit, follow-up suggestion and turn checks).
 6. Set these environment variables (in Vercel for production, never committed):
 
@@ -219,7 +239,8 @@ Without the Salesforce variables the chat answers that it is not connected, the 
 - New CRM records reach Data 360 only after a data stream refresh and a matching run, and neither is scheduled in a Developer Edition org.
 - Test chats create real exchange, case and order records in the org, which then show up on the Insights page and the account page. `node scripts/demo-reset.mjs` lists them and `node scripts/demo-reset.mjs --apply` deletes them.
 - Orders placed in the chat are read straight from CRM by `FF_CustomerHistory` until Data 360 has matched them, and the action's data source line says so.
-- The "How Puddles worked this out" view shows which actions ran and what they returned, not the model's reasoning between them.
+- The "How Puddles worked this out" view on the site shows which actions ran and what they returned, not the model's reasoning between them. Sessions & Intents in Salesforce shows more of the agent's choices.
+- Salesforce lists Agentforce observability for Enterprise, Performance and Unlimited Editions. It works in this Developer Edition org, but the Analytics dashboards need Tableau Next. In a paid org, storing and querying the tracing data uses Data 360 credits.
 - The rate limits and daily caps are kept in memory per server instance, so they reset when the instance restarts and each instance counts its own.
 - A Developer Edition org has 5 MB of data storage, and the demo data already uses about 4 MB. Exchanges, cases and orders made in test chats add to it, so clear them now and then with `node scripts/demo-reset.mjs --apply`.
 
