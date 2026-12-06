@@ -126,9 +126,7 @@
       "on": "On: website, stores and loyalty as one customer",
       "off": "Off: Puddles sees website orders only",
       "switchedOff": "Unified profile off. Puddles now sees website orders only.",
-      "switchedOn": "Unified profile on. Puddles sees the website, the stores and loyalty.",
-      "usedUnified": "Used the unified profile: website, stores and loyalty",
-      "usedWeb": "Used website orders only"
+      "switchedOn": "Unified profile on. Puddles sees the website, the stores and loyalty."
     },
     "switchTo": "Switch to {name}",
     "accountDetails": "See account details",
@@ -690,7 +688,7 @@
         "title": "Ask about a tight shoe",
         "body": "You are signed in as Maya. Click this question to send it to Puddles, and the answer should arrive in a few seconds.",
         "doneTitle": "Size 10, from her store receipts",
-        "doneBody": "Puddles should recommend size 10, with \"Used the unified profile\" noted under it, because Data 360 joined her phone-only store receipts to her web orders."
+        "doneBody": "Puddles should recommend size 10, because Data 360 joined her phone-only store receipts to her web orders. Open \"How Puddles worked this out\" to see the profile it used."
       },
       "switch": {
         "title": "Now turn off Data 360",

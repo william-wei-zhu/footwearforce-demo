@@ -372,12 +372,6 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
               </div>
               <div className="space-y-2">
                 {m.cards && <Cards cards={m.cards} live={m.id === last?.id && !waiting} onAsk={(text) => void ask(text)} />}
-                {m.steps?.some((step) => step.source) && (
-                  <p className={`ml-11 flex w-fit items-center gap-1.5 text-[0.8rem] font-medium ${m.webOnly ? "text-ink-soft" : "text-ink"}`}>
-                    <Database className={`h-3.5 w-3.5 shrink-0 ${m.webOnly ? "" : "text-pine"}`} />
-                    {m.webOnly ? copy.assistant.profile.usedWeb : copy.assistant.profile.usedUnified}
-                  </p>
-                )}
                 {m.steps && typeof m.ms === "number" && <Steps steps={m.steps} ms={m.ms} />}
               </div>
             </div>
