@@ -51,6 +51,18 @@ private class FF_ShoppingTest {
     }
 
     @IsTest
+    static void reviewProposesTheSameSizeWhenTheOnlyShoeOnFileIsThisOne() {
+        // Like Jordan: one pair of trail runners, kept, and no other shoe to compare against.
+        insert new Web_Order__c(Name = 'W-9', Order_Id__c = 'W-9', Email__c = 'no.history@example.com', SKU__c = 'FF-TT', Product_Name__c = 'Tidewater Trail', Size__c = '10',
+            Unit_Price__c = 165, Order_Date__c = Date.today().addDays(-50), Delivered_Date__c = Date.today().addDays(-46), Status__c = 'Delivered');
+        FF_ReviewOrder.Response r = review('C-3', 'trail runners', null, null);
+        Assert.isTrue(r.valid, r.message);
+        Assert.isFalse(r.needsSize, 'a kept pair of the same shoe gives the size');
+        Assert.areEqual('10', r.size);
+        Assert.areEqual('history', r.sizeBasis);
+    }
+
+    @IsTest
     static void reviewRefusesWhatCannotBeOrdered() {
         Assert.isFalse(review('C-1', 'a kayak', null, null).valid);
         Assert.isFalse(review('C-1', 'Tidewater Trail', '9.25', null).valid);

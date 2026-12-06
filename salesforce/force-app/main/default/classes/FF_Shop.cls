@@ -19,6 +19,27 @@ public without sharing class FF_Shop {
         public String problem;
     }
 
+    /** The size of the most recent pair of this shoe that the shopper bought and did not return. */
+    private static FF_FitAdvisor.Advice sameShoeAgain(FF_CustomerHistory.Profile p, FF_CustomerHistory.Product product) {
+        FF_FitAdvisor.Advice a = new FF_FitAdvisor.Advice();
+        FF_CustomerHistory.Purchase last;
+        for (FF_CustomerHistory.Purchase x : p.purchases) {
+            if (x.sku != product.sku || x.returned || String.isBlank(x.size) || !FF_CustomerHistory.SIZES.contains(x.size.trim().removeEnd('.0'))) {
+                continue;
+            }
+            if (last == null || (x.purchaseDate != null && (last.purchaseDate == null || x.purchaseDate > last.purchaseDate))) {
+                last = x;
+            }
+        }
+        if (last != null) {
+            a.recommendedSize = last.size.trim().removeEnd('.0');
+            a.basis = 'history';
+            a.evidence = product.name + ': bought size ' + a.recommendedSize + ' before, ' + (last.channel == 'Store' ? 'in a store' : 'online') +
+                ', and kept it. No other shoe purchases on file, so the same size again.';
+        }
+        return a;
+    }
+
     /** Checks one order line. When a shoe has no size given, proposes the shopper's size from their history. */
     public static Line check(FF_CustomerHistory.Profile p, String productWords, String size, String quantity) {
         Line line = new Line();
@@ -44,6 +65,11 @@ public without sharing class FF_Shop {
             String wanted = String.isBlank(size) ? '' : size.trim().removeEnd('.0');
             if (wanted == '') {
                 FF_FitAdvisor.Advice advice = FF_FitAdvisor.recommend(p, line.product, null);
+                if (String.isBlank(advice.recommendedSize)) {
+                    // The advisor compares against the shopper's other shoes. With none on file, a
+                    // pair of this same shoe that they bought before and kept is the best guide.
+                    advice = sameShoeAgain(p, line.product);
+                }
                 if (String.isBlank(advice.recommendedSize)) {
                     line.needsSize = true;
                     line.problem = 'A size is needed for the ' + line.product.name + '. Sizes run from 6 to 12 in half sizes, and 13.';
