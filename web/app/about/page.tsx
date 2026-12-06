@@ -31,16 +31,6 @@ export default function About() {
       <h1 className="mt-2 text-4xl sm:text-6xl">{a.heading}</h1>
       <p className="mt-5 max-w-2xl text-lg sm:text-xl">{a.intro}</p>
 
-      {/* The headline numbers. */}
-      <dl className="mt-10 grid grid-cols-2 border-l border-t border-line md:grid-cols-4">
-        {a.stats.map((s) => (
-          <div key={s.label} className="border-b border-r border-line px-5 py-6">
-            <dd className="text-4xl font-semibold tabular-nums sm:text-5xl">{s.value}</dd>
-            <dt className="kicker mt-2">{s.label}</dt>
-          </div>
-        ))}
-      </dl>
-
       {/* Three sources become one customer. */}
       <section className={block}>
         <h2 className={h2}>{a.unifyHeading}</h2>

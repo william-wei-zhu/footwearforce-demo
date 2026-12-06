@@ -248,24 +248,6 @@
     "kicker": "Salesforce Data 360 + Agentforce",
     "heading": "About this demo",
     "intro": "One shopping assistant that knows each customer across the website, the stores and the loyalty program. Built on Salesforce Data 360 and Agentforce.",
-    "stats": [
-      {
-        "value": "3",
-        "label": "source systems"
-      },
-      {
-        "value": "1,936",
-        "label": "source records"
-      },
-      {
-        "value": "399",
-        "label": "unified customers"
-      },
-      {
-        "value": "8",
-        "label": "agent actions"
-      }
-    ],
     "unifyHeading": "Three systems, one customer",
     "unifyChartTitle": "Records before and after Data 360 matches them",
     "sources": [
