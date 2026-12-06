@@ -17,6 +17,16 @@ A demo exploring Salesforce's newest capabilities: Data 360, Agentforce and the 
 - Demo org: a Developer Edition org, CLI alias `ff`. Build here. Agentforce and Data 360 were turned on by deploying `salesforce/force-app/main/default/settings/`. The agents setting (`Bot`) could not be deployed because it needs terms accepted in Setup.
 - `william@williamzhu.ai` is a Starter trial that expires 2027-01-04 and has no Apex. Do not build there.
 
+## Recording the tour narration
+
+After any edit to `copy.tour.steps`, re-record the changed cards with the Gemini key from the Google Cloud project `footwearforce-demo`. Read the key with the gcloud CLI at run time and never write it to a file or print it:
+
+```
+cd footwearforce-demo && GEMINI_API_KEY="$(gcloud services api-keys get-key-string f89cd3a5-19f3-4f1b-86f4-568d173748e4 --project footwearforce-demo --format='value(keyString)')" node scripts/tour-audio.mjs
+```
+
+The key is "FootwearForce Gemini (site read-aloud and tour narration)". The script records only cards whose words changed and deletes clips that are no longer cards. Commit `web/public/audio/tour/` and `web/lib/tour-audio.json` with the copy change. William has standing approval for Claude to run this command; Claude Code's auto mode may still stop the key read until a permission rule allows it.
+
 ## The story the demo must tell
 
 1. Three sources (CRM loyalty members, web orders, store sales) become one profile in Data 360. Maya Chen is "M. Chen" with only a phone number in store data.

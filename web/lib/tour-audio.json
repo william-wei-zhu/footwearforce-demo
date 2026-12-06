@@ -3,24 +3,24 @@
   "model": "gemini-3.8-flash-lite-tts",
   "clips": {
     "problem": {
-      "file": "problem.6b79ed50.m4a",
-      "text": "Three systems that never talk. FootwearForce is a fictional shoe store, and all its data is made up. Its website, stores and loyalty program keep separate records, and store receipts often carry only a phone number, so nobody can tell when one person shops in all three.",
+      "file": "problem.0a616655.m4a",
+      "text": "Wrong sizes cost money. FootwearForce is a fictional shoe store with made-up data. Its costliest problem is fit. Unsure shoppers leave without buying, or order the wrong size and send it back. That raises returns and cuts online sales and repeat purchases.",
       "seconds": 16.3
     },
-    "platform": {
-      "file": "platform.89b22fea.m4a",
-      "text": "Where Salesforce comes in. Salesforce is software where a company keeps its customers, orders and service cases. Data 360 matches records from every system into one profile per customer, and Agentforce builds AI agents that act on that data within the company's rules.",
-      "seconds": 18.3
+    "cause": {
+      "file": "cause.cc01c895.m4a",
+      "text": "Why the store guesses. The website, stores and loyalty program keep separate records, and store receipts often carry only a phone number. So loyal in-store customers look like strangers online, and the website guesses their size.",
+      "seconds": 14.3
     },
     "fix": {
-      "file": "fix.cf4aa5fb.m4a",
-      "text": "How Salesforce fixes it. Data 360 matches on email or phone, turning 1,936 scattered records into 399 customers. Puddles, the store's otter assistant, is an Agentforce agent that uses those profiles to look up orders, suggest sizes and set up exchanges.",
-      "seconds": 19.8
+      "file": "fix.f002b7b5.m4a",
+      "text": "How Salesforce fixes it. Inside Salesforce, Data 360 matches records on email or phone into one profile per customer. Puddles, an Agentforce agent, reads that profile to suggest the right size and set up exchanges.",
+      "seconds": 14
     },
     "maya": {
-      "file": "maya.3ef303de.m4a",
-      "text": "Meet Maya, your demo shopper. You will shop as Maya Chen, a Gold member whose new trail runners feel tight. The clue to her size is on a store receipt. Ask Puddles about the fit with Data 360 on, then off, and watch the answer change.",
-      "seconds": 16
+      "file": "maya.05e99992.m4a",
+      "text": "Meet Maya, your demo shopper. You will shop as Maya Chen, a Gold member whose new trail runners feel tight. The clue to her size is on a store receipt the website can't see. Ask Puddles about the fit with Data 360 on, then off.",
+      "seconds": 15.5
     },
     "chat": {
       "file": "chat.14d6f421.m4a",
@@ -48,24 +48,19 @@
       "seconds": 7.1
     },
     "switch-done": {
-      "file": "switch-done.90c4ee5c.m4a",
-      "text": "Same shopper, different answer. This time Puddles should recommend size 9.5. Without the store data, it misses the return showing a 9.5 was too small.",
-      "seconds": 9.8
-    },
-    "profiles": {
-      "file": "profiles.8ea38b2f.m4a",
-      "text": "Switch between two shoppers. Maya is Gold and Jordan is Bronze, so they get different answers. Open this menu to switch between them. Salesforce enforces the return policy, and chat text cannot change who is signed in.",
-      "seconds": 13.2
+      "file": "switch-done.2a90d388.m4a",
+      "text": "Same shopper, different answer. This time Puddles should recommend 9.5. Without the store data, it misses that a 9.5 already came back as too small.",
+      "seconds": 9.6
     },
     "account": {
-      "file": "account.678a925a.m4a",
-      "text": "Chat orders land in Salesforce. The tour has jumped to the Account page. On this page, a demo order placed in the chat shows up labelled \"Ordered with Puddles\", read back from Salesforce.",
-      "seconds": 10.5
+      "file": "account.17e0a5ae.m4a",
+      "text": "Chat orders land in Salesforce. The tour has jumped to the Account page. After the tour, confirm a demo order in the chat, and it shows up here as \"Ordered with Puddles\".",
+      "seconds": 10.4
     },
     "insights": {
-      "file": "insights.7babe0ce.m4a",
-      "text": "What the business sees. The tour has jumped to the Insights page. On this page, the business sees figures read live from Salesforce. Scroll down for what wrong sizes cost, the agent's ten automated checks, and the exchanges and orders Puddles made.",
-      "seconds": 15.3
+      "file": "insights.cf943a83.m4a",
+      "text": "What the business sees. The tour has jumped to the Insights page. On this page, the business sees figures read live from Salesforce. Scroll down for what wrong sizes cost and the exchanges and orders Puddles made.",
+      "seconds": 11.8
     },
     "about": {
       "file": "about.09017fee.m4a",
