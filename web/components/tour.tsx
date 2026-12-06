@@ -7,7 +7,7 @@ import copy from "@/content/copy.json";
 import { Arrow, Close, Speaker, SpeakerOff } from "@/components/icons";
 import { Puddles, useSpeaking, type Mood } from "@/components/puddles";
 import { actions, getState, useStore } from "@/lib/store";
-import { type Box, canUse, type Chapter, CHAPTERS, clipId, holeFor, narration, phaseOf, placeCard, placeInChapter, stepsFor, type StepWords, type StoryId, targetOf, type TourProduct, wordsFor, wordsKind } from "@/lib/tour";
+import { type Box, canUse, type Chapter, CHAPTERS, clipId, holeFor, narration, phaseOf, placeCard, placeInTour, stepsFor, type StepWords, type StoryId, targetOf, type TourProduct, wordsFor, wordsKind } from "@/lib/tour";
 import { StoryArt } from "@/components/tour-story";
 import recordings from "@/lib/tour-audio.json";
 import { playClip, stopSpeech, unlock } from "@/lib/voice";
@@ -48,13 +48,6 @@ export function Tour() {
 }
 
 type Layout = { hole: Box | null; spot: { left: number; top: number } };
-
-/** The smallest box that holds both. */
-function around(a: DOMRect, b: DOMRect): Box {
-  const left = Math.min(a.left, b.left);
-  const top = Math.min(a.top, b.top);
-  return { left, top, width: Math.max(a.right, b.right) - left, height: Math.max(a.bottom, b.bottom) - top };
-}
 
 function Running() {
   const { index, compact, welcome } = useStore((s) => s.tour);
@@ -126,9 +119,7 @@ function Running() {
           window.scrollBy({ top: box.top - top, behavior: calm ? "auto" : "smooth" });
         }
       }
-      // Something the target opened, such as the profile menu, is lit with it so it can be used.
-      const more = el ? document.querySelector<HTMLElement>(`[data-tour="${target}-more"]`) : null;
-      const hole = el ? holeFor(more ? around(el.getBoundingClientRect(), more.getBoundingClientRect()) : el.getBoundingClientRect(), screen) : null;
+      const hole = el ? holeFor(el.getBoundingClientRect(), screen) : null;
       const size = { width: card.current?.offsetWidth ?? 0, height: card.current?.offsetHeight ?? 0 };
       const spot = placeCard(hole, size, screen);
       setLayout((old) => {
@@ -193,7 +184,7 @@ function Running() {
 
   const hole = layout?.hole ?? null;
   const dim = "fixed z-[60] bg-[#08110c]/65";
-  const place = placeInChapter(steps, index);
+  const place = placeInTour(steps, index);
 
   const soundButton = clip && (
     <button
@@ -367,7 +358,7 @@ function Running() {
         <div className="flex flex-wrap items-center gap-2">
           <p className={`mr-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 ${last ? "basis-full" : ""}`}>
             <span className="kicker">
-              {t.progress.replace("{chapter}", t.chapters[step.chapter]).replace("{n}", String(place.n)).replace("{total}", String(place.of))}
+              {t.progress.replace("{n}", String(place.n)).replace("{total}", String(place.of))}
             </span>
             {last && (
               <a href={copy.about.repoUrl} target="_blank" rel="noreferrer" className="text-[0.85rem] font-medium underline underline-offset-4">

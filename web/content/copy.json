@@ -646,7 +646,7 @@
     },
     "welcome": {
       "title": "Welcome to FootwearForce",
-      "body": "This is a demo shoe store built on Salesforce. Puddles, the store's otter, will show you around in a few minutes and can read the tour aloud.",
+      "body": "This is a demo shoe store where wrong sizes come back as returns. Puddles, the store's otter, shows you the fix and can read the tour aloud.",
       "start": "Start with sound",
       "silent": "Start without sound"
     },
@@ -658,32 +658,32 @@
     },
     "steps": {
       "problem": {
-        "title": "Three systems that never talk",
-        "body": "FootwearForce is a fictional shoe store, and all its data is made up. Its website, stores and loyalty program keep separate records, and store receipts often carry only a phone number, so nobody can tell when one person shops in all three.",
+        "title": "Wrong sizes cost money",
+        "body": "FootwearForce is a fictional shoe store with made-up data. Its costliest problem is fit. Unsure shoppers leave without buying, or order the wrong size and send it back. That raises returns and cuts online sales and repeat purchases.",
+        "chain": {
+          "unsure": "Unsure of size",
+          "ships": "Wrong pair ships",
+          "returned": "Comes back as a return"
+        }
+      },
+      "cause": {
+        "title": "Why the store guesses",
+        "body": "The website, stores and loyalty program keep separate records, and store receipts often carry only a phone number. So loyal in-store customers look like strangers online, and the website guesses their size.",
         "systems": {
           "web": "Website",
           "store": "40 stores",
           "loyalty": "Loyalty program"
         }
       },
-      "platform": {
-        "title": "Where Salesforce comes in",
-        "body": "Salesforce is software where a company keeps its customers, orders and service cases. Data 360 matches records from every system into one profile per customer, and Agentforce builds AI agents that act on that data within the company's rules.",
-        "tiles": {
-          "salesforce": "Keeps customers, orders and service cases",
-          "data360": "Joins every system into one customer",
-          "agentforce": "AI agents that act on that data"
-        }
-      },
       "fix": {
         "title": "How Salesforce fixes it",
-        "body": "Data 360 matches on email or phone, turning 1,936 scattered records into 399 customers. Puddles, the store's otter assistant, is an Agentforce agent that uses those profiles to look up orders, suggest sizes and set up exchanges.",
+        "body": "Inside Salesforce, Data 360 matches records on email or phone into one profile per customer. Puddles, an Agentforce agent, reads that profile to suggest the right size and set up exchanges.",
         "unified": "customers, each with one profile",
         "agent": "Reads the profile and takes action"
       },
       "maya": {
         "title": "Meet Maya, your demo shopper",
-        "body": "You will shop as Maya Chen, a Gold member whose new trail runners feel tight. The clue to her size is on a store receipt. Ask Puddles about the fit with Data 360 on, then off, and watch the answer change.",
+        "body": "You will shop as Maya Chen, a Gold member whose new trail runners feel tight. The clue to her size is on a store receipt the website can't see. Ask Puddles about the fit with Data 360 on, then off.",
         "profile": "One Gold member, every channel"
       },
       "chat": {
@@ -702,19 +702,15 @@
         "flippedTitle": "Ask the same question again",
         "flippedBody": "Puddles now sees only Maya's website orders. Click the same question again to send it as her.",
         "doneTitle": "Same shopper, different answer",
-        "doneBody": "This time Puddles should recommend size 9.5. Without the store data, it misses the return showing a 9.5 was too small."
-      },
-      "profiles": {
-        "title": "Switch between two shoppers",
-        "body": "Maya is Gold and Jordan is Bronze, so they get different answers. Open this menu to switch between them. Salesforce enforces the return policy, and chat text cannot change who is signed in."
+        "doneBody": "This time Puddles should recommend 9.5. Without the store data, it misses that a 9.5 already came back as too small."
       },
       "account": {
         "title": "Chat orders land in Salesforce",
-        "body": "The tour has jumped to the Account page. On this page, a demo order placed in the chat shows up labelled \"Ordered with Puddles\", read back from Salesforce."
+        "body": "The tour has jumped to the Account page. After the tour, confirm a demo order in the chat, and it shows up here as \"Ordered with Puddles\"."
       },
       "insights": {
         "title": "What the business sees",
-        "body": "The tour has jumped to the Insights page. On this page, the business sees figures read live from Salesforce. Scroll down for what wrong sizes cost, the agent's ten automated checks, and the exchanges and orders Puddles made."
+        "body": "The tour has jumped to the Insights page. On this page, the business sees figures read live from Salesforce. Scroll down for what wrong sizes cost and the exchanges and orders Puddles made."
       },
       "about": {
         "title": "How a question is answered",
@@ -733,6 +729,6 @@
     },
     "storyNext": "Continue",
     "tryIt": "Try it as Maya",
-    "progress": "{chapter} · {n} of {total}"
+    "progress": "Step {n} of {total}"
   }
 }

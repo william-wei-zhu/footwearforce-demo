@@ -1,6 +1,6 @@
 import Image from "next/image";
 import copy from "@/content/copy.json";
-import { Arrow, Cart, Medal, Store } from "@/components/icons";
+import { Arrow, Box, Cart, Medal, Ruler, Store, Swap } from "@/components/icons";
 import insights from "@/lib/insights.snapshot.json";
 import type { StoryId } from "@/lib/tour";
 
@@ -43,49 +43,52 @@ function Down() {
   return <Arrow className="mx-auto h-5 w-5 rotate-90 text-ink-soft" />;
 }
 
+// What wrong sizes cost: an unsure shopper, the wrong pair shipped, and the return that follows.
+const CHAIN: { key: keyof typeof s.problem.chain; icon: IconType; color: string }[] = [
+  { key: "unsure", icon: Ruler, color: "var(--c2)" },
+  { key: "ships", icon: Box, color: "var(--c3)" },
+  // A fixed brick red: the dark theme's --danger is too light to sit under a white icon.
+  { key: "returned", icon: Swap, color: "#b3362b" },
+];
+
 function Problem() {
   return (
-    <div>
-      <div className="flex items-stretch justify-between gap-1">
-        {SOURCES.map((src, i) => (
-          <div key={src.key} className="contents">
-            {i > 0 && (
-              <span className="flex items-center">
-                <Broken />
-              </span>
-            )}
-            <div className="card flex min-w-0 flex-1 flex-col items-center gap-1.5 px-2 py-2.5 text-center">
-              <Badge icon={src.icon} color={src.color} />
-              <span className="text-[0.8rem] font-semibold leading-tight">{s.problem.systems[src.key]}</span>
-            </div>
+    <div className="flex items-stretch justify-between gap-1">
+      {CHAIN.map((step, i) => (
+        <div key={step.key} className="contents">
+          {i > 0 && (
+            <span className="flex items-center">
+              <Arrow className="h-4 w-4 shrink-0 text-ink-soft" />
+            </span>
+          )}
+          <div className="card flex min-w-0 flex-1 flex-col items-center gap-1.5 px-2 py-2.5 text-center">
+            <Badge icon={step.icon} color={step.color} />
+            <span className="text-[0.8rem] font-semibold leading-tight">{s.problem.chain[step.key]}</span>
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
     </div>
   );
 }
 
-const PRODUCTS = [
-  { key: "salesforce", name: "Salesforce", logo: "/images/brand/salesforce.svg" },
-  { key: "data360", name: "Data 360", logo: "/images/brand/data-cloud.svg" },
-  { key: "agentforce", name: "Agentforce", logo: "/images/brand/agentforce.svg" },
-] as const;
-
-function Platform() {
+// Why it happens: the three systems keep separate records that never meet.
+function Cause() {
   return (
-    <ul className="grid gap-2 sm:grid-cols-3">
-      {PRODUCTS.map((p) => (
-        <li key={p.key} className="card flex items-center gap-3 px-3 py-2.5 sm:flex-col sm:items-start sm:gap-2">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-line bg-white">
-            <Image src={p.logo} alt="" width={64} height={64} unoptimized className="h-7 w-7 object-contain" />
-          </span>
-          <span className="min-w-0 leading-tight">
-            <span className="block font-semibold">{p.name}</span>
-            <span className="block text-[0.82rem] text-ink-soft">{s.platform.tiles[p.key]}</span>
-          </span>
-        </li>
+    <div className="flex items-stretch justify-between gap-1">
+      {SOURCES.map((src, i) => (
+        <div key={src.key} className="contents">
+          {i > 0 && (
+            <span className="flex items-center">
+              <Broken />
+            </span>
+          )}
+          <div className="card flex min-w-0 flex-1 flex-col items-center gap-1.5 px-2 py-2.5 text-center">
+            <Badge icon={src.icon} color={src.color} />
+            <span className="text-[0.8rem] font-semibold leading-tight">{s.cause.systems[src.key]}</span>
+          </div>
+        </div>
       ))}
-    </ul>
+    </div>
   );
 }
 
@@ -160,7 +163,7 @@ function Maya() {
   );
 }
 
-const ART: Record<StoryId, () => React.ReactNode> = { problem: Problem, platform: Platform, fix: Fix, maya: Maya };
+const ART: Record<StoryId, () => React.ReactNode> = { problem: Problem, cause: Cause, fix: Fix, maya: Maya };
 
 export function StoryArt({ id }: { id: StoryId }) {
   const Art = ART[id];

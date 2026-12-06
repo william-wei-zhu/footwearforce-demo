@@ -1,12 +1,13 @@
 // The guided tour, as data. The component in components/tour.tsx draws whatever this file says, so
 // the order of the steps, what each one points at and where its card goes can be tested without a browser.
 
-export type StoryId = "problem" | "platform" | "fix" | "maya";
-export type TourStepId = StoryId | "chat" | "ask" | "switch" | "profiles" | "account" | "insights" | "about" | "phoneChat";
+export type StoryId = "problem" | "cause" | "fix" | "maya";
+export type TourStepId = StoryId | "chat" | "ask" | "switch" | "account" | "insights" | "about" | "phoneChat";
 
 /**
- * The tour tells a story before it points at anything: the problem a shoe store has, what Salesforce
- * is and how it helps, an example customer, and then the visitor tries it. The progress bar shows these four parts.
+ * The tour tells a story before it points at anything: what wrong sizes cost a shoe store and why its
+ * split data causes them, how Salesforce fixes that, an example customer, and then the visitor tries it.
+ * The progress bar shows these four parts.
  */
 export const CHAPTERS = ["problem", "salesforce", "maya", "try"] as const;
 export type Chapter = (typeof CHAPTERS)[number];
@@ -45,7 +46,7 @@ export const QUIET_CHAT: ChatSignal = { unified: true, waiting: false, answers: 
 
 const STORY: TourStep[] = [
   { id: "problem", product: "salesforce", chapter: "problem", story: true },
-  { id: "platform", product: "salesforce", chapter: "salesforce", story: true },
+  { id: "cause", product: "salesforce", chapter: "problem", story: true },
   { id: "fix", product: "data360", chapter: "salesforce", story: true },
   { id: "maya", product: "data360", chapter: "maya", story: true },
 ];
@@ -55,7 +56,6 @@ const WIDE: TourStep[] = [
   { id: "chat", product: "agentforce", chapter: "try", chat: "open" },
   { id: "ask", product: "data360", chapter: "try", chat: "open" },
   { id: "switch", product: "data360", chapter: "try", chat: "open" },
-  { id: "profiles", product: "salesforce", chapter: "try" },
   { id: "account", product: "salesforce", chapter: "try", path: "/account" },
   { id: "insights", product: "data360", chapter: "try", path: "/insights" },
   { id: "about", product: "salesforce", chapter: "try", path: "/about" },
@@ -72,12 +72,8 @@ const COMPACT: TourStep[] = [
 
 export const stepsFor = (compact: boolean): TourStep[] => (compact ? COMPACT : WIDE);
 
-/** Where a step is in its part of the story: "2 of 7" while trying it out. */
-export function placeInChapter(steps: TourStep[], index: number): { n: number; of: number } {
-  const chapter = steps[index].chapter;
-  const same = steps.filter((s) => s.chapter === chapter);
-  return { n: same.indexOf(steps[index]) + 1, of: same.length };
-}
+/** Where a step is in the whole tour, counted as one run: "Step 6 of 10". */
+export const placeInTour = (steps: TourStep[], index: number): { n: number; of: number } => ({ n: index + 1, of: steps.length });
 
 /** How far a step has got, worked out from the chat alone so that going Back and Next again stays right. */
 export function phaseOf(id: TourStepId, chat: ChatSignal): TourPhase {
@@ -97,7 +93,7 @@ export function phaseOf(id: TourStepId, chat: ChatSignal): TourPhase {
 export function targetOf(id: TourStepId, phase: TourPhase): string | null {
   switch (id) {
     case "problem":
-    case "platform":
+    case "cause":
     case "fix":
     case "maya":
       return null;
@@ -109,8 +105,6 @@ export function targetOf(id: TourStepId, phase: TourPhase): string | null {
       return phase === "todo" ? "switch" : phase === "flipped" ? "starter" : "chat";
     case "phoneChat":
       return "switch";
-    case "profiles":
-      return "profile";
     case "account":
       return "orders";
     case "insights":
@@ -123,8 +117,7 @@ export function targetOf(id: TourStepId, phase: TourPhase): string | null {
 /** Whether the visitor may use what is highlighted. Elsewhere the highlight is only something to look at. */
 export function canUse(id: TourStepId, phase: TourPhase): boolean {
   if (id === "ask" || id === "switch") return phase !== "waiting";
-  // The profile menu can be opened and the shopper switched; the tour lights the open menu too.
-  return id === "phoneChat" || id === "profiles";
+  return id === "phoneChat";
 }
 
 export type Box = { left: number; top: number; width: number; height: number };
