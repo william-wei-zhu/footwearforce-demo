@@ -18,8 +18,6 @@ const count = (key: string) => copy.about.sources.find((x) => x.key === key)?.co
 const num = (n: number) => n.toLocaleString("en-US");
 
 export const STORY_FIGURES = {
-  noLoyalty: (insights.overlap.s ?? 0) + ((insights.overlap as Record<string, number>).w ?? 0) + ((insights.overlap as Record<string, number>).ws ?? 0),
-  tooSmall: Math.round((insights.totals.tooSmall / insights.totals.returns) * 100),
   records: copy.about.sources.reduce((n, x) => n + x.count, 0),
   unified: insights.unified,
 };
@@ -47,7 +45,7 @@ function Down() {
 
 function Problem() {
   return (
-    <div className="space-y-3">
+    <div>
       <div className="flex items-stretch justify-between gap-1">
         {SOURCES.map((src, i) => (
           <div key={src.key} className="contents">
@@ -62,16 +60,6 @@ function Problem() {
             </div>
           </div>
         ))}
-      </div>
-      <div className="grid grid-cols-2 gap-2">
-        <p className="flex flex-col rounded-sm bg-sunk px-3 py-2">
-          <span className="text-3xl font-semibold tabular-nums">{num(STORY_FIGURES.noLoyalty)}</span>
-          <span className="text-[0.8rem] leading-tight text-ink-soft">{s.problem.figures.noLoyalty}</span>
-        </p>
-        <p className="flex flex-col rounded-sm bg-sunk px-3 py-2">
-          <span className="text-3xl font-semibold tabular-nums">{STORY_FIGURES.tooSmall}%</span>
-          <span className="text-[0.8rem] leading-tight text-ink-soft">{s.problem.figures.tooSmall}</span>
-        </p>
       </div>
     </div>
   );
