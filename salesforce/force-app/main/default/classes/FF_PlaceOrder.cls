@@ -25,7 +25,7 @@ public without sharing class FF_PlaceOrder {
                     // A shoe must arrive here with its size already settled in the review.
                     r.message = line.valid ? 'A size is needed before the order can be placed.' : line.problem;
                 } else {
-                    r = place(p, line, r);
+                    r = place(p, line, r, false);
                 }
             } catch (FF_CustomerHistory.FFException e) {
                 r.message = e.getMessage();
@@ -36,13 +36,18 @@ public without sharing class FF_PlaceOrder {
         return out;
     }
 
-    private static Response place(FF_CustomerHistory.Profile p, FF_Shop.Line line, Response r) {
+    /**
+     * Creates the order for a checked line. Used by this action in chat and by the storefront's
+     * product page (FF_Checkout), which share one run of order numbers.
+     */
+    public static Response place(FF_CustomerHistory.Profile p, FF_Shop.Line line, Response r, Boolean onWebsite) {
         Contact c = p.contact;
         Datetime recent = Datetime.now().addMinutes(-3);
+        Boolean byAgent = !onWebsite;
         List<Web_Order__c> same = [
             SELECT Order_Id__c, Quantity__c
             FROM Web_Order__c
-            WHERE Created_By_Agent__c = TRUE AND Email__c = :c.Email AND SKU__c = :line.product.sku AND Size__c = :line.size AND CreatedDate > :recent
+            WHERE Created_By_Agent__c = :byAgent AND Placed_On_Website__c = :onWebsite AND Email__c = :c.Email AND SKU__c = :line.product.sku AND Size__c = :line.size AND CreatedDate > :recent
             ORDER BY CreatedDate DESC LIMIT 1
         ];
         Boolean isNew = same.isEmpty() || same[0].Quantity__c != line.quantity;
@@ -50,7 +55,7 @@ public without sharing class FF_PlaceOrder {
         if (!isNew) {
             orderId = same[0].Order_Id__c;
         } else {
-            List<Web_Order__c> last = [SELECT Order_Id__c FROM Web_Order__c WHERE Created_By_Agent__c = TRUE ORDER BY Order_Id__c DESC LIMIT 1];
+            List<Web_Order__c> last = [SELECT Order_Id__c FROM Web_Order__c WHERE Created_By_Agent__c = TRUE OR Placed_On_Website__c = TRUE ORDER BY Order_Id__c DESC LIMIT 1];
             Integer next = last.isEmpty() ? FIRST_NUMBER : Integer.valueOf(last[0].Order_Id__c.substringAfter('-')) + 1;
             orderId = 'WEB-' + next;
             insert new Web_Order__c(
@@ -67,7 +72,8 @@ public without sharing class FF_PlaceOrder {
                 Quantity__c = line.quantity,
                 Unit_Price__c = line.product.price,
                 Status__c = 'Processing',
-                Created_By_Agent__c = true
+                Created_By_Agent__c = byAgent,
+                Placed_On_Website__c = onWebsite
             );
         }
         r.placed = true;

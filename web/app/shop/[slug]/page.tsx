@@ -54,7 +54,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
               </div>
             </div>
           )}
-          <BuyBox sized={product.sized} />
+          <BuyBox product={product} />
         </div>
       </div>
     </section>

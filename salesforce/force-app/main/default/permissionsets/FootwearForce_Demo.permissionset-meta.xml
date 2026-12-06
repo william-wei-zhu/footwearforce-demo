@@ -48,6 +48,7 @@
     <fieldPermissions><editable>true</editable><field>Agent_Turn__c.Key__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Agent_Turn__c.Steps__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Web_Order__c.Created_By_Agent__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Web_Order__c.Placed_On_Website__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Web_Order__c.Delivered_Date__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Web_Order__c.Email__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Web_Order__c.First_Name__c</field><readable>true</readable></fieldPermissions>

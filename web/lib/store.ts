@@ -18,7 +18,7 @@ type State = {
   sideWidth: number;
   /** Read Puddles' replies aloud. On unless the visitor turned it off. */
   voice: boolean;
-  /** Orders placed in the chat during this visit, newest first: the account page shows them at once and then reads Salesforce. */
+  /** Orders placed during this visit, in the chat or on a product page, newest first: the account page shows them at once and then reads Salesforce. */
   placed: PlacedOrder[];
   /** The guided tour: whether it is running, which step it is on, and whether it is the short one for small screens. */
   /** `welcome` is the start card shown before the first one, when the tour opened without a click. */
@@ -29,7 +29,10 @@ type State = {
   chatEpoch: number;
 };
 
-export type PlacedOrder = OnlineOrder & { shopper: ShopperKey; quantity: number };
+/** Where a demo order was placed: with Puddles in the chat, or with the product page's button. */
+export type OrderChannel = "chat" | "website";
+
+export type PlacedOrder = OnlineOrder & { shopper: ShopperKey; quantity: number; channel: OrderChannel };
 
 export const SIDE_DEFAULT = 560;
 export const SIDE_MIN = 340;
@@ -141,7 +144,7 @@ export const actions = {
     save("ff-voice-2", voice ? "on" : "off");
     set({ voice });
   },
-  /** Notes an order the assistant just placed, for this visit only. Salesforce keeps the lasting record. */
+  /** Notes an order just placed, in the chat or on a product page, for this visit only. Salesforce keeps the lasting record. */
   addPlacedOrder(order: PlacedOrder) {
     set({ placed: [order, ...state.placed.filter((o) => o.order_id !== order.order_id)].slice(0, 20) });
   },

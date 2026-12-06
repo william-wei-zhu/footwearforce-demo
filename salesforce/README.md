@@ -32,10 +32,11 @@ Version 11 has a router, four subagents (`fit_and_exchanges`, `order_status`, `l
 | | `FF_FitAdvisor` | The size rules, using what the shopper kept in other waterproof and regular shoes. |
 | | `FF_Shop` | The ordering rules shared by review and place: products, sizes, quantities 1 to 3 and prices. |
 | REST endpoints for the storefront | `FF_Turn` | `POST /services/apexrest/ff/turn`: returns, and deletes, what the actions recorded for one message. Actions also call it to record their results. |
-| | `FF_Orders` | `POST /services/apexrest/ff/orders`: the orders one shopper placed with the assistant, for the account page. Read only. |
+| | `FF_Orders` | `POST /services/apexrest/ff/orders`: the orders one shopper placed in the demo, with the assistant or on a product page, for the account page. Read only. |
+| | `FF_Checkout` | `POST /services/apexrest/ff/checkout`: places an order from a product page with the shopper's chosen size and quantity, checked by `FF_Shop` and created by `FF_PlaceOrder.place`, so chat and website orders share one run of `WEB-9xxxx` numbers. No payment. |
 | | `FF_Insights` | `GET /services/apexrest/ff/insights`: the figures for the Insights page. Read only. |
 | Tests | `FF_AgentActionsTest` | The fit, order status, exchange, support case and snapshot actions, including the `web_only` mode. |
-| | `FF_ShoppingTest` | Browsing, reviewing and placing orders, `FF_Turn` and `FF_Orders`. |
+| | `FF_ShoppingTest` | Browsing, reviewing and placing orders in chat and on the website, `FF_Turn`, `FF_Orders` and `FF_Checkout`. |
 | | `FF_InsightsTest` | `FF_Insights`. |
 
 ### Custom objects and fields
@@ -43,7 +44,7 @@ Version 11 has a router, four subagents (`fit_and_exchanges`, `order_status`, `l
 | Object | What it holds | Fields |
 | --- | --- | --- |
 | `Contact` (standard, extra fields) | Loyalty members | `Customer_Id__c`, `Loyalty_Tier__c`, `Loyalty_Points__c`, `Member_Since__c`, and the formula `Phone_E164__c` used for matching |
-| `Web_Order__c` | Website orders; stands in for the e-commerce system | Order id, dates, product, size, price, quantity, status, `Created_By_Agent__c` for orders placed in chat, and the formula `Party_Id__c` |
+| `Web_Order__c` | Website orders; stands in for the e-commerce system | Order id, dates, product, size, price, quantity, status, `Created_By_Agent__c` for orders placed in chat, `Placed_On_Website__c` for orders placed on a product page, and the formula `Party_Id__c` |
 | `Store_Sale__c` | Store purchases; stands in for the point-of-sale system, which knows shoppers only by initial, surname and phone | Transaction id, store, product, size, price, quantity, and the formulas `Phone_E164__c` and `Party_Id__c` |
 | `Return__c` | Returns from the website and the stores | Return id, original purchase, channel, product, size, reason, refund, contact details |
 | `Exchange_Request__c` | Exchanges created by the agent or a service rep, with a tab | Contact, case, order, product, from and to size, fee, shipping, status, `Created_By_Agent__c` |
@@ -55,7 +56,7 @@ The formula fields give Data 360 its matching keys.
 
 | Path | Contents |
 | --- | --- |
-| `permissionsets/FootwearForce_Agent_Access` | For the agent user: object and field read access (needed even though the Apex runs without sharing) and class access to every action class, `FF_CustomerHistory`, `FF_FitAdvisor`, `FF_Shop`, `FF_Turn`, `FF_Orders` and `FF_Insights`. The storefront's REST calls run as this user, so all three endpoint classes must stay in it. |
+| `permissionsets/FootwearForce_Agent_Access` | For the agent user: object and field read access (needed even though the Apex runs without sharing) and class access to every action class, `FF_CustomerHistory`, `FF_FitAdvisor`, `FF_Shop`, `FF_Turn`, `FF_Orders`, `FF_Checkout` and `FF_Insights`. The storefront's REST calls run as this user, so all four endpoint classes must stay in it. |
 | `permissionsets/FootwearForce_Demo` | For people working in the org: access to the demo fields, purchase history and exchange requests. |
 | `externalClientApps/FootwearForce_Storefront` and `extlClntAppOauthPolicies/FootwearForce_Storefront_oauthPlcy` | The External Client App the storefront signs in with, using the client credentials flow and running as the agent user. |
 | `settings/CustomerDataPlatform`, `settings/EinsteinCopilot` | Turn on Data 360 and Agentforce. |

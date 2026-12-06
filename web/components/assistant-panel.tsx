@@ -127,6 +127,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
               unit_price: card.total / card.quantity,
               quantity: card.quantity,
               status: card.status || "Processing",
+              channel: "chat",
             });
           }
           say(data.reply, data.speech);

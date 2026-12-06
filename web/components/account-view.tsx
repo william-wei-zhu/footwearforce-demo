@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { ChatOrder } from "@/app/api/orders/route";
 import copy from "@/content/copy.json";
-import { Sparkle } from "@/components/icons";
+import { Cart, Sparkle } from "@/components/icons";
 import { AskButton } from "@/components/ask-button";
 import { productBySku, usd } from "@/lib/products";
 import { formatDate, type OnlineOrder, RETURN_WINDOW_DAYS, shopperByKey } from "@/lib/shoppers";
@@ -13,8 +13,9 @@ import { useStore } from "@/lib/store";
 /** What the website alone knows about the signed-in demo shopper: their profile and online orders. */
 export function AccountView() {
   const shopper = shopperByKey(useStore((s) => s.shopper));
-  // Orders placed in the chat are read from Salesforce. One placed a moment ago shows at once, from
-  // the chat's own answer, and the list is read again so it matches what Salesforce holds.
+  // Orders placed in the demo, in the chat or on a product page, are read from Salesforce. One placed a
+  // moment ago shows at once, from what this visit already knows, and the list is read again so it
+  // matches what Salesforce holds.
   const justPlaced = useStore((s) => s.placed);
   const [fromSalesforce, setFromSalesforce] = useState<{ shopper: string; orders: ChatOrder[] } | null>(null);
   useEffect(() => {
@@ -33,8 +34,8 @@ export function AccountView() {
   }, [shopper.key, justPlaced]);
   const saved = fromSalesforce?.shopper === shopper.key ? fromSalesforce.orders : [];
   const fresh = justPlaced.filter((o) => o.shopper === shopper.key && !saved.some((s) => s.order_id === o.order_id));
-  const chat = new Set([...fresh, ...saved].map((o) => o.order_id));
-  const orders: (OnlineOrder & { quantity?: number })[] = [...fresh, ...saved, ...shopper.online_orders.filter((o) => !chat.has(o.order_id))];
+  const live = new Map([...fresh, ...saved].map((o) => [o.order_id, o.channel]));
+  const orders: (OnlineOrder & { quantity?: number })[] = [...fresh, ...saved, ...shopper.online_orders.filter((o) => !live.has(o.order_id))];
   const facts = [
     { label: copy.account.tierLabel, value: shopper.loyalty_tier },
     { label: copy.account.pointsLabel, value: shopper.loyalty_points.toLocaleString("en-US") },
@@ -73,7 +74,7 @@ export function AccountView() {
         <ul data-tour="orders" className="mt-5 space-y-3">
           {orders.map((o) => {
             const product = productBySku(o.sku);
-            const fromChat = chat.has(o.order_id);
+            const channel = live.get(o.order_id);
             const arrived = justPlaced.some((p) => p.order_id === o.order_id);
             const quantity = o.quantity ?? 1;
             return (
@@ -91,10 +92,16 @@ export function AccountView() {
                     {o.size ? `, size ${o.size}` : ""}
                     {quantity > 1 ? `, quantity ${quantity}` : ""}
                   </p>
-                  {fromChat && (
+                  {channel === "chat" && (
                     <p className="mt-1.5 inline-flex items-center gap-1.5 border-[1.5px] border-line bg-sun px-2 py-0.5 text-[0.78rem] font-semibold text-sun-ink">
                       <Sparkle className="h-3.5 w-3.5" />
                       {copy.account.placedInChat}
+                    </p>
+                  )}
+                  {channel === "website" && (
+                    <p className="mt-1.5 inline-flex items-center gap-1.5 border-[1.5px] border-line bg-surface px-2 py-0.5 text-[0.78rem] font-semibold">
+                      <Cart className="h-3.5 w-3.5" />
+                      {copy.account.placedOnSite}
                     </p>
                   )}
                 </div>

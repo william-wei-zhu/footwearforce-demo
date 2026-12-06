@@ -49,7 +49,7 @@ public without sharing class FF_CustomerHistory {
     public static final List<String> SIZES = new List<String>{ '6', '6.5', '7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11', '11.5', '12', '13' };
 
     public static final String SOURCE_DATA360 = 'Data 360 unified profile (identity resolution on email and phone)';
-    public static final String SOURCE_NEW_ORDERS = ', plus orders just placed with the assistant, which Data 360 has not matched yet';
+    public static final String SOURCE_NEW_ORDERS = ', plus orders just placed on the website or with the assistant, which Data 360 has not matched yet';
     public static final String SOURCE_CRM = 'Salesforce records joined in Apex on email and phone (Data 360 was not available for this request)';
     public static final String SOURCE_WEB_ONLY = 'Website orders only (the unified profile is switched off, so store purchases are not included)';
     public static final String MODE_WEB_ONLY = 'web_only';
@@ -142,14 +142,14 @@ public without sharing class FF_CustomerHistory {
                 WHERE Id IN :orderIds
             ];
             sales = [SELECT Txn_Id__c, Txn_Date__c, Store_City__c, SKU__c, Product_Name__c, Size__c, Unit_Price__c FROM Store_Sale__c WHERE Id IN :saleIds];
-            // An order the assistant placed a moment ago is in Salesforce but not yet in Data 360, which
+            // An order placed a moment ago, on the website or by the assistant, is in Salesforce but not yet in Data 360, which
             // picks up new records on its next refresh and matching run. Those are read directly, by the
             // email the order was placed with, and the source line says so.
             if (String.isNotBlank(p.contact.Email)) {
                 List<Web_Order__c> justPlaced = [
                     SELECT Order_Id__c, Order_Date__c, Delivered_Date__c, SKU__c, Product_Name__c, Size__c, Unit_Price__c, Quantity__c, Status__c
                     FROM Web_Order__c
-                    WHERE Created_By_Agent__c = TRUE AND Email__c = :p.contact.Email AND Id NOT IN :orderIds
+                    WHERE (Created_By_Agent__c = TRUE OR Placed_On_Website__c = TRUE) AND Email__c = :p.contact.Email AND Id NOT IN :orderIds
                 ];
                 if (!justPlaced.isEmpty()) {
                     orders.addAll(justPlaced);

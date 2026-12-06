@@ -2,13 +2,15 @@ import { accessToken } from "@/lib/agentforce";
 import { productBySku } from "@/lib/products";
 import { createLimiter, trustedClientIp } from "@/lib/rate-limit";
 import { isShopperKey, shopperByKey, type OnlineOrder } from "@/lib/shoppers";
+import type { OrderChannel } from "@/lib/store";
 
-// The orders a shopper placed in the chat, read from Salesforce for the account page. The customer
-// id comes from the server's own list, keyed by the persona, so the browser cannot name a customer.
+// The orders a shopper placed in the demo, in the chat or on a product page, read from Salesforce for
+// the account page. The customer id comes from the server's own list, keyed by the persona, so the
+// browser cannot name a customer.
 
 const perIp = createLimiter(30, 60_000);
 
-export type ChatOrder = OnlineOrder & { quantity: number };
+export type ChatOrder = OnlineOrder & { quantity: number; channel: OrderChannel };
 
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
 
@@ -51,6 +53,7 @@ export async function POST(request: Request) {
           unit_price: product.price,
           quantity,
           status: text(o.status, 40) || "Processing",
+          channel: o.channel === "website" ? "website" : "chat",
         });
       }
       return Response.json({ orders });

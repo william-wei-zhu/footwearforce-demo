@@ -8,6 +8,7 @@
     <classAccesses><apexClass>FF_GetFitRecommendation</apexClass><enabled>true</enabled></classAccesses>
     <classAccesses><apexClass>FF_GetOrderStatus</apexClass><enabled>true</enabled></classAccesses>
     <classAccesses><apexClass>FF_Insights</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>FF_Checkout</apexClass><enabled>true</enabled></classAccesses>
     <classAccesses><apexClass>FF_Orders</apexClass><enabled>true</enabled></classAccesses>
     <classAccesses><apexClass>FF_OpenSupportCase</apexClass><enabled>true</enabled></classAccesses>
     <classAccesses><apexClass>FF_PlaceOrder</apexClass><enabled>true</enabled></classAccesses>
@@ -73,6 +74,7 @@
     <fieldPermissions><editable>true</editable><field>Web_Order__c.Size__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Web_Order__c.Status__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Web_Order__c.Created_By_Agent__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Web_Order__c.Placed_On_Website__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Web_Order__c.Unit_Price__c</field><readable>true</readable></fieldPermissions>
 
     <hasActivationRequired>false</hasActivationRequired>

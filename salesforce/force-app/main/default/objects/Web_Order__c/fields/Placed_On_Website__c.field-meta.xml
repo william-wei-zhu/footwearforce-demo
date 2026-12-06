@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Placed_On_Website__c</fullName>
+    <label>Placed on Website</label>
+    <description>True for orders a shopper placed on the storefront's product page. These are demo orders: no payment is taken.</description>
+    <type>Checkbox</type>
+    <defaultValue>false</defaultValue>
+</CustomField>

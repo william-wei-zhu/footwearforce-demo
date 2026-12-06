@@ -212,4 +212,60 @@ private class FF_ShoppingTest {
         FF_Orders.recent();
         Assert.areEqual(400, RestContext.response.statusCode);
     }
+
+    static Map<String, Object> checkout(String customerId, String sku, String size, String quantity) {
+        RestContext.request = new RestRequest();
+        RestContext.response = new RestResponse();
+        RestContext.request.requestBody = Blob.valueOf(JSON.serialize(new Map<String, Object>{
+            'customerId' => customerId, 'sku' => sku, 'size' => size, 'quantity' => quantity
+        }));
+        FF_Checkout.order();
+        return (Map<String, Object>) JSON.deserializeUntyped(RestContext.response.responseBody.toString());
+    }
+
+    @IsTest
+    static void theProductPagePlacesOrdersInTheSameRunAsTheChat() {
+        Assert.areEqual('WEB-90001', place('C-1', 'FF-TT', '10', '1').orderId);
+        Map<String, Object> r = checkout('C-1', 'FF-TT', '10', '1');
+        Assert.isTrue((Boolean) r.get('placed'), (String) r.get('message'));
+        Assert.areEqual('WEB-90002', r.get('orderId'), 'a website order is not taken for the chat order before it');
+        Web_Order__c o = [SELECT Placed_On_Website__c, Created_By_Agent__c, Size__c, Status__c FROM Web_Order__c WHERE Order_Id__c = 'WEB-90002'];
+        Assert.isTrue(o.Placed_On_Website__c);
+        Assert.isFalse(o.Created_By_Agent__c);
+        Assert.areEqual('10', o.Size__c);
+        Assert.areEqual('Processing', o.Status__c);
+        // Pressing the button twice does not place a second order.
+        Assert.areEqual('WEB-90002', checkout('C-1', 'FF-TT', '10', '1').get('orderId'));
+        Assert.areEqual(1, [SELECT COUNT() FROM Web_Order__c WHERE Placed_On_Website__c = TRUE]);
+        // The next chat order follows on.
+        Assert.areEqual('WEB-90003', place('C-1', 'FF-MS', null, '1').orderId);
+
+        // The account page lists both, and says which way each was placed.
+        RestContext.request = new RestRequest();
+        RestContext.response = new RestResponse();
+        RestContext.request.requestBody = Blob.valueOf('{"customerId":"C-1"}');
+        FF_Orders.recent();
+        List<Object> listed = (List<Object>) ((Map<String, Object>) JSON.deserializeUntyped(RestContext.response.responseBody.toString())).get('orders');
+        Assert.areEqual(3, listed.size());
+        Set<String> channels = new Set<String>();
+        for (Object x : listed) {
+            channels.add((String) ((Map<String, Object>) x).get('channel'));
+        }
+        Assert.areEqual(new Set<String>{ 'chat', 'website' }, channels);
+    }
+
+    @IsTest
+    static void theProductPageRefusesWhatCannotBeOrdered() {
+        Assert.isFalse((Boolean) checkout('C-1', 'FF-TT', '', '1').get('placed'), 'a shoe needs a chosen size');
+        Assert.isFalse((Boolean) checkout('C-1', 'FF-TT', '9.25', '1').get('placed'));
+        Assert.isFalse((Boolean) checkout('C-1', 'FF-TT', '10', '9').get('placed'));
+        Assert.isFalse((Boolean) checkout('C-1', 'trail', '10', '1').get('placed'), 'only an exact SKU');
+        Assert.isFalse((Boolean) checkout('C-404', 'FF-TT', '10', '1').get('placed'));
+        Assert.areEqual(422, RestContext.response.statusCode);
+        Assert.isFalse((Boolean) checkout('', 'FF-TT', '10', '1').get('placed'));
+        Assert.areEqual(400, RestContext.response.statusCode);
+        Assert.areEqual(0, [SELECT COUNT() FROM Web_Order__c WHERE Placed_On_Website__c = TRUE]);
+        Map<String, Object> socks = checkout('C-1', 'FF-MS', '', '2');
+        Assert.isTrue((Boolean) socks.get('placed'), (String) socks.get('message'));
+    }
 }

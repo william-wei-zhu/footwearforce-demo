@@ -19,7 +19,7 @@ const sf = (...a) => JSON.parse(execFileSync("sf", [...a, "-o", org, "--json"], 
 const query = (q) => sf("data", "query", "-q", q).records;
 
 const exchanges = query("SELECT Id, Name, Case__c, Case__r.CaseNumber FROM Exchange_Request__c ORDER BY Name");
-const orders = query("SELECT Id, Order_Id__c, First_Name__c, Product_Name__c FROM Web_Order__c WHERE Created_By_Agent__c = true ORDER BY Order_Id__c");
+const orders = query("SELECT Id, Order_Id__c, First_Name__c, Product_Name__c FROM Web_Order__c WHERE Created_By_Agent__c = true OR Placed_On_Website__c = true ORDER BY Order_Id__c");
 const turns = query("SELECT Id FROM Agent_Turn__c");
 const linked = new Set(exchanges.map((e) => e.Case__c).filter(Boolean));
 // Cases the assistant opened: the ones its exchanges point at, plus any created by the agent's own user.
@@ -27,7 +27,7 @@ const cases = query("SELECT Id, CaseNumber, Subject, CreatedBy.Name FROM Case WH
 
 const groups = [
   ["Exchange_Request__c", "exchanges", exchanges, (r) => r.Name],
-  ["Web_Order__c", "orders placed in chat", orders, (r) => `${r.Order_Id__c} ${r.First_Name__c ?? ""} ${r.Product_Name__c ?? ""}`.trim()],
+  ["Web_Order__c", "orders placed in chat or on the website", orders, (r) => `${r.Order_Id__c} ${r.First_Name__c ?? ""} ${r.Product_Name__c ?? ""}`.trim()],
   ["Case", "cases", cases, (r) => `${r.CaseNumber} ${r.Subject ?? ""}`.trim()],
   ["Agent_Turn__c", "leftover per-message records", turns, () => null],
 ];
