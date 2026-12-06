@@ -161,6 +161,15 @@ export function AboutSteps() {
           <div className="self-start rounded-sm bg-sunk p-4 md:bg-transparent md:p-0">
             <Visual stepKey={step.key} />
           </div>
+          {/* The agent as it looks in Salesforce, too wide for the side column, so it runs under the words and the picture. */}
+          {step.key === "agent" && (
+            <figure className="md:col-span-2 md:col-start-2">
+              <a href="/images/agentforce-builder.png" target="_blank" rel="noreferrer" className="block rounded-sm border-[1.5px] border-line bg-white p-2 hover:opacity-90">
+                <Image src="/images/agentforce-builder.png" alt={v.builderAlt} width={2758} height={1160} sizes="(min-width: 768px) 60rem, 100vw" className="h-auto w-full" />
+              </a>
+              <figcaption className="mt-2 text-[0.82rem] text-ink-soft">{v.builderCaption}</figcaption>
+            </figure>
+          )}
         </li>
       ))}
     </ol>

@@ -484,7 +484,9 @@
         "Yes, please set it up",
         "What will the exchange cost me?"
       ],
-      "voiceBy": "Read aloud by Google Gemini"
+      "voiceBy": "Read aloud by Google Gemini",
+      "builderAlt": "Agentforce Builder's Agent Summary for the FootwearForce agent: the agent router hands each question to one of five subagents, Fit and Exchanges, Loyalty, Off Topic, Order Status and Shopping.",
+      "builderCaption": "The same agent in Salesforce's Agentforce Builder: the router and its subagents. Click to open full size."
     },
     "trademark": "Salesforce, Agentforce and Data 360 are trademarks of Salesforce, Inc., and their logos are used here only to name the products this demo is built on. This site is not affiliated with or endorsed by Salesforce."
   },
