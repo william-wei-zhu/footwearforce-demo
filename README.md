@@ -130,7 +130,7 @@ Agentforce observability is turned on in the demo org, so every conversation fro
 | Where | What it shows |
 | --- | --- |
 | Agentforce Studio → Sessions & Intents | Each conversation, with the shopper's messages grouped by intent, the subagent and actions the agent chose, and its replies. |
-| Agentforce Studio → Analytics | Dashboards across all sessions. In this org they need Tableau Next, which a Developer Edition only partly includes. |
+| Agentforce Studio → Analytics | Dashboards across all sessions. |
 | Agentforce Builder → FootwearForce Shopping Assistant | The agent itself: its subagents, Apex actions and variables, and which version is active. |
 | The Contact, Case, Exchange Request and Web Order records | What the agent did: cases, exchanges and orders it created show "FootwearForce Assistant" as their creator. |
 
@@ -240,7 +240,7 @@ Without the Salesforce variables the chat answers that it is not connected, the 
 - Test chats create real exchange, case and order records in the org, which then show up on the Insights page and the account page. `node scripts/demo-reset.mjs` lists them and `node scripts/demo-reset.mjs --apply` deletes them.
 - Orders placed in the chat are read straight from CRM by `FF_CustomerHistory` until Data 360 has matched them, and the action's data source line says so.
 - The "How Puddles worked this out" view on the site shows which actions ran and what they returned, not the model's reasoning between them. Sessions & Intents in Salesforce shows more of the agent's choices.
-- Salesforce lists Agentforce observability for Enterprise, Performance and Unlimited Editions. It works in this Developer Edition org, but the Analytics dashboards need Tableau Next. In a paid org, storing and querying the tracing data uses Data 360 credits.
+- Salesforce lists Agentforce observability for Enterprise, Performance and Unlimited Editions. It works in this Developer Edition org. In a paid org, storing and querying the tracing data uses Data 360 credits.
 - The rate limits and daily caps are kept in memory per server instance, so they reset when the instance restarts and each instance counts its own.
 - A Developer Edition org has 5 MB of data storage, and the demo data already uses about 4 MB. Exchanges, cases and orders made in test chats add to it, so clear them now and then with `node scripts/demo-reset.mjs --apply`.
 
