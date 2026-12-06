@@ -71,6 +71,8 @@ export function ShopperMenu({ variant = "header" }: { variant?: "header" | "pane
         {open && (
           <div
             id={id}
+            // The tour lights this together with the button, so a shopper can be picked during its step.
+            data-tour={variant === "header" ? "profile-more" : undefined}
             className={`card absolute top-full z-50 mt-1.5 w-60 overflow-hidden shadow-[4px_4px_0_var(--line)] ${variant === "header" ? "right-0" : "left-0"}`}
           >
             <div className="flex items-center gap-3 border-b-[1.5px] border-line bg-sunk px-3 py-3">

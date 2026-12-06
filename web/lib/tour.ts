@@ -123,7 +123,8 @@ export function targetOf(id: TourStepId, phase: TourPhase): string | null {
 /** Whether the visitor may use what is highlighted. Elsewhere the highlight is only something to look at. */
 export function canUse(id: TourStepId, phase: TourPhase): boolean {
   if (id === "ask" || id === "switch") return phase !== "waiting";
-  return id === "phoneChat";
+  // The profile menu can be opened and the shopper switched; the tour lights the open menu too.
+  return id === "phoneChat" || id === "profiles";
 }
 
 export type Box = { left: number; top: number; width: number; height: number };

@@ -57,7 +57,8 @@ test("the switch step needs the switch off and then an answer given without the 
 
 test("only the steps with something to do let the visitor use the highlight", () => {
   assert.equal(canUse("chat", "todo"), false);
-  assert.equal(canUse("profiles", "todo"), false);
+  assert.equal(canUse("profiles", "todo"), true);
+  assert.equal(canUse("account", "todo"), false);
   assert.equal(canUse("ask", "todo"), true);
   assert.equal(canUse("ask", "waiting"), false);
   assert.equal(canUse("switch", "flipped"), true);

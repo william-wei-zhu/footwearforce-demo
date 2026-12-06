@@ -111,7 +111,9 @@
     "micStop": "Stop speaking",
     "micUnsupported": "Your browser does not support speech input, so please type your question instead.",
     "speakOn": "Read replies aloud",
-    "speakOff": "Stop reading replies aloud",
+    "speakOff": "Turn off reading replies aloud",
+    "speakStop": "Stop reading this reply",
+    "speakStopShort": "Stop",
     "thinking": "Thinking",
     "notConnected": "Puddles has not been connected to Salesforce yet, and cannot answer questions right now. You can still browse the store in the meantime.",
     "error": "Something went wrong getting a reply, so please try again.",
@@ -700,7 +702,7 @@
       },
       "profiles": {
         "title": "Switch between two shoppers",
-        "body": "Maya is Gold and Jordan is Bronze, so they get different answers. Salesforce enforces the return policy, and chat text cannot change who is signed in."
+        "body": "Maya is Gold and Jordan is Bronze, so they get different answers. Open this menu to switch between them. Salesforce enforces the return policy, and chat text cannot change who is signed in."
       },
       "account": {
         "title": "Chat orders land in Salesforce",

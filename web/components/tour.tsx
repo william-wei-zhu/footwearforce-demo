@@ -49,6 +49,13 @@ export function Tour() {
 
 type Layout = { hole: Box | null; spot: { left: number; top: number } };
 
+/** The smallest box that holds both. */
+function around(a: DOMRect, b: DOMRect): Box {
+  const left = Math.min(a.left, b.left);
+  const top = Math.min(a.top, b.top);
+  return { left, top, width: Math.max(a.right, b.right) - left, height: Math.max(a.bottom, b.bottom) - top };
+}
+
 function Running() {
   const { index, compact, welcome } = useStore((s) => s.tour);
   const chat = useStore((s) => s.chat);
@@ -119,7 +126,9 @@ function Running() {
           window.scrollBy({ top: box.top - top, behavior: calm ? "auto" : "smooth" });
         }
       }
-      const hole = el ? holeFor(el.getBoundingClientRect(), screen) : null;
+      // Something the target opened, such as the profile menu, is lit with it so it can be used.
+      const more = el ? document.querySelector<HTMLElement>(`[data-tour="${target}-more"]`) : null;
+      const hole = el ? holeFor(more ? around(el.getBoundingClientRect(), more.getBoundingClientRect()) : el.getBoundingClientRect(), screen) : null;
       const size = { width: card.current?.offsetWidth ?? 0, height: card.current?.offsetHeight ?? 0 };
       const spot = placeCard(hole, size, screen);
       setLayout((old) => {

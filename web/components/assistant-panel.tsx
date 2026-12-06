@@ -9,7 +9,7 @@ import type { Card, Step } from "@/lib/turn";
 import { Cards, offersNextStep, Steps } from "@/components/chat-cards";
 import { Puddles, useSpeaking, type Mood } from "@/components/puddles";
 import Image from "next/image";
-import { Close, Database, Mic, Send, Speaker, SpeakerOff } from "@/components/icons";
+import { Close, Database, Mic, Send, Speaker, SpeakerOff, Stop } from "@/components/icons";
 import { ShopperMenu } from "@/components/shopper-menu";
 import { shopperByKey, type ShopperKey } from "@/lib/shoppers";
 import { actions, getState, SIDE_DEFAULT, useStore } from "@/lib/store";
@@ -60,6 +60,7 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
   // The demo's switch. Off, Puddles' actions read website orders only, as if the stores were a separate system.
   const [unified, setUnified] = useState(true);
   const speak = useStore((s) => s.voice);
+  const touring = useStore((s) => s.tour.active);
   const speaking = useSpeaking();
 
   const nextId = useRef(1);
@@ -285,6 +286,19 @@ function Panel({ open, shopperKey }: { open: boolean; shopperKey: ShopperKey }) 
             <ShopperMenu variant="panel" />
           </div>
         </div>
+        {/* Shown only while a reply is being read: it stops this reply and leaves read-aloud on for the next. */}
+        {speaking && !touring && (
+          <button
+            type="button"
+            onClick={() => stopAllSpeech()}
+            aria-label={copy.assistant.speakStop}
+            title={copy.assistant.speakStop}
+            className="btn !min-h-11 !gap-1.5 border-[1.5px] border-line bg-sun !px-2.5 text-sun-ink hover:brightness-95"
+          >
+            <Stop className="h-5 w-5" />
+            <span className="max-sm:hidden">{copy.assistant.speakStopShort}</span>
+          </button>
+        )}
         <button
           type="button"
           onClick={() => {
