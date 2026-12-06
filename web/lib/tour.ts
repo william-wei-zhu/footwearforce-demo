@@ -116,7 +116,7 @@ export function targetOf(id: TourStepId, phase: TourPhase): string | null {
     case "insights":
       return "insights-stats";
     case "about":
-      return "about-unify";
+      return "about-answer";
   }
 }
 

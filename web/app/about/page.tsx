@@ -44,7 +44,7 @@ export default function About() {
       {/* Three sources become one customer. */}
       <section className={block}>
         <h2 className={h2}>{a.unifyHeading}</h2>
-        <div data-tour="about-unify" className="mt-6 grid items-stretch gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
+        <div className="mt-6 grid items-stretch gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
           <ul className="grid gap-3">
             {a.sources.map((s) => {
               const Icon = SOURCE[s.key].icon;
@@ -126,7 +126,7 @@ export default function About() {
       </section>
 
       {/* The path of one question: an overview strip, then each step in detail. */}
-      <section className={block}>
+      <section data-tour="about-answer" className={block}>
         <h2 className={h2}>{a.overviewHeading}</h2>
         <ol className="mt-6 flex flex-wrap items-stretch gap-y-3">
           {a.flow.map((step, i) => (

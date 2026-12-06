@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import copy from "@/content/copy.json";
-import { Close, Speaker, SpeakerOff } from "@/components/icons";
+import { Arrow, Close, Speaker, SpeakerOff } from "@/components/icons";
 import { Puddles, useSpeaking, type Mood } from "@/components/puddles";
 import { actions, getState, useStore } from "@/lib/store";
 import { type Box, canUse, type Chapter, CHAPTERS, clipId, holeFor, narration, phaseOf, placeCard, placeInChapter, stepsFor, type StepWords, type StoryId, targetOf, type TourProduct, wordsFor, wordsKind } from "@/lib/tour";
@@ -348,6 +348,13 @@ function Running() {
         </div>
 
         <div aria-live="polite" className="space-y-2">
+          {/* A step on another page says so, since the tour took the visitor there. */}
+          {step.path && (
+            <p className="flex w-fit items-center gap-1.5 rounded-sm bg-pine px-2 py-1 text-[0.78rem] font-semibold text-pine-contrast">
+              <Arrow className="h-3.5 w-3.5 shrink-0" />
+              {t.nowOn.replace("{page}", t.pages[step.path as keyof typeof t.pages])}
+            </p>
+          )}
           <p className={`leading-snug ${compact ? "text-[0.92rem]" : ""}`}>{body}</p>
           {phase === "waiting" && (
             <p role="status" className="text-[0.85rem] font-medium text-ink-soft">

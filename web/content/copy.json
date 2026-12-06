@@ -650,6 +650,12 @@
       "start": "Start with sound",
       "silent": "Start without sound"
     },
+    "nowOn": "You are now on the {page} page",
+    "pages": {
+      "/account": "Account",
+      "/insights": "Insights",
+      "/about": "About"
+    },
     "steps": {
       "problem": {
         "title": "Three systems that never talk",
@@ -704,15 +710,15 @@
       },
       "account": {
         "title": "Chat orders land in Salesforce",
-        "body": "A demo order placed in the chat is saved to Salesforce as an ordinary record, then shows up here labelled \"Ordered with Puddles\"."
+        "body": "The tour has jumped to the Account page. On this page, a demo order placed in the chat shows up labelled \"Ordered with Puddles\", read back from Salesforce."
       },
       "insights": {
         "title": "What the business sees",
-        "body": "These figures are read live from Salesforce. Scroll down for what wrong sizes cost, the agent's ten automated checks, and the exchanges and orders Puddles made."
+        "body": "The tour has jumped to the Insights page. On this page, the business sees figures read live from Salesforce. Scroll down for what wrong sizes cost, the agent's ten automated checks, and the exchanges and orders Puddles made."
       },
       "about": {
-        "title": "How it is built",
-        "body": "This diagram shows Data 360 turning 1,936 records from three systems into 399 customers. Below, one question travels through Agentforce and Apex and back."
+        "title": "How a question is answered",
+        "body": "The tour has jumped to the About page. On this page, you can follow one question step by step, from the shopper to Agentforce and Apex inside Salesforce and back with the answer."
       },
       "phoneChat": {
         "title": "Puddles and the Data 360 switch",
